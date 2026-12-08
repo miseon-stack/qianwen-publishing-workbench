@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工作台 03 · 会议听记解析与重点工程多源风控督办</title>
+<style>
+:root{
+  --bg:#F5F7FA; --card:#FFFFFF; --line:#E2E6EB;
+  --blue:#1677FF; --blue-hover:#0958D9; --blue-soft:#EAF3FF;
+  --navy:#0F2942; --ink:#1F2329; --gray:#4E5969; --gray-light:#8A94A6;
+  --amber-bg:#FFF7E8; --amber-ink:#AD4E00; --amber-line:#F5D9A8;
+  --green-bg:#ECFDF5; --green-ink:#065F46; --green-line:#B7E4C7;
+  --red-bg:#FEF2F2; --red-ink:#B91C1C; --red-line:#FECACA;
+  --radius:10px; --shadow:0 1px 4px rgba(15,41,66,.06);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.65}
+.ic{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+.topbar{height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-bottom:1px solid var(--line);padding:0 20px;position:sticky;top:0;z-index:40}
+.top-left{display:flex;align-items:center;gap:12px;min-width:0}
+.back-link{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--gray);text-decoration:none;padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.back-link:hover{border-color:var(--blue);color:var(--blue)}
+.page-title{font-size:14.5px;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge-amber{display:inline-flex;align-items:center;gap:5px;background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-line);font-size:11px;font-weight:600;padding:1px 8px;border-radius:20px;white-space:nowrap}
+.badge-amber .dot{width:6px;height:6px;border-radius:50%;background:var(--amber-ink)}
+.top-right{display:flex;align-items:center;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--gray);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:7px;transition:all .15s}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-hover);border-color:var(--blue-hover);color:#fff}
+.btn-green{background:var(--green-ink);border-color:var(--green-ink);color:#fff}
+.btn-green:hover{background:#047857;border-color:#047857;color:#fff}
+.btn-sm{padding:4px 10px;font-size:12px}
+.wrap{max-width:1420px;margin:0 auto;padding:16px 20px 32px;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:10px 15px;border-bottom:1px solid var(--line)}
+.panel-title{font-size:13px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:7px}
+.panel-title .ic{color:var(--blue)}
+.panel-body{padding:14px 15px}
+.intake-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+@media(max-width:960px){.intake-grid,.work-grid{grid-template-columns:1fr!important}}
+.url-row{display:flex;gap:8px;flex-wrap:wrap}
+.url-input{flex:1;min-width:220px;border:1px solid var(--line);border-radius:7px;padding:8px 11px;font-size:12.5px}
+.url-input:focus{outline:none;border-color:var(--blue)}
+.db-pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.db-pill{border:1px solid #C9E0FF;background:var(--blue-soft);color:var(--navy);font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:20px}
+.db-pill:hover{background:var(--blue);color:#fff}
+.work-grid{display:grid;grid-template-columns:48fr 52fr;gap:14px;align-items:start}
+.tl-item{border-left:2px solid var(--blue);padding:4px 0 8px 12px;margin-left:6px;font-size:12.5px}
+.tl-time{font-size:11px;font-weight:700;color:var(--blue)}
+.risk-box{border:1px solid var(--red-line);background:var(--red-bg);border-radius:9px;padding:11px 13px;margin-bottom:10px}
+.risk-box.amber{border-color:var(--amber-line);background:var(--amber-bg)}
+.rb-t{font-size:13px;font-weight:700;color:var(--red-ink);margin-bottom:4px}
+.risk-box.amber .rb-t{color:var(--amber-ink)}
+.rb-d{font-size:12px;color:var(--ink);line-height:1.65}
+.rb-alt{margin-top:7px;padding:7px 10px;border-radius:7px;background:#fff;border:1px solid var(--green-line);font-size:12px;color:var(--green-ink)}
+.todo-card{border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-bottom:9px;background:var(--card)}
+.todo-card.dispatched{border-color:var(--green-line);background:var(--green-bg)}
+.tc-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px}
+.tc-lv{font-size:11px;font-weight:700;padding:1px 8px;border-radius:20px;background:var(--amber-bg);color:var(--amber-ink)}
+.tc-lv.red{background:var(--red-bg);color:var(--red-ink)}
+.tc-edited{font-size:10.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:1px 7px;border-radius:20px}
+.tc-t{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.tc-m{font-size:12px;color:var(--gray);margin-bottom:7px}
+.edit-form{display:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;gap:7px;flex-direction:column}
+.edit-form.show{display:flex}
+.ef-inp{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px;background:#fff}
+.audit-box{margin-top:10px;border:1px solid var(--green-line);background:var(--green-bg);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--green-ink)}
+.audit-line{margin-top:4px;font-size:11.5px;color:var(--navy)}
+.empty-hint{padding:40px 16px;text-align:center;color:var(--gray-light);font-size:13px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,41,66,.45);z-index:100;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border-radius:11px;max-width:560px;width:100%}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--line);font-weight:700;color:var(--navy)}
+.modal-body{padding:14px 16px;font-size:12.5px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;padding:9px 16px;border-radius:8px;z-index:200;display:none}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="top-left">
+    <a class="back-link" href="./index.html"><svg class="ic"><use href="#i-back"/></svg>返回工作台总入口</a>
+    <span class="page-title">工作台 03｜会议听记解析与重点工程多源风控督办</span>
+    <span class="badge-amber"><span class="dot"></span>演示样本</span>
+  </div>
+  <div class="top-right">
+    <button class="btn btn-sm" id="resetBtn"><svg class="ic"><use href="#i-reset"/></svg>重置</button>
+    <button class="btn btn-sm" id="fsBtn"><svg class="ic"><use href="#i-expand"/></svg>全屏</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <div class="panel-body intake-grid">
+      <div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:7px">1. 提交会议听记链接或上传会议录音 / 纪要文件</div>
+        <div class="url-row">
+          <input type="text" class="url-input" id="linkInput" placeholder="粘贴钉钉/会议 AI 听记链接，或点击右侧填入演示听记">
+          <button class="btn btn-sm" id="fillLinkBtn">一键填入调度会听记</button>
+          <button class="btn btn-sm" id="uploadAudioBtn">上传本地纪要</button>
+          <input type="file" id="fileInput" accept=".txt,.md,.docx,.mp3,.wav" hidden>
+        </div>
+        <div style="margin-top:9px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="parseBtn"><svg class="ic"><use href="#i-clock"/></svg>解析听记并交叉核验库存与排期风险</button>
+          <span id="fileBadge" style="font-size:12px;color:var(--green-ink);font-weight:600"></span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--navy)">2. 已实时接通的后台业务底表（点击可查明细）</div>
+        <div class="db-pills">
+          <button class="db-pill" data-db="rights">版权与审图号库（156项）</button>
+          <button class="db-pill" data-db="paper">印厂纸张库存与锁机表（70g余42吨）</button>
+          <button class="db-pill" data-db="logistics">书店与外埠物流运力表</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-grid">
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title"><svg class="ic"><use href="#i-clock"/></svg>听记要点拆解 × 库存/锁机多维风险预警</div></div>
+      <div class="panel-body">
+        <div id="leftEmpty" class="empty-hint">提交听记链接并点击解析，自动交叉核对纸张库存、版权与锁机违约风险</div>
+        <div id="leftArea" style="display:none">
+          <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px">AI 听记关键发言时间轴</div>
+          <div class="tl-item"><div class="tl-time">09:12 · 人文分社编务</div>《津门非遗图谱》三审三校已通过，申请本周五 08:00 上八色机开机。</div>
+          <div class="tl-item"><div class="tl-time">09:18 · 发行公司</div>申请下周一加印 3 万册《秋季同步教辅升级版》，周二发往外埠分仓。</div>
+          <div class="tl-item" style="margin-bottom:12px"><div class="tl-time">09:25 · 印务中心</div>周五机台已锁（24h 内停机空转违约金 3.5 万/天）；库房 70g 教辅纸余 42 吨。</div>
+
+          <div class="risk-box">
+            <div class="rb-t">红灯碰撞 1｜锁机违约风险（测算违约成本：10.5 万元）</div>
+            <div class="rb-d">比对《168幅清样总目》与《156项版权库》，漏掉 <b>12 幅馆藏古画商业授权</b> 且 <b>6 幅历史地图无审图号</b>，周五严禁开机（空转 3 天赔 10.5 万）。</div>
+            <div class="rb-alt"><b>AI 智能替代方案：</b>检索库存匹配出三校/版权全齐且 128g 铜版纸 38 吨现货充足的《少儿科普绘本·第三辑》，24h 免责窗内无缝顶替机台（<b>0 违约挽回 10.5 万</b>）。</div>
+          </div>
+          <div class="risk-box amber">
+            <div class="rb-t">琥珀碰撞 2｜纸张库存与物流冲突（70g 胶版纸缺口 16 吨）</div>
+            <div class="rb-d">下周一加印 3 万册教辅需 70g 纸 <b>58 吨</b>，印厂现货仅 <b>42 吨</b>（缺 16 吨），且周二外埠干线运力已满载。</div>
+            <div class="rb-alt"><b>AI 智能替代方案：</b>周一先用 42 吨现货印 <b>2.1 万册</b>保省内书店，同步从集团备用库调拨 16 吨纸周三补印 0.9 万册，走周四分仓错峰物流。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><svg class="ic"><use href="#i-shield"/></svg>领导督办草案二次编辑与受控派发台</div>
+        <button class="btn btn-green btn-sm" id="dispatchAllBtn">全部确认并受控派发</button>
+      </div>
+      <div class="panel-body">
+        <div id="rightEmpty" class="empty-hint">解析后生成督办草案，支持领导二次修改后受控派发</div>
+        <div id="rightArea" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <span id="dispatchStat" style="font-size:12.5px;font-weight:700;color:var(--navy)">待领导复核（0 / 3 已派发）</span>
+            <button class="btn btn-sm" id="addTodoBtn">+ 新增督办项</button>
+          </div>
+          <div id="todoList"></div>
+          <div class="audit-box">
+            <div><b>FDE 受控门禁：</b>未经领导点击确认派发，绝不自动外发任何群消息。</div>
+            <div id="auditLogs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-overlay" id="dbModal">
+  <div class="modal">
+    <div class="modal-head"><span id="dbTitle">后台业务底表</span><button class="btn btn-sm" id="closeDbBtn">关闭</button></div>
+    <div class="modal-body" id="dbBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=(s,r)=>(r||document).querySelector(s);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2400);}
+
+const SAMPLE_URL="https://alidocs.dingtalk.com/minutes/demo-publishing-20261208";
+const DB_DATA={
+  rights:["版权与审图号库（156项）","《津门非遗图谱》清样 168 幅 vs 已入库授权 156 项：缺 GZ-01~12（12幅古画授权）+ DT-01~06（6幅历史地图审图号为空）；《少儿科普绘本·第三辑》授权与审图号全齐。"],
+  paper:["印厂纸张库存与锁机表","八色轮转机周五 08:00 已锁《津门非遗图谱》（24h内空转违约金 3.5万/天）；库房 70g 胶版纸余 42 吨（加印3万册教辅需58吨）；128g 铜版纸余 38 吨（少儿绘本可用）。"],
+  logistics:["书店与外埠物流运力表","周二外埠干线运力已满载；周四分仓错峰干线余载重 18 吨，可承接补印教辅发运。"]
+};
+let todos=[
+  {id:1,lv:"red",lvTxt:"红灯急停 · 换版顶替",title:"拦截《津门非遗图谱》开机，由《少儿科普绘本·第三辑》顶替周五机台",dept:"印务中心 / 总编室",due:"24h 免责窗内",edited:false,done:false},
+  {id:2,lv:"amber",lvTxt:"纸张调拨 · 分批加印",title:"周一用 42 吨现货先印 2.1 万册教辅，调拨 16 吨纸周三补印 0.9 万册",dept:"印务中心 / 发行公司",due:"本周三前",edited:false,done:false},
+  {id:3,lv:"amber",lvTxt:"补证与跟审",title:"催办 12 幅馆藏古画商业授权函及 6 幅历史地图审图号批复",dept:"版权部 / 人文分社",due:"下周五前",edited:false,done:false}
+];
+let parsed=false;
+
+function logAudit(msg){
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  const ts=`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  $("#auditLogs").insertAdjacentHTML("beforeend",`<div class="audit-line">[审计留痕 · ${ts}] ${msg}</div>`);
+}
+function renderTodos(){
+  const doneCount=todos.filter(x=>x.done).length;
+  $("#dispatchStat").textContent=`待领导复核（${doneCount} / ${todos.length} 已派发）`;
+  $("#todoList").innerHTML=todos.map(t=>`
+    <div class="todo-card${t.done?" dispatched":""}" data-id="${t.id}">
+      <div class="tc-top">
+        <span class="tc-lv ${t.lv}">${t.lvTxt}</span>
+        ${t.edited?'<span class="tc-edited">领导已二次修订</span>':''}
+        <span style="margin-left:auto;font-size:11.5px;color:var(--gray)">${t.dept} · ${t.due}</span>
+      </div>
+      <div class="tc-t">${t.title}</div>
+      <div class="edit-form" id="ef-${t.id}">
+        <input class="ef-inp" id="et-${t.id}" value="${t.title}">
+        <div style="display:flex;gap:6px"><input class="ef-inp" id="ed-${t.id}" value="${t.dept}"><input class="ef-inp" id="eu-${t.id}" value="${t.due}"></div>
+        <div><button class="btn btn-primary btn-sm save-edit" data-id="${t.id}">保存修改</button></div>
+      </div>
+      <div style="display:flex;gap:7px;margin-top:6px">
+        <button class="btn btn-sm toggle-edit" data-id="${t.id}" ${t.done?"disabled":""}>二次编辑</button>
+        <button class="btn btn-green btn-sm confirm-one" data-id="${t.id}" ${t.done?"disabled":""}>${t.done?"已确认派发":"确认并派发"}</button>
+      </div>
+    </div>`).join("");
+}
+
+$("#fillLinkBtn").addEventListener("click",()=>{$("#linkInput").value=SAMPLE_URL;toast("已填入调度会听记链接");});
+$("#uploadAudioBtn").addEventListener("click",()=>$("#fileInput").click());
+$("#fileInput").addEventListener("change",()=>{const f=$("#fileInput").files[0];if(f){$("#fileBadge").textContent="已上传："+f.name;$("#linkInput").value=f.name;}});
+$("#parseBtn").addEventListener("click",()=>{
+  if(!$("#linkInput").value.trim())$("#linkInput").value=SAMPLE_URL;
+  parsed=true;$("#leftEmpty").style.display="none";$("#leftArea").style.display="block";
+  $("#rightEmpty").style.display="none";$("#rightArea").style.display="block";
+  renderTodos();logAudit("已解析听记并交叉核验 3 张后台底表，生成 3 条待领导复核草案。");
+  toast("听记解析完成，已拦截 10.5 万空机违约与 16 吨纸张缺口");
+});
+document.addEventListener("click",e=>{
+  const db=e.target.closest(".db-pill");
+  if(db){const [t,b]=DB_DATA[db.dataset.db];$("#dbTitle").textContent=t;$("#dbBody").textContent=b;$("#dbModal").classList.add("show");return;}
+  const te=e.target.closest(".toggle-edit");if(te){$("#ef-"+te.dataset.id).classList.toggle("show");return;}
+  const se=e.target.closest(".save-edit");
+  if(se){const id=Number(se.dataset.id);const t=todos.find(x=>x.id===id);t.title=$("#et-"+id).value;t.dept=$("#ed-"+id).value;t.due=$("#eu-"+id).value;t.edited=true;renderTodos();logAudit(`领导二次修订督办项 #${id}：${t.title}`);toast("已保存领导二次修改");return;}
+  const co=e.target.closest(".confirm-one");
+  if(co){const id=Number(co.dataset.id);const t=todos.find(x=>x.id===id);t.done=true;renderTodos();logAudit(`领导确认并受控派发至【${t.dept}】：${t.title}`);toast("已确认并受控派发");}
+});
+$("#addTodoBtn").addEventListener("click",()=>{
+  const nid=todos.length+1;
+  todos.push({id:nid,lv:"amber",lvTxt:"领导新增",title:"补充跟进重点书目周度印装进度",dept:"总编室",due:"本周五前",edited:true,done:false});
+  renderTodos();logAudit("领导新增 1 条督办草案");
+});
+$("#dispatchAllBtn").addEventListener("click",()=>{
+  if(!parsed){toast("请先解析听记");return;}
+  todos.forEach(t=>t.done=true);renderTodos();logAudit("领导一键确认并受控派发全部督办任务（未触发大群自动群发）。");toast("全部督办已受控派发");
+});
+$("#closeDbBtn").addEventListener("click",()=>$("#dbModal").classList.remove("show"));
+$("#resetBtn").addEventListener("click",()=>{parsed=false;$("#linkInput").value="";$("#fileBadge").textContent="";$("#leftArea").style.display="none";$("#leftEmpty").style.display="block";$("#rightArea").style.display="none";$("#rightEmpty").style.display="block";$("#auditLogs").innerHTML="";toast("已重置工作台");});
+$("#fsBtn").addEventListener("click",()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen();});
+</script>
+</body>
+</html>

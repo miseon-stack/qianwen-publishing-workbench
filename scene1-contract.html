@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工作台 01 · 图书出版及数字版权合同风控初审</title>
+<style>
+:root{
+  --bg:#F5F7FA; --card:#FFFFFF; --line:#E2E6EB;
+  --blue:#1677FF; --blue-hover:#0958D9; --blue-soft:#EAF3FF;
+  --navy:#0F2942; --ink:#1F2329; --gray:#4E5969; --gray-light:#8A94A6;
+  --amber-bg:#FFF7E8; --amber-ink:#AD4E00; --amber-line:#F5D9A8;
+  --green-bg:#ECFDF5; --green-ink:#065F46; --green-line:#B7E4C7;
+  --red-bg:#FEF2F2; --red-ink:#B91C1C; --red-line:#FECACA;
+  --yellow-bg:#FFFBEB; --yellow-ink:#92400E; --yellow-line:#FDE68A;
+  --radius:10px; --shadow:0 1px 4px rgba(15,41,66,.06);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.65}
+.ic{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+button{font-family:inherit;cursor:pointer}
+.topbar{height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-bottom:1px solid var(--line);padding:0 20px;position:sticky;top:0;z-index:40}
+.top-left{display:flex;align-items:center;gap:12px;min-width:0}
+.back-link{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--gray);text-decoration:none;padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.back-link:hover{border-color:var(--blue);color:var(--blue)}
+.page-title{font-size:14.5px;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge-amber{display:inline-flex;align-items:center;gap:5px;background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-line);font-size:11px;font-weight:600;padding:1px 8px;border-radius:20px;white-space:nowrap}
+.badge-amber .dot{width:6px;height:6px;border-radius:50%;background:var(--amber-ink)}
+.top-right{display:flex;align-items:center;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--gray);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:7px;transition:all .15s}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-hover);border-color:var(--blue-hover);color:#fff}
+.btn-green{background:var(--green-ink);border-color:var(--green-ink);color:#fff}
+.btn-green:hover{background:#047857;border-color:#047857;color:#fff}
+.btn-sm{padding:5px 10px;font-size:12px}
+.wrap{max-width:1400px;margin:0 auto;padding:16px 20px 32px;display:flex;flex-direction:column;gap:14px}
+.intake-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+@media(max-width:960px){.intake-grid,.work-grid{grid-template-columns:1fr!important}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:10px 15px;border-bottom:1px solid var(--line)}
+.panel-title{font-size:13px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:7px}
+.panel-title .ic{color:var(--blue)}
+.panel-body{padding:14px 15px}
+.dropzone{border:1.5px dashed #B9C8DA;background:#FAFCFF;border-radius:9px;padding:14px 16px;text-align:center;cursor:pointer;transition:all .15s}
+.dropzone.dragover{border-color:var(--blue);background:var(--blue-soft)}
+.dropzone .dz-t{font-size:13px;font-weight:700;color:var(--navy)}
+.dropzone .dz-s{font-size:11.5px;color:var(--gray-light);margin-top:3px}
+.intake-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.file-chip{display:none;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--green-ink);background:var(--green-bg);border:1px solid var(--green-line);padding:4px 10px;border-radius:20px}
+.file-chip.show{display:inline-flex}
+.skill-box{border:1px solid var(--blue);background:var(--blue-soft);border-radius:9px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.skill-box .sk-t{font-size:13px;font-weight:700;color:var(--navy)}
+.skill-box .sk-s{font-size:11.5px;color:var(--gray);margin-top:2px}
+.skill-badge{font-size:11px;font-weight:700;color:var(--green-ink);background:var(--green-bg);border:1px solid var(--green-line);padding:2px 8px;border-radius:20px;white-space:nowrap}
+.rules-drawer{display:none;margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--bg);font-size:11.5px;color:var(--gray)}
+.rules-drawer.show{display:block}
+.rules-drawer ol{margin-left:18px;columns:2;column-gap:22px}
+.rules-drawer li{margin:3px 0;break-inside:avoid}
+.work-grid{display:grid;grid-template-columns:52fr 48fr;gap:14px;align-items:start}
+.locate-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid var(--line);background:#FBFCFE}
+.loc-btn{border:1px solid var(--line);background:var(--card);color:var(--gray);font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:20px}
+.loc-btn.active{background:var(--red-bg);border-color:var(--red-line);color:var(--red-ink)}
+.loc-anchor{border:1px solid #C9E0FF;background:var(--blue-soft);color:var(--blue);font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:20px}
+.contract-scroll{max-height:580px;overflow-y:auto;padding:14px 16px}
+.doc-title{font-size:15px;font-weight:700;color:var(--navy);text-align:center}
+.doc-sub{font-size:11.5px;color:var(--gray-light);text-align:center;margin:3px 0 12px}
+.article{padding:10px 12px;border-radius:8px;margin:6px 0;border:1.5px solid transparent;transition:all .2s}
+.article.flash{border-color:var(--blue);background:var(--blue-soft)}
+.article.dim{display:none}
+.article .a-no{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.article .a-text{font-size:12.5px;line-height:1.75;color:var(--ink)}
+.article .orig{color:var(--red-ink);text-decoration:line-through;background:var(--red-bg);border:1px solid var(--red-line);border-radius:6px;padding:6px 9px;font-size:12px;margin-top:6px}
+.article .rev-add{color:var(--green-ink);background:var(--green-bg);border:1px solid var(--green-line);border-radius:6px;padding:6px 9px;font-size:12px;margin-top:5px}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
+.stat .n{font-size:20px;font-weight:800;line-height:1.2}
+.stat .l{font-size:11px;color:var(--gray)}
+.stat.high .n{color:var(--red-ink)} .stat.mid .n{color:var(--yellow-ink)} .stat.done .n{color:var(--navy)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ftab{border:1px solid var(--line);background:var(--card);color:var(--gray);font-size:12px;font-weight:600;padding:4px 11px;border-radius:20px}
+.ftab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.riskcard{border:1px solid var(--line);border-left-width:4px;border-radius:8px;padding:11px 13px;margin-bottom:9px;background:var(--card);cursor:pointer}
+.riskcard.high{border-left-color:var(--red-ink)} .riskcard.mid{border-left-color:#D97706}
+.riskcard.applied{background:var(--green-bg);border-color:var(--green-line)}
+.rc-top{display:flex;align-items:center;gap:7px;font-size:11px;margin-bottom:5px}
+.rc-lv{font-weight:700;padding:1px 8px;border-radius:20px}
+.riskcard.high .rc-lv{background:var(--red-bg);color:var(--red-ink)}
+.riskcard.mid .rc-lv{background:var(--yellow-bg);color:var(--yellow-ink)}
+.rc-t{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.rc-d{font-size:12px;color:var(--gray);line-height:1.65;margin-bottom:8px}
+.compliance-note{display:flex;gap:8px;align-items:flex-start;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--amber-ink);margin-top:10px}
+.empty-hint{padding:36px 16px;text-align:center;color:var(--gray-light);font-size:13px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,41,66,.45);z-index:100;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border-radius:11px;max-width:580px;width:100%;max-height:86vh;overflow-y:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700;color:var(--navy)}
+.modal-body{padding:16px 18px}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.htbl{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+.htbl th,.htbl td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.htbl th{background:var(--bg);color:var(--navy)}
+.sign-row{display:flex;gap:12px;margin-top:12px}
+.sign-box{flex:1;border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--gray)}
+.sign-line{border-bottom:1px solid var(--line);height:24px;margin-top:6px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;padding:9px 16px;border-radius:8px;z-index:200;display:none}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="top-left">
+    <a class="back-link" href="./index.html"><svg class="ic"><use href="#i-back"/></svg>返回工作台总入口</a>
+    <span class="page-title">工作台 01｜图书出版及数字版权合同风控初审</span>
+    <span class="badge-amber"><span class="dot"></span>演示样本</span>
+  </div>
+  <div class="top-right">
+    <button class="btn btn-sm" id="resetBtn"><svg class="ic"><use href="#i-reset"/></svg>重置</button>
+    <button class="btn btn-sm" id="fsBtn"><svg class="ic"><use href="#i-expand"/></svg>全屏</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intake-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><svg class="ic"><use href="#i-upload"/></svg>1. 提交待审出版合同（支持真实拖拽本地文件）</div>
+      </div>
+      <div class="panel-body">
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept=".docx,.pdf,.txt,.md" hidden>
+          <div class="dz-t">将电脑里的合同文件拖拽到此处，或点击浏览上传</div>
+          <div class="dz-s">支持 .docx / .pdf / .txt / .md（本地解析，未发合同绝不流出企业空间）</div>
+        </div>
+        <div class="intake-actions">
+          <span class="file-chip" id="fileChip"><svg class="ic"><use href="#i-check"/></svg><span id="fileNameLabel">已挂载合同</span></span>
+          <button class="btn btn-sm" id="loadSampleBtn" style="margin-left:auto"><svg class="ic"><use href="#i-doc"/></svg>一键载入《图书出版及数字版权合同（15条样本）》</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><svg class="ic"><use href="#i-shield"/></svg>2. 挂载集团法务审查 Skill 并执行初审</div>
+      </div>
+      <div class="panel-body">
+        <div class="skill-box">
+          <div>
+            <div class="sk-t">出版及数字融媒体版权合同审查 Skill</div>
+            <div class="sk-s">集团版权法务部 × 中企云软 FDE 共创 · 内置 3 视角 12 条风控规则</div>
+          </div>
+          <span class="skill-badge">已挂载</span>
+        </div>
+        <div class="intake-actions">
+          <button class="btn btn-sm" id="toggleRulesBtn">查看 12 条内置风控规则</button>
+          <button class="btn btn-primary" id="runAuditBtn" style="margin-left:auto"><svg class="ic"><use href="#i-shield"/></svg>调用审查 Skill 挑出合同风险</button>
+        </div>
+        <div class="rules-drawer" id="rulesDrawer">
+          <ol>
+            <li><b>数字权利归属：</b>电子书/有声书/融媒体须明确归属。</li>
+            <li><b>AI 语料禁令：</b>禁止授权第三方公开 AI 大模型训练。</li>
+            <li><b>保底可抵扣：</b>预付版税须可抵扣或按比例返还。</li>
+            <li><b>预付分期：</b>避免签约一次性全额预付形成财务敞口。</li>
+            <li><b>侵权全额追偿：</b>追偿不得以已收版税 20% 为上限。</li>
+            <li><b>配图授权核验：</b>160 幅配图授权链条须完整。</li>
+            <li><b>清仓宽限期：</b>期满设 12 个月自然清仓宽限期。</li>
+            <li><b>本地管辖：</b>避免单方约定作者所在地异地管辖。</li>
+            <li><b>结算核查：</b>明确版税结算周期与销售清单核查。</li>
+            <li><b>修订再版：</b>再版须提前通知并另行协商印数。</li>
+            <li><b>违约对等：</b>逾期出版违约金须双方对等约定。</li>
+            <li><b>终审红线：</b>最终签署须经专业法务与总编签批。</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><svg class="ic"><use href="#i-doc"/></svg>合同正文 · 双栏审阅器</div>
+        <span style="font-size:11.5px;color:var(--gray-light)">共 15 条</span>
+      </div>
+      <div class="locate-bar">
+        <button class="loc-btn" id="onlyRiskBtn">只看风险条款 (6)</button>
+        <button class="loc-anchor" data-art="2">第2条</button>
+        <button class="loc-anchor" data-art="6">第6条</button>
+        <button class="loc-anchor" data-art="8">第8条</button>
+        <button class="loc-anchor" data-art="9">第9条</button>
+        <button class="loc-anchor" data-art="11">第11条</button>
+        <button class="loc-anchor" data-art="15">第15条</button>
+      </div>
+      <div class="contract-scroll" id="contractScroll">
+        <div class="doc-title" id="contractTitle">图书出版及数字融媒体版权授权合同（演示样本）</div>
+        <div class="doc-sub" id="contractSub">甲方（著作权人）：林教授（脱敏） · 乙方（出版者）：人文社科分社（脱敏） · 《大河城记》（18万字 / 160幅配图）</div>
+        <div id="articlesWrap"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><svg class="ic"><use href="#i-shield"/></svg>三视角风险挑出与法务核销</div>
+        <button class="btn btn-sm" id="handoverBtn">生成《法务初审合规移交单》</button>
+      </div>
+      <div class="panel-body">
+        <div id="auditArea" style="display:none">
+          <div class="stats-row">
+            <div class="stat high"><div class="n" id="statHigh">3</div><div class="l">待处理高危</div></div>
+            <div class="stat mid"><div class="n" id="statMid">1</div><div class="l">待处理中危</div></div>
+            <div class="stat done"><div class="n" id="statDone">0 / 4</div><div class="l">已合规修订</div></div>
+          </div>
+          <div class="filters" id="filters">
+            <button class="ftab active" data-view="all">全部视角 (4)</button>
+            <button class="ftab" data-view="legal">版权法务</button>
+            <button class="ftab" data-view="finance">版税财务</button>
+            <button class="ftab" data-view="edit">编辑发行</button>
+            <button class="btn btn-green btn-sm" id="applyAllBtn" style="margin-left:auto">一键全部套用修订</button>
+          </div>
+          <div id="riskCards"></div>
+        </div>
+        <div class="empty-hint" id="auditEmpty">请先上传或载入合同，再点击上方「调用审查 Skill 挑出合同风险」</div>
+        <div class="compliance-note"><svg class="ic"><use href="#i-shield"/></svg><span><b>人机协同红线：</b>AI 仅负责 15 分钟全量初筛排雷与条款修订建议，最终签署拍板权归集团法务与总编终审。</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-overlay" id="handoverModal">
+  <div class="modal">
+    <div class="modal-head"><span>合同初审合规移交单（供法务终审）</span><button class="btn btn-sm" id="closeModalBtn">关闭</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot"><button class="btn btn-primary btn-sm" id="exportModalBtn">导出移交单（演示）</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2400);}
+
+const ARTICLES=[
+  [1,"第一条 · 作品与授权标的","甲方系作品《大河城记》（18万字及配图160幅）著作权人，授权乙方在约定范围内出版发行。",0],
+  [2,"第二条 · 授权权利种类","甲方授予乙方纸质图书专有出版权。本条未约定电子书、有声书权利，亦未限制第三方公开 AI 大模型语料训练授权。",1],
+  [3,"第三条 · 授权期限与地域","授权期限为合同生效之日起 5 年，授权地域为中国大陆地区。",0],
+  [4,"第四条 · 交稿与出版时限","甲方应于签约后 90 日内交付齐清定稿及配图授权文件；乙方收到后 120 日内出版。",0],
+  [5,"第五条 · 版税计算方式","版税按图书定价 58 元 × 实际销售数 × 8% 计算。",0],
+  [6,"第六条 · 首印保底与预付版税","乙方承诺首印 30,000 册保底，签约后 5 日内一次性全额预付版税 18 万元，无论实际销量如何均不退不抵。",1],
+  [7,"第七条 · 版税结算与支付","版税每半年结算一次，结算期满 30 日内提供销售清单并支付。",0],
+  [8,"第八条 · 权利瑕疵与侵权责任","若因甲方文字或 160 幅配图引发第三方侵权索赔，由乙方先行承担全部赔偿，乙方向甲方追偿上限仅限已收版税的 20%。",1],
+  [9,"第九条 · 数字与融媒体权利","本合同未锁定电子书、有声书归属，且未禁止将作品用于第三方公开 AI 大模型语料训练授权。",1],
+  [10,"第十条 · 修订与再版","作品再版或修订时乙方应提前 30 日通知甲方并另行协商印数。",0],
+  [11,"第十一条 · 期满与库存处理","合同期满当日，乙方须立即停止销售并销毁全部库存图书，不设任何自然清仓宽限期。",1],
+  [12,"第十二条 · 违约责任","任何一方违约应赔偿守约方直接损失。",0],
+  [13,"第十三条 · 保密条款","双方对未公开内容负有保密义务。",0],
+  [14,"第十四条 · 不可抗力","因不可抗力导致无法履行的，双方协商延期或解除。",0],
+  [15,"第十五条 · 争议解决与管辖","协商不成的，提交甲方（作者）居住地有管辖权的人民法院诉讼解决（异地管辖）。",1]
+];
+const REV={
+  2:"甲方授予乙方纸质图书专有出版权的同时明确电子书、有声书归属；未经甲方书面同意，任何一方不得授权第三方用于公开 AI 大模型语料训练。",
+  6:"首印数调整为 12,000 册，预付版税分期支付（签约付 50%，出版后 30 日付 50%）；实际销售低于保底印数的，预付款可抵扣后续版税或按比例返还。",
+  8:"因甲方文字或配图引发第三方侵权索赔的，由甲方担责；乙方先行垫付的，有权向甲方全额追偿，追偿不以已收版税 20% 为限。",
+  9:"电子书、有声书权利另签补充协议明确分成；严禁任何一方单独将作品授权第三方公开 AI 大模型语料训练。",
+  11:"合同期满后设 12 个月自然清仓宽限期，宽限期内可继续销售库存并正常结算版税，不得径行销毁。",
+  15:"协商不成的，提交乙方（出版者）所在地或合同签订地人民法院诉讼解决。"
+};
+const RISKS=[
+  {id:"r1",lv:"high",view:"legal",loc:"第二条 / 第九条",arts:[2,9],title:"数字权利漏锁 + 未禁公开 AI 大模型语料训练",desc:"仅签纸书专有出版权，未锁定电子有声书，且未限制第三方公开 AI 大模型语料训练授权，存在数字资产外溢风险。"},
+  {id:"r2",lv:"high",view:"finance",loc:"第六条",arts:[6],title:"首印 3 万册保底 + 5 日内全额预付 18 万且不退不抵",desc:"一次性全额预付 18 万元且卖不掉不退不抵，财务敞口过大。"},
+  {id:"r3",lv:"high",view:"legal",loc:"第八条",arts:[8],title:"160 幅配图侵权出版社先全赔 + 追偿上限仅 20%",desc:"作者配图若侵权，出版社先行全赔后向作者追偿却被限制在已收版税 20%，权责严重失衡。"},
+  {id:"r4",lv:"mid",view:"edit",loc:"第十一条 / 第十五条",arts:[11,15],title:"期满当日销毁库存（无 12 个月清仓期）+ 异地管辖",desc:"不给自然清仓宽限期直接销毁库存，且约定作者居住地异地管辖，发行与维权成本高。"}
+];
+let state={loaded:false,audited:false,revised:{},onlyRisk:false,filter:"all"};
+
+function renderArticles(){
+  $("#articlesWrap").innerHTML=ARTICLES.map(([n,t,body,risk])=>{
+    const r=state.revised[n];
+    const dim=state.onlyRisk&&!risk?" dim":"";
+    return `<div class="article${dim}" id="art-${n}"><div class="a-no">${t}</div>${
+      r?`<div class="orig">${body}</div><div class="rev-add"><b>建议修订：</b>${REV[n]}</div><button class="btn btn-sm rev-undo" data-art="${n}" style="margin-top:6px">撤回本条修订</button>`:`<div class="a-text">${body}</div>`
+    }</div>`;
+  }).join("");
+}
+function renderRisks(){
+  let done=0,h=0,m=0;
+  $("#riskCards").innerHTML=RISKS.map(r=>{
+    const all=r.arts.every(a=>state.revised[a]);
+    if(all)done++;else if(r.lv==="high")h++;else m++;
+    if(state.filter!=="all"&&r.view!==state.filter)return "";
+    return `<div class="riskcard ${r.lv}${all?" applied":""}" data-risk="${r.id}">
+      <div class="rc-top"><span class="rc-lv">${r.lv==="high"?"高危":"中危"}</span><span>${r.view==="legal"?"版权法务":r.view==="finance"?"版税财务":"编辑发行"}</span><span style="margin-left:auto;color:var(--blue);font-weight:600">${r.loc}</span></div>
+      <div class="rc-t">${r.title}</div><div class="rc-d">${r.desc}</div>
+      <button class="btn btn-green btn-sm rc-apply" data-risk="${r.id}" ${all?"disabled":""}>${all?"已套用修订（左栏可撤回）":"套用建议修订条款"}</button>
+    </div>`;
+  }).join("");
+  $("#statHigh").textContent=h;$("#statMid").textContent=m;$("#statDone").textContent=done+" / 4";
+}
+function mountFile(name,sizeText){
+  state.loaded=true;
+  $("#fileNameLabel").textContent=`已上传本地合同：${name}${sizeText?" ("+sizeText+")":""}`;
+  $("#fileChip").classList.add("show");
+  $("#contractTitle").textContent=name.replace(/\.[^.]+$/,"")+"（已挂载审阅）";
+  renderArticles();
+  toast("合同文件已挂载，可点击右侧「调用审查 Skill 挑出合同风险」");
+}
+const dz=$("#dropzone"),fi=$("#fileInput");
+dz.addEventListener("click",()=>fi.click());
+dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("dragover");});
+dz.addEventListener("dragleave",()=>dz.classList.remove("dragover"));
+dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("dragover");const f=e.dataTransfer.files[0];if(f)mountFile(f.name,Math.max(1,Math.round(f.size/1024))+" KB");});
+fi.addEventListener("change",()=>{const f=fi.files[0];if(f)mountFile(f.name,Math.max(1,Math.round(f.size/1024))+" KB");});
+$("#loadSampleBtn").addEventListener("click",()=>mountFile("图书出版及数字融媒体版权授权合同_15条样本.docx","64 KB"));
+$("#toggleRulesBtn").addEventListener("click",()=>$("#rulesDrawer").classList.toggle("show"));
+$("#runAuditBtn").addEventListener("click",()=>{
+  if(!state.loaded)mountFile("图书出版及数字融媒体版权授权合同_15条样本.docx","64 KB");
+  state.audited=true;$("#auditEmpty").style.display="none";$("#auditArea").style.display="block";
+  renderRisks();toast("审查 Skill 已挑出 3 项高危、1 项中危风险");
+});
+$("#onlyRiskBtn").addEventListener("click",()=>{state.onlyRisk=!state.onlyRisk;$("#onlyRiskBtn").classList.toggle("active",state.onlyRisk);renderArticles();});
+$$(".loc-anchor").forEach(b=>b.addEventListener("click",()=>{const el=$("#art-"+b.dataset.art);if(el){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");el.scrollIntoView({behavior:"smooth",block:"center"});}}));
+$("#filters").addEventListener("click",e=>{const f=e.target.closest(".ftab");if(!f)return;state.filter=f.dataset.view;$$(".ftab").forEach(x=>x.classList.toggle("active",x===f));renderRisks();});
+$("#applyAllBtn").addEventListener("click",()=>{RISKS.forEach(r=>r.arts.forEach(a=>state.revised[a]=true));renderArticles();renderRisks();toast("已全部套用合规修订条款");});
+document.addEventListener("click",e=>{
+  const ap=e.target.closest(".rc-apply");if(ap){e.stopPropagation();const r=RISKS.find(x=>x.id===ap.dataset.risk);r.arts.forEach(a=>state.revised[a]=true);renderArticles();renderRisks();toast("已套用建议修订："+r.loc);return;}
+  const ud=e.target.closest(".rev-undo");if(ud){const n=Number(ud.dataset.art);const r=RISKS.find(x=>x.arts.includes(n));(r?r.arts:[n]).forEach(a=>state.revised[a]=false);renderArticles();renderRisks();toast("已撤回该条修订");return;}
+  const rc=e.target.closest(".riskcard");if(rc){const r=RISKS.find(x=>x.id===rc.dataset.risk);const el=$("#art-"+r.arts[0]);if(el){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");el.scrollIntoView({behavior:"smooth",block:"center"});}}
+});
+$("#handoverBtn").addEventListener("click",()=>{
+  if(!state.audited){toast("请先执行 Skill 风险初审");return;}
+  $("#modalBody").innerHTML=`<p style="font-size:12.5px;color:var(--gray);margin-bottom:8px">标的：${$("#contractTitle").textContent}</p>
+  <table class="htbl"><thead><tr><th>条款</th><th>风险要点</th><th>等级</th><th>修订状态</th></tr></thead><tbody>${
+    RISKS.map(r=>`<tr><td>${r.loc}</td><td>${r.title}</td><td>${r.lv==="high"?"高危":"中危"}</td><td style="font-weight:700;color:${r.arts.every(a=>state.revised[a])?"var(--green-ink)":"var(--red-ink)"}">${r.arts.every(a=>state.revised[a])?"已生成修订":"待处理"}</td></tr>`).join("")
+  }</tbody></table>
+  <div class="sign-row"><div class="sign-box"><b>责任编辑复核签字</b><div class="sign-line"></div></div><div class="sign-box"><b>集团法务终审签批</b><div class="sign-line"></div></div></div>`;
+  $("#handoverModal").classList.add("show");
+});
+$("#closeModalBtn").addEventListener("click",()=>$("#handoverModal").classList.remove("show"));
+$("#exportModalBtn").addEventListener("click",()=>toast("已导出《法务初审合规移交单》（演示）"));
+$("#resetBtn").addEventListener("click",()=>{state={loaded:false,audited:false,revised:{},onlyRisk:false,filter:"all"};$("#fileChip").classList.remove("show");$("#auditArea").style.display="none";$("#auditEmpty").style.display="block";$("#onlyRiskBtn").classList.remove("active");renderArticles();toast("已重置工作台");});
+$("#fsBtn").addEventListener("click",()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen();});
+renderArticles();
+</script>
+</body>
+</html>

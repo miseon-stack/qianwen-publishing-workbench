@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工作台 02 · 长篇书稿全景知识图谱与逻辑排雷审校舱</title>
+<style>
+:root{
+  --bg:#F5F7FA; --card:#FFFFFF; --line:#E2E6EB;
+  --blue:#1677FF; --blue-hover:#0958D9; --blue-soft:#EAF3FF;
+  --navy:#0F2942; --ink:#1F2329; --gray:#4E5969; --gray-light:#8A94A6;
+  --amber-bg:#FFF7E8; --amber-ink:#AD4E00; --amber-line:#F5D9A8;
+  --green-bg:#ECFDF5; --green-ink:#065F46; --green-line:#B7E4C7;
+  --red-bg:#FEF2F2; --red-ink:#B91C1C; --red-line:#FECACA;
+  --radius:10px; --shadow:0 1px 4px rgba(15,41,66,.06);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.65}
+.ic{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+button{font-family:inherit;cursor:pointer}
+.topbar{height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-bottom:1px solid var(--line);padding:0 20px;position:sticky;top:0;z-index:40}
+.top-left{display:flex;align-items:center;gap:12px;min-width:0}
+.back-link{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--gray);text-decoration:none;padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.back-link:hover{border-color:var(--blue);color:var(--blue)}
+.page-title{font-size:14.5px;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge-amber{display:inline-flex;align-items:center;gap:5px;background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-line);font-size:11px;font-weight:600;padding:1px 8px;border-radius:20px;white-space:nowrap}
+.badge-amber .dot{width:6px;height:6px;border-radius:50%;background:var(--amber-ink)}
+.top-right{display:flex;align-items:center;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--gray);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:7px;transition:all .15s}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-hover);border-color:var(--blue-hover);color:#fff}
+.btn-sm{padding:5px 10px;font-size:12px}
+.wrap{max-width:1420px;margin:0 auto;padding:16px 20px 32px;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:10px 15px;border-bottom:1px solid var(--line)}
+.panel-title{font-size:13px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:7px}
+.panel-title .ic{color:var(--blue)}
+.panel-body{padding:14px 15px}
+.intake-row{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center}
+@media(max-width:960px){.intake-row,.work-grid,.ev-grid{grid-template-columns:1fr!important}}
+.dropzone{border:1.5px dashed #B9C8DA;background:#FAFCFF;border-radius:9px;padding:12px 14px;text-align:center;cursor:pointer}
+.dropzone.dragover{border-color:var(--blue);background:var(--blue-soft)}
+.dropzone .dz-t{font-size:13px;font-weight:700;color:var(--navy)}
+.dropzone .dz-s{font-size:11.5px;color:var(--gray-light);margin-top:2px}
+.intake-meta{display:flex;flex-direction:column;gap:9px}
+.mount-tags{display:flex;gap:7px;flex-wrap:wrap}
+.mtag{font-size:11.5px;font-weight:600;color:var(--navy);background:var(--bg);border:1px solid var(--line);padding:3px 9px;border-radius:6px}
+.file-chip{display:none;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--green-ink);background:var(--green-bg);border:1px solid var(--green-line);padding:4px 10px;border-radius:20px}
+.file-chip.show{display:inline-flex}
+.work-grid{display:grid;grid-template-columns:58fr 42fr;gap:14px;align-items:start}
+.graph-wrap{background:#FAFCFF;border-bottom:1px solid var(--line);padding:10px;position:relative}
+.graph-svg{width:100%;height:auto;display:block}
+.g-node{cursor:pointer;transition:opacity .15s}
+.g-node:hover{opacity:.88}
+.g-edge{cursor:pointer}
+.ev-box{padding:14px 16px}
+.ev-h{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ev-card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);font-size:12.5px;line-height:1.7}
+.ev-card.conflict{border-color:var(--red-line);background:var(--red-bg)}
+.ev-card .ec-t{font-size:11.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.ev-card.conflict .ec-t{color:var(--red-ink)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.stat .n{font-size:18px;font-weight:800;color:var(--navy)}
+.stat.warn .n{color:var(--red-ink)}
+.stat .l{font-size:11px;color:var(--gray)}
+.sem-card{border:1px solid var(--line);border-left:4px solid var(--red-ink);border-radius:8px;padding:11px 13px;margin-bottom:9px;background:var(--card);cursor:pointer;transition:box-shadow .15s}
+.sem-card.amber{border-left-color:#D97706}
+.sem-card.active{box-shadow:0 0 0 2px rgba(22,119,255,.25);border-color:var(--blue)}
+.sem-card.checked{opacity:.68}
+.sc-top{display:flex;align-items:center;gap:7px;font-size:11px;margin-bottom:4px}
+.sc-lv{font-weight:700;padding:1px 7px;border-radius:20px;background:var(--red-bg);color:var(--red-ink)}
+.sem-card.amber .sc-lv{background:var(--amber-bg);color:var(--amber-ink)}
+.sc-t{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.sc-d{font-size:12px;color:var(--gray);margin-bottom:8px}
+.note-box{display:none;margin-top:8px;padding:9px 11px;border-radius:7px;background:var(--blue-soft);border:1px solid #C9E0FF;font-size:12px;color:var(--navy);line-height:1.65}
+.note-box.show{display:block}
+.compliance-note{display:flex;gap:8px;align-items:flex-start;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--amber-ink);margin-top:10px}
+.empty-hint{padding:40px 16px;text-align:center;color:var(--gray-light);font-size:13px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;padding:9px 16px;border-radius:8px;z-index:200;display:none}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2L15.8 7.2M7.3 8.2L10.7 15.8M16.7 8.2L13.3 15.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="top-left">
+    <a class="back-link" href="./index.html"><svg class="ic"><use href="#i-back"/></svg>返回工作台总入口</a>
+    <span class="page-title">工作台 02｜长篇书稿全景知识图谱与逻辑排雷审校舱</span>
+    <span class="badge-amber"><span class="dot"></span>演示样本</span>
+  </div>
+  <div class="top-right">
+    <button class="btn btn-sm" id="resetBtn"><svg class="ic"><use href="#i-reset"/></svg>重置</button>
+    <button class="btn btn-sm" id="fsBtn"><svg class="ic"><use href="#i-expand"/></svg>全屏</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <div class="panel-body intake-row">
+      <div>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept=".docx,.pdf,.txt,.md" hidden>
+          <div class="dz-t">拖拽长篇送审书稿到此处，或点击浏览上传</div>
+          <div class="dz-s">支持 10 万–50 万字书稿（.docx / .pdf / .txt）· 仅作一审前机械排雷辅助</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <span class="file-chip" id="fileChip"><span id="fileNameLabel">已载入书稿</span></span>
+          <button class="btn btn-sm" id="loadSampleBtn" style="margin-left:auto">一键载入《大河城记（18.2万字·6章送审稿）》</button>
+        </div>
+      </div>
+      <div class="intake-meta">
+        <div style="font-size:12px;font-weight:700;color:var(--navy)">已自动挂载本社核校依据库：</div>
+        <div class="mount-tags">
+          <span class="mtag">《史料纪年与老字号权威档案库.xlsx》</span>
+          <span class="mtag">《国家出版历史地图送审规范.docx》</span>
+        </div>
+        <button class="btn btn-primary" id="buildGraphBtn" style="justify-content:center;padding:9px 16px"><svg class="ic"><use href="#i-graph"/></svg>构建全书实体关系图谱并深度排雷</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><svg class="ic"><use href="#i-graph"/></svg>全书人物 / 商号 / 时空关系图谱（点击红色冲突连线查看实证）</div>
+        <span style="font-size:11.5px;color:var(--gray-light)">共抽取 42 实体 · 68 条关系</span>
+      </div>
+      <div id="graphEmpty" class="empty-hint">请先载入或上传书稿，点击「构建全书实体关系图谱并深度排雷」</div>
+      <div id="graphArea" style="display:none">
+        <div class="graph-wrap">
+          <svg class="graph-svg" viewBox="0 0 780 370" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9z" fill="#1677FF"/></marker>
+              <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9z" fill="#B91C1C"/></marker>
+              <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9z" fill="#D97706"/></marker>
+            </defs>
+            <!-- 正常关系连线 -->
+            <path d="M165,95 C230,95 250,95 315,95" stroke="#93C5FD" stroke-width="2" fill="none" marker-end="url(#arr-b)"/>
+            <text x="240" y="86" text-anchor="middle" font-size="11" fill="#4E5969">父子传承</text>
+            <path d="M120,122 C120,165 120,185 120,220" stroke="#93C5FD" stroke-width="2" fill="none" marker-end="url(#arr-b)"/>
+            <text x="162" y="175" text-anchor="middle" font-size="11" fill="#4E5969">合股姻亲</text>
+            <!-- 冲突连线 i1 -->
+            <g class="g-edge" data-issue="i1">
+              <path d="M175,78 C290,32 430,32 525,70" stroke="#B91C1C" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#arr-r)"/>
+              <rect x="275" y="22" width="175" height="22" rx="11" fill="#FEF2F2" stroke="#FECACA"/>
+              <text x="362" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">i1 年龄断层：隔96页少长8岁</text>
+            </g>
+            <!-- 冲突连线 i2 -->
+            <g class="g-edge" data-issue="i2">
+              <path d="M175,248 C295,248 415,248 520,248" stroke="#B91C1C" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#arr-r)"/>
+              <rect x="278" y="225" width="166" height="22" rx="11" fill="#FEF2F2" stroke="#FECACA"/>
+              <text x="361" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">i2 人物时空分身矛盾</text>
+            </g>
+            <!-- 冲突连线 i3 -->
+            <g class="g-edge" data-issue="i3">
+              <path d="M395,120 C445,152 480,152 525,152" stroke="#D97706" stroke-width="2.2" stroke-dasharray="5 3" fill="none" marker-end="url(#arr-a)"/>
+              <rect x="382" y="148" width="136" height="20" rx="10" fill="#FFF7E8" stroke="#F5D9A8"/>
+              <text x="450" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#AD4E00">i3 商号写串(裕丰祥)</text>
+            </g>
+            <!-- 冲突连线 i4 -->
+            <g class="g-edge" data-issue="i4">
+              <path d="M175,325 C295,325 415,325 520,325" stroke="#D97706" stroke-width="2.2" stroke-dasharray="5 3" fill="none" marker-end="url(#arr-a)"/>
+              <rect x="275" y="303" width="172" height="20" rx="10" fill="#FFF7E8" stroke="#F5D9A8"/>
+              <text x="361" y="317" text-anchor="middle" font-size="10.5" font-weight="700" fill="#AD4E00">i4 干支公元换算差 1 年</text>
+            </g>
+            <!-- 冲突连线 i5 -->
+            <g class="g-edge" data-issue="i5">
+              <path d="M395,180 C445,190 480,195 525,195" stroke="#991B1B" stroke-width="2.5" fill="none" marker-end="url(#arr-r)"/>
+            </g>
+            <!-- 节点们 -->
+            <g class="g-node" data-issue="i1"><rect x="40" y="68" width="135" height="52" rx="10" fill="#EAF3FF" stroke="#1677FF" stroke-width="1.8"/><text x="107" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F2942">周秉文</text><text x="107" y="108" text-anchor="middle" font-size="10.5" fill="#4E5969">创号掌柜（核心人物）</text></g>
+            <g class="g-node" data-issue="i3"><rect x="315" y="68" width="130" height="52" rx="10" fill="#EAF3FF" stroke="#1677FF" stroke-width="1.8"/><text x="380" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F2942">裕泰祥茶庄</text><text x="380" y="108" text-anchor="middle" font-size="10.5" fill="#4E5969">核心老字号（第2章）</text></g>
+            <g class="g-node" data-issue="i1"><rect x="525" y="52" width="225" height="52" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/><text x="637" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">生平时间轴（P18 vs P114）</text><text x="637" y="92" text-anchor="middle" font-size="10.5" fill="#7F1D1D">1898年42岁 vs 1914年五十寿辰</text></g>
+            <g class="g-node" data-issue="i3"><rect x="525" y="124" width="225" height="44" rx="9" fill="#FFF7E8" stroke="#D97706" stroke-width="1.5"/><text x="637" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#AD4E00">第6章 P152 图注：误作「裕丰祥」</text><text x="637" y="159" text-anchor="middle" font-size="10" fill="#92400E">全书 4 处专有商号名称飘移</text></g>
+            <g class="g-node" data-issue="i5"><rect x="525" y="178" width="225" height="44" rx="9" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/><text x="637" y="197" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">i5 第3章 18幅历史地图缺审图号</text><text x="637" y="213" text-anchor="middle" font-size="10" fill="#7F1D1D">须提前 45 个工作日送自然资源部门</text></g>
+            <g class="g-node" data-issue="i2"><rect x="40" y="222" width="135" height="50" rx="10" fill="#EAF3FF" stroke="#1677FF" stroke-width="1.8"/><text x="107" y="244" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F2942">沈鹤年</text><text x="107" y="261" text-anchor="middle" font-size="10.5" fill="#4E5969">洋行买办（合股人）</text></g>
+            <g class="g-node" data-issue="i2"><rect x="520" y="232" width="230" height="48" rx="9" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/><text x="635" y="252" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B91C1C">时空行踪冲突（P51 vs P96）</text><text x="635" y="268" text-anchor="middle" font-size="10" fill="#7F1D1D">1900-1903在南洋 vs 1901秋在津开业</text></g>
+            <g class="g-node" data-issue="i4"><rect x="40" y="300" width="135" height="48" rx="10" fill="#FFF7E8" stroke="#D97706" stroke-width="1.5"/><text x="107" y="321" text-anchor="middle" font-size="12" font-weight="700" fill="#AD4E00">庚午水患（P89）</text><text x="107" y="337" text-anchor="middle" font-size="10" fill="#92400E">原稿标「1871年」</text></g>
+            <g class="g-node" data-issue="i4"><rect x="520" y="300" width="230" height="48" rx="9" fill="#FFF7E8" stroke="#D97706" stroke-width="1.5"/><text x="635" y="321" text-anchor="middle" font-size="11.5" font-weight="700" fill="#AD4E00">史料底表：同治九年庚午=1870年</text><text x="635" y="337" text-anchor="middle" font-size="10" fill="#92400E">干支与公元纪年换算差 1 年</text></g>
+          </svg>
+        </div>
+        <div class="ev-box">
+          <div class="ev-h">跨章节原文双段实证对照：<span id="evTitle" style="color:var(--blue)">i1 · 周秉文年龄算术断层</span></div>
+          <div class="ev-grid">
+            <div class="ev-card"><div class="ec-t" id="evLeftT">前文锚点</div><div id="evLeftB"></div></div>
+            <div class="ev-card conflict"><div class="ec-t" id="evRightT">百页后冲突实证</div><div id="evRightB"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><svg class="ic"><use href="#i-shield"/></svg>深度语义断层与出版合规看板</div>
+      </div>
+      <div class="panel-body">
+        <div id="boardEmpty" class="empty-hint">构建图谱后，此处展示跨章逻辑断层与委婉退修批注</div>
+        <div id="boardArea" style="display:none">
+          <div class="stats-row">
+            <div class="stat"><div class="n">42</div><div class="l">抽取实体</div></div>
+            <div class="stat"><div class="n">68</div><div class="l">关系连线</div></div>
+            <div class="stat warn"><div class="n">4</div><div class="l">逻辑/史料断层</div></div>
+            <div class="stat warn"><div class="n">1</div><div class="l">地图审图红线</div></div>
+          </div>
+          <div id="issueCards"></div>
+        </div>
+        <div class="compliance-note"><svg class="ic"><use href="#i-shield"/></svg><span><b>严守国家出版「三审三校」制度：</b>本审校舱仅作一审前机械一致性与合规初筛，政治导向、史料定论及发稿签字须由责编、复审及总编人工终审。</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2400);}
+
+const ISSUES=[
+  {id:"i1",lv:"高危逻辑断层",cls:"",title:"周秉文生平年龄算术断层（隔 96 页少长 8 岁）",desc:"第 1 章 P18 记 1898 年 42 岁，第 5 章 P114 记 1914 年举行五十寿辰，16 年间应为 58 岁。",
+   lt:"第 1 章 P18 原文",lb:"「光绪二十四年（1898 年），创号掌柜周秉文年方<b>四十二岁</b>，独资筹建北岸茶栈。」",
+   rt:"第 5 章 P114 冲突原文",rb:"「民国三年（1914 年）秋，周秉文<b>年届五十寿辰</b>，商会同仁纷纷致贺。」（相差 8 岁）",
+   note:"林教授钧鉴：拜读大作第 1 章 P18 载 1898 年周秉文 42 岁，第 5 章 P114 记 1914 年举行五十寿辰，似可再核岁数（推算应为五十八岁），谨请先生酌定。"},
+  {id:"i2",lv:"高危时空矛盾",cls:"",title:"沈鹤年人物时空分身矛盾（P51 vs P96）",desc:"第 2 章写其 1900–1903 年滞留南洋未归，第 4 章却写其 1901 年秋留津主持分号开业。",
+   lt:"第 2 章 P51 原文",lb:"「庚子事变后，沈鹤年<b>自 1900 年至 1903 年一直滞留南洋</b>，未曾北返。」",
+   rt:"第 4 章 P96 冲突原文",rb:"「<b>1901 年深秋</b>，沈鹤年亲临老城北门分号<b>主持剪彩开业</b>。」（时间线冲突）",
+   note:"林教授钧鉴：第 2 章 P51 述沈鹤年 1900–1903 年均在南洋，第 4 章 P96 又记其 1901 年秋在津主持开业，恐为人物行踪时间线笔误，恳请先生核正。"},
+  {id:"i3",lv:"专有名词飘移",cls:"amber",title:"老字号「裕泰祥」跨章误写为「裕丰祥」（4 处）",desc:"第 2 章及《史料底表》均定名为「裕泰祥茶庄」，第 6 章 P152 图注出现 4 处「裕丰祥」。",
+   lt:"第 2 章 P46 & 史料底表",lb:"「北门外<b>『裕泰祥』茶庄</b>创于道光壬寅年（1842 年）。」",
+   rt:"第 6 章 P152 冲突原文",rb:"「图注：民国时期<b>『裕丰祥』茶庄</b>旧影（共 4 处误作裕丰祥）。」",
+   note:"林教授钧鉴：第 6 章 P152 图注中 4 处「裕丰祥」与前文及《商埠志》「裕泰祥」略有出入，拟请统一为「裕泰祥」，俾免读者生疑。"},
+  {id:"i4",lv:"史料纪年差错",cls:"amber",title:"同治九年「庚午水患」公元换算差 1 年",desc:"第 4 章 P89 将同治九年庚午误标为 1871 年，核对《史料纪年底表》实为 1870 年。",
+   lt:"史料纪年权威底表",lb:"「同治九年干支为<b>庚午</b>，对应公元 <b>1870 年</b>。」",
+   rt:"第 4 章 P89 冲突原文",rb:"「同治庚午年（<b>1871 年</b>）大水漫堤，商埠货栈受损。」（差 1 年）",
+   note:"林教授钧鉴：第 4 章 P89「同治庚午年（1871 年）」核对历表应为 1870 年（同治九年），谨提示先生复核。"},
+  {id:"i5",lv:"出版合规红线",cls:"",title:"第 3 章夹杂 18 幅历史地图未取「审图号」",desc:"P63–P78 含 18 幅近代疆域与租界地图，按国家规定须提前 45 个工作日送自然资源部门审图。",
+   lt:"国家出版地图送审规范",lb:"「凡涉历史疆域、租界及海岸线地图，须提前 <b>45 个工作日</b>报审取得审图号，无号严禁付印。」",
+   rt:"第 3 章 P63–P78 现状",rb:"「全章 <b>18 幅历史地图</b>图注均未标注审图号，距当前计划下厂仅剩 20 天。」",
+   note:"林教授钧鉴：第 3 章 18 幅近代地图极具史料价值，但按法规须提前 45 个工作日送审取号。编辑部正加紧报审，出版档期拟酌情顺延，特此说明。"}
+];
+
+let loaded=false,built=false,activeId="i1",checked={};
+
+function showEvidence(id){
+  activeId=id;
+  const it=ISSUES.find(x=>x.id===id);if(!it)return;
+  $("#evTitle").textContent=it.id+" · "+it.title;
+  $("#evLeftT").textContent=it.lt;$("#evLeftB").innerHTML=it.lb;
+  $("#evRightT").textContent=it.rt;$("#evRightB").innerHTML=it.rb;
+  $$(".sem-card").forEach(c=>c.classList.toggle("active",c.dataset.id===id));
+}
+function renderCards(){
+  $("#issueCards").innerHTML=ISSUES.map(it=>`
+    <div class="sem-card ${it.cls}${it.id===activeId?" active":""}${checked[it.id]?" checked":""}" data-id="${it.id}">
+      <div class="sc-top"><span class="sc-lv">${it.lv}</span><span style="margin-left:auto;font-weight:700;color:var(--blue)">${it.id.toUpperCase()}</span></div>
+      <div class="sc-t">${it.title}</div>
+      <div class="sc-d">${it.desc}</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-note" data-id="${it.id}">生成致作者委婉退修批注</button>
+        <button class="btn btn-sm btn-chk" data-id="${it.id}">${checked[it.id]?"已核查":"标记已核查"}</button>
+      </div>
+      <div class="note-box" id="note-${it.id}">${it.note}</div>
+    </div>`).join("");
+}
+function mount(name,sz){
+  loaded=true;$("#fileNameLabel").textContent=`已挂载书稿：${name} (${sz})`;$("#fileChip").classList.add("show");
+  toast("书稿已挂载，点击右侧「构建全书实体关系图谱并深度排雷」");
+}
+const dz=$("#dropzone"),fi=$("#fileInput");
+dz.addEventListener("click",()=>fi.click());
+dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("dragover");});
+dz.addEventListener("dragleave",()=>dz.classList.remove("dragover"));
+dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("dragover");const f=e.dataTransfer.files[0];if(f)mount(f.name,Math.max(1,Math.round(f.size/1024))+" KB");});
+fi.addEventListener("change",()=>{const f=fi.files[0];if(f)mount(f.name,Math.max(1,Math.round(f.size/1024))+" KB");});
+$("#loadSampleBtn").addEventListener("click",()=>mount("大河城记_近代商埠纪事_18.2万字送审稿.docx","1.8 MB"));
+$("#buildGraphBtn").addEventListener("click",()=>{
+  if(!loaded)mount("大河城记_近代商埠纪事_18.2万字送审稿.docx","1.8 MB");
+  built=true;$("#graphEmpty").style.display="none";$("#graphArea").style.display="block";
+  $("#boardEmpty").style.display="none";$("#boardArea").style.display="block";
+  renderCards();showEvidence("i1");toast("已构建 42 实体关系图谱，揪出 4 处逻辑断层与 1 项地图红线");
+});
+document.addEventListener("click",e=>{
+  const ge=e.target.closest("[data-issue]");if(ge&&built){showEvidence(ge.dataset.issue);return;}
+  const bn=e.target.closest(".btn-note");if(bn){e.stopPropagation();$("#note-"+bn.dataset.id).classList.toggle("show");return;}
+  const bc=e.target.closest(".btn-chk");if(bc){e.stopPropagation();checked[bc.dataset.id]=!checked[bc.dataset.id];renderCards();return;}
+  const sc=e.target.closest(".sem-card");if(sc){showEvidence(sc.dataset.id);}
+});
+$("#resetBtn").addEventListener("click",()=>{loaded=false;built=false;checked={};$("#fileChip").classList.remove("show");$("#graphArea").style.display="none";$("#graphEmpty").style.display="block";$("#boardArea").style.display="none";$("#boardEmpty").style.display="block";toast("已重置审校舱");});
+$("#fsBtn").addEventListener("click",()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen();});
+</script>
+</body>
+</html>
