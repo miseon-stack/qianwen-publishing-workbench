@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>千问办公 · 出版传媒「编·印·发·管」核心业务场景交互演示工作台</title>
+<style>
+:root{
+  --bg:#F7F8FA; --card:#FFFFFF; --line:#E2E6EB;
+  --blue:#1677FF; --blue-hover:#0958D9; --blue-soft:#EAF3FF;
+  --navy:#12365B; --ink:#1F2329; --gray:#4E5969; --gray-light:#8A94A6;
+  --amber-bg:#FFF7E8; --amber-ink:#AD4E00; --amber-line:#F5D9A8;
+  --green-bg:#ECFDF5; --green-ink:#065F46; --green-line:#B7E4C7;
+  --red-bg:#FEF2F2; --red-ink:#B91C1C; --red-line:#FECACA;
+  --yellow-bg:#FFFBEB; --yellow-ink:#92400E; --yellow-line:#FDE68A;
+  --radius:10px; --radius-sm:7px;
+  --shadow:0 1px 2px rgba(18,54,91,.05),0 2px 8px rgba(18,54,91,.05);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.ic.lg{width:20px;height:20px}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--blue-soft)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--card);border-bottom:1px solid var(--line);padding:12px 22px;position:sticky;top:0;z-index:40}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-logo{width:34px;height:34px;border-radius:8px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.brand-logo .ic{width:20px;height:20px;stroke-width:2}
+.brand-text{min-width:0}
+.brand-name{font-size:15px;font-weight:700;color:var(--navy);letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.brand-title{font-size:12.5px;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:560px}
+.badge-amber{display:inline-flex;align-items:center;gap:5px;background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-line);font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.badge-amber .dot{width:6px;height:6px;border-radius:50%;background:var(--amber-ink)}
+.topbar-right{display:flex;align-items:center;gap:14px;flex:none}
+.credit{font-size:11.5px;color:var(--gray-light);text-align:right;line-height:1.4;max-width:250px}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--gray);font-size:13px;font-weight:600;padding:8px 14px;border-radius:var(--radius-sm);transition:all .16s ease}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-hover);border-color:var(--blue-hover);color:#fff}
+.btn-primary:disabled{background:#A9CBFF;border-color:#A9CBFF;cursor:not-allowed}
+.btn-green{background:var(--green-ink);border-color:var(--green-ink);color:#fff}
+.btn-green:hover{background:#047857;border-color:#047857;color:#fff}
+.btn-green:disabled{background:#9CCDB4;border-color:#9CCDB4;cursor:not-allowed}
+.btn-sm{padding:5px 11px;font-size:12px}
+.tabbar{display:flex;gap:4px;background:var(--card);border-bottom:1px solid var(--line);padding:0 18px;position:sticky;top:59px;z-index:39;overflow-x:auto}
+.tab{flex:1;justify-content:center;display:flex;align-items:center;gap:7px;padding:12px 10px;font-size:13px;font-weight:600;color:var(--gray);border:none;background:none;border-bottom:2.5px solid transparent;white-space:nowrap;transition:color .16s}
+.tab .tno{width:22px;height:22px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--gray);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.tab:hover{color:var(--blue)}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.tab.active .tno{background:var(--blue);border-color:var(--blue);color:#fff}
+.scene{display:none;padding:18px 22px 40px}
+.scene.active{display:block;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.scene-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:var(--radius);padding:15px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.banner-main{min-width:0}
+.banner-title{font-size:16px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.banner-meta{display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap}
+.banner-caps{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--blue);background:var(--blue-soft);padding:3px 10px;border-radius:6px;font-weight:600}
+.banner-value{font-size:12.5px;color:var(--gray)}
+.tag-green{display:inline-flex;align-items:center;gap:7px;background:var(--green-bg);color:var(--green-ink);border:1px solid var(--green-line);font-size:13px;font-weight:700;padding:8px 15px;border-radius:8px;white-space:nowrap;flex:none}
+.scene-body{display:grid;grid-template-columns:minmax(340px,5fr) minmax(420px,7fr);gap:16px;align-items:start}
+@media(max-width:960px){.scene-body{grid-template-columns:1fr}.brand-title{display:none}.credit{display:none}}
+.col-left,.col-right{display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.panel-title{font-size:13.5px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+.panel-title .ic{color:var(--blue)}
+.panel-sub{font-size:11.5px;color:var(--gray-light)}
+.panel-body{padding:16px}
+.filetabs{display:flex;flex-direction:column;gap:6px;padding:12px 12px 0}
+.filetab{display:flex;align-items:center;gap:9px;text-align:left;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);font-size:12.5px;color:var(--gray);transition:all .15s;width:100%}
+.filetab .ic{color:var(--gray-light)}
+.filetab .fname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.filetab .ftag{font-size:10px;color:var(--gray-light);border:1px solid var(--line);border-radius:4px;padding:0 5px;flex:none}
+.filetab:hover{border-color:var(--blue);color:var(--blue)}
+.filetab.active{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.filetab.active .ic{color:var(--blue)}
+.file-check{width:16px;height:16px;border-radius:4px;background:var(--green-bg);border:1px solid var(--green-line);color:var(--green-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.file-check .ic{width:11px;height:11px;color:var(--green-ink);stroke-width:2.4}
+.fileview{display:none;padding:16px}
+.fileview.active{display:block;animation:fadein .2s ease}
+.doc{font-size:13px;color:var(--ink)}
+.doc .doc-title{font-size:15px;font-weight:700;color:var(--navy);text-align:center;margin-bottom:4px;line-height:1.5}
+.doc .doc-sub{text-align:center;font-size:11.5px;color:var(--gray-light);margin-bottom:14px}
+.doc h3{font-size:13.5px;color:var(--navy);margin:16px 0 7px;font-weight:700;display:flex;align-items:center;gap:7px}
+.doc h3:first-of-type{margin-top:4px}
+.doc h4{font-size:12.5px;color:var(--blue);margin:11px 0 5px;font-weight:700}
+.doc p{margin:6px 0;color:var(--ink)}
+.doc .muted{color:var(--gray)}
+.doc .meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.doc .meta-cell{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+.doc .meta-cell .k{font-size:11px;color:var(--gray-light)}
+.doc .meta-cell .v{font-size:13px;font-weight:700;color:var(--navy);margin-top:2px}
+.doc ol,.doc ul{margin:6px 0 6px 20px}
+.doc li{margin:4px 0}
+.doc .quote{border-left:3px solid var(--blue);background:var(--blue-soft);padding:9px 12px;border-radius:0 7px 7px 0;margin:8px 0;font-size:12.5px;color:var(--gray)}
+.doc .excerpt{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0;font-size:12.5px;line-height:1.8}
+.doc .excerpt .ex-h{font-weight:700;color:var(--navy);margin-bottom:5px}
+.sample-flag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.tbl-wrap{overflow-x:auto;margin:8px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+.tbl th{background:var(--bg);color:var(--navy);font-weight:700;text-align:left;padding:8px 10px;border:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:7px 10px;border:1px solid var(--line);color:var(--ink);vertical-align:top}
+.tbl tr:nth-child(even) td{background:#FCFDFE}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .row-red td{background:var(--red-bg)!important;color:var(--red-ink)}
+.tbl .row-red td:first-child{border-left:3px solid var(--red-ink)}
+.tbl .pos{color:var(--green-ink);font-weight:700}
+.tbl .neg{color:var(--red-ink);font-weight:700}
+.tbl .reason{font-size:11.5px;color:var(--gray);min-width:180px}
+.tbl .row-red .reason{color:var(--red-ink)}
+.runbar{padding:16px}
+.btn-run{width:100%;justify-content:center;padding:13px 18px;font-size:14.5px;font-weight:700;border-radius:9px}
+.pipeline{display:none;padding:0 16px 6px}
+.pipeline.show{display:block}
+.step{display:flex;align-items:center;gap:11px;padding:8px 0;font-size:13px;color:var(--gray-light);border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:none}
+.step .s-dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;font-size:11px;font-weight:700;color:var(--gray-light);background:var(--card)}
+.step .s-label{flex:1}
+.step .s-state{font-size:11px;color:var(--gray-light)}
+.step.active{color:var(--blue)}
+.step.active .s-dot{border-color:var(--blue);color:var(--blue)}
+.step.active .s-dot .spin{width:12px;height:12px;border:2px solid var(--blue-soft);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite}
+.step.active .s-state{color:var(--blue)}
+.step.done{color:var(--ink)}
+.step.done .s-dot{border-color:var(--green-ink);background:var(--green-bg);color:var(--green-ink)}
+.step.done .s-state{color:var(--green-ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.output{display:none;padding:0 16px 16px}
+.output.show{display:block;animation:fadein .3s ease}
+.out-block{border:1px solid var(--line);border-radius:9px;padding:14px 16px;margin-top:12px;background:var(--card)}
+.out-block:first-child{margin-top:4px}
+.out-h{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.out-h .ic{color:var(--blue)}
+.out-h .sample-flag{margin-left:auto}
+.out-sub{font-size:12px;font-weight:700;color:var(--blue);margin:12px 0 5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.para{position:relative;padding:8px 11px;border:1.5px solid transparent;border-radius:8px;margin:5px 0;font-size:13px;line-height:1.75;cursor:pointer;transition:border-color .15s,background .15s}
+.para:hover{background:#FAFBFC}
+.para.selected{border-color:var(--blue);background:var(--blue-soft)}
+.para .editmark{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--green-ink);background:var(--green-bg);border:1px solid var(--green-line);border-radius:5px;padding:1px 7px;margin-left:7px;vertical-align:1px}
+.para .hl{background:#FFF3BF;padding:0 2px;border-radius:3px}
+.para ol{margin:5px 0 2px 20px}
+.para li{margin:3px 0}
+.para .lead{font-weight:700;color:var(--navy)}
+.para-hint{position:absolute;top:5px;right:9px;font-size:10px;color:var(--gray-light);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 6px;pointer-events:none}
+.para.selected .para-hint{display:none}
+.refine-toolbar{display:none;align-items:center;gap:8px;flex-wrap:wrap;background:var(--navy);border-radius:9px;padding:10px 13px;margin:0 16px 12px}
+.refine-toolbar.show{display:flex;animation:fadein .2s ease}
+.refine-toolbar .rt-label{font-size:11.5px;color:#B9C6D8;display:flex;align-items:center;gap:6px;margin-right:2px}
+.refine-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:12px;font-weight:600;padding:6px 11px;border-radius:7px;transition:all .15s}
+.refine-btn:hover{background:var(--blue);border-color:var(--blue)}
+.refine-btn.primary{background:var(--blue);border-color:var(--blue)}
+.refine-btn.undo{background:rgba(255,255,255,.06);color:#FFD9A0;border-color:rgba(255,217,160,.4)}
+.refine-btn.undo:hover{background:var(--amber-ink);border-color:var(--amber-ink);color:#fff}
+.rt-custom{display:flex;align-items:center;gap:7px;flex-wrap:wrap;width:100%;margin-top:4px;padding-top:8px;border-top:1px solid rgba(255,255,255,.15)}
+.rt-input{flex:1;min-width:180px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:7px;color:#fff;font-size:12px;padding:6px 10px;font-family:inherit}
+.rt-input::placeholder{color:#A9B6C8}
+.rt-input:focus{outline:none;border-color:var(--blue);background:rgba(255,255,255,.18)}
+.rt-compare{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#B9C6D8;cursor:pointer;white-space:nowrap}
+.rt-compare input{accent-color:var(--blue)}
+.orig-compare{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 10px;margin-bottom:7px;font-size:12px;color:var(--gray)}
+.orig-compare summary{cursor:pointer;font-weight:600;color:var(--gray-light);font-size:11.5px}
+.orig-compare .oc-body{margin-top:5px;line-height:1.7}
+.blocker{display:flex;gap:11px;border:1px solid var(--red-line);background:var(--red-bg);border-radius:9px;padding:12px 14px;margin:8px 0}
+.blocker .b-ic{color:var(--red-ink);flex:none;margin-top:2px}
+.blocker .b-title{font-size:13px;font-weight:700;color:var(--red-ink)}
+.blocker .b-desc{font-size:12.5px;color:var(--ink);margin-top:3px}
+.blocker .b-tag{font-size:11px;color:var(--red-ink);font-weight:700}
+.risk-row{display:flex;gap:12px;border-radius:9px;padding:13px 15px;margin:9px 0;border:1px solid}
+.risk-row .r-light{width:12px;height:12px;border-radius:50%;flex:none;margin-top:4px}
+.risk-row .r-body{flex:1;min-width:0}
+.risk-row .r-title{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.risk-row .r-desc{font-size:12.5px;margin-top:4px;color:var(--ink)}
+.risk-row .r-meta{font-size:11.5px;margin-top:5px;color:var(--gray);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.risk-row.red{background:var(--red-bg);border-color:var(--red-line)}
+.risk-row.red .r-light{background:var(--red-ink)}
+.risk-row.red .r-title{color:var(--red-ink)}
+.risk-row.yellow{background:var(--yellow-bg);border-color:var(--yellow-line)}
+.risk-row.yellow .r-light{background:#D97706}
+.risk-row.yellow .r-title{color:var(--yellow-ink)}
+.risk-row.green{background:var(--green-bg);border-color:var(--green-line)}
+.risk-row.green .r-light{background:var(--green-ink)}
+.risk-row.green .r-title{color:var(--green-ink)}
+.risk-count{font-size:11px;font-weight:700;padding:1px 8px;border-radius:20px;background:rgba(255,255,255,.7);border:1px solid currentColor}
+.todocard{border:1px solid var(--line);border-radius:9px;padding:13px 15px;margin:9px 0;background:var(--card);transition:all .2s}
+.todocard .t-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.todocard .t-level{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px}
+.todocard .t-level.red{background:var(--red-bg);color:var(--red-ink);border:1px solid var(--red-line)}
+.todocard .t-level.yellow{background:var(--yellow-bg);color:var(--yellow-ink);border:1px solid var(--yellow-line)}
+.todocard .t-level.green{background:var(--green-bg);color:var(--green-ink);border:1px solid var(--green-line)}
+.todocard .t-title{font-size:13px;font-weight:700;color:var(--navy)}
+.todocard .t-desc{font-size:12.5px;color:var(--gray);margin:6px 0}
+.todocard .t-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+.todocard .t-status{font-size:12px;font-weight:600;color:var(--amber-ink);display:flex;align-items:center;gap:6px}
+.todocard .t-status .dot{width:7px;height:7px;border-radius:50%;background:var(--amber-ink)}
+.todocard.confirmed{border-color:var(--green-line);background:var(--green-bg)}
+.todocard.confirmed .t-status{color:var(--green-ink)}
+.todocard.confirmed .t-status .dot{background:var(--green-ink)}
+.todocard .t-dept{font-size:11.5px;color:var(--gray)}
+.todo-count{font-size:12px;font-weight:700;color:var(--green-ink);background:var(--green-bg);border:1px solid var(--green-line);border-radius:20px;padding:2px 11px;margin-left:auto}
+.duban-tag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--green-ink);background:var(--green-bg);border:1px solid var(--green-line);border-radius:5px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.duban-tag .ic{width:11px;height:11px}
+.autotask{border:1px dashed var(--blue);background:var(--blue-soft);border-radius:9px;padding:14px 15px}
+.autotask .a-title{font-size:13px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+.autotask .a-row{font-size:12px;color:var(--gray);margin-top:7px;display:flex;gap:7px}
+.autotask .a-row .ic{color:var(--blue);margin-top:2px}
+.autotask .a-row b{color:var(--ink)}
+.autotask .a-safe{margin-top:9px;font-size:11.5px;color:var(--green-ink);background:var(--green-bg);border:1px solid var(--green-line);border-radius:7px;padding:7px 10px;display:flex;gap:7px}
+.audit-log{display:flex;gap:7px;align-items:flex-start;margin-top:10px;font-size:11.5px;color:var(--green-ink);background:var(--green-bg);border:1px solid var(--green-line);border-radius:7px;padding:8px 11px;line-height:1.6}
+.audit-log .ic{flex:none;margin-top:2px}
+.contract-scroll{max-height:640px;overflow-y:auto;padding:18px 20px;scroll-behavior:smooth}
+.contract-scroll .doc-title{font-size:16px}
+.article{padding:11px 13px;border-radius:8px;margin:7px 0;border:1.5px solid transparent;transition:background .3s,border-color .3s;scroll-margin-top:14px}
+.article .a-no{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.article .a-no .a-anchor{font-size:10px;color:var(--gray-light);font-weight:600;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.article .a-text{font-size:12.5px;line-height:1.8;color:var(--ink)}
+.article.flash{border-color:var(--blue);background:var(--blue-soft);animation:flash 1.1s ease 2}
+@keyframes flash{0%,100%{background:var(--blue-soft)}50%{background:#D6E7FF}}
+.article .rev-wrap{margin-top:8px}
+.article .orig{color:var(--red-ink);text-decoration:line-through;text-decoration-color:rgba(185,28,28,.6);background:var(--red-bg);border-radius:6px;padding:7px 10px;font-size:12.5px;line-height:1.75;border:1px solid var(--red-line)}
+.article .rev-add{color:var(--green-ink);background:var(--green-bg);border:1px solid var(--green-line);border-radius:6px;padding:7px 10px;font-size:12.5px;line-height:1.75;margin-top:6px}
+.article .rev-add .rev-tag{font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px;margin-bottom:3px;margin-right:8px}
+.article .rev-undo{margin-top:7px}
+.article.revised{border-color:var(--green-line)}
+.article.dim{display:none}
+.filtertabs{display:flex;gap:7px;flex-wrap:wrap;padding:14px 16px 0}
+.filtertab{border:1px solid var(--line);background:var(--card);color:var(--gray);font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:20px;transition:all .15s}
+.filtertab:hover{border-color:var(--blue);color:var(--blue)}
+.filtertab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.stat-overview{display:flex;gap:10px;padding:13px 16px 0;flex-wrap:wrap}
+.stat-chip{flex:1;min-width:110px;border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:var(--bg)}
+.stat-chip .s-num{font-size:22px;font-weight:800;line-height:1.1}
+.stat-chip .s-lab{font-size:11.5px;color:var(--gray);margin-top:2px}
+.stat-chip.high .s-num{color:var(--red-ink)}
+.stat-chip.mid .s-num{color:var(--yellow-ink)}
+.stat-chip.total .s-num{color:var(--navy)}
+.compliance-banner{display:none;align-items:center;gap:9px;background:var(--green-bg);border:1px solid var(--green-line);color:var(--green-ink);font-size:12.5px;font-weight:600;border-radius:9px;padding:11px 15px;margin:12px 16px 0}
+.compliance-banner.show{display:flex;animation:fadein .3s ease}
+.riskcard{border:1px solid var(--line);border-left-width:4px;border-radius:9px;padding:13px 15px;margin:11px 16px;background:var(--card);cursor:pointer;transition:box-shadow .15s}
+.riskcard:hover{box-shadow:0 3px 12px rgba(18,54,91,.1)}
+.riskcard.high{border-left-color:var(--red-ink)}
+.riskcard.mid{border-left-color:#D97706}
+.riskcard .rc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.riskcard .rc-level{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px}
+.riskcard.high .rc-level{background:var(--red-bg);color:var(--red-ink);border:1px solid var(--red-line)}
+.riskcard.mid .rc-level{background:var(--yellow-bg);color:var(--yellow-ink);border:1px solid var(--yellow-line)}
+.riskcard .rc-view{font-size:11px;font-weight:600;color:var(--gray);border:1px solid var(--line);border-radius:20px;padding:2px 9px}
+.riskcard .rc-loc{font-size:11px;color:var(--blue);font-weight:600;margin-left:auto;display:flex;align-items:center;gap:4px}
+.riskcard .rc-title{font-size:13.5px;font-weight:700;color:var(--navy);margin:8px 0 5px}
+.riskcard .rc-desc{font-size:12.5px;color:var(--ink);line-height:1.7}
+.riskcard .rc-desc b{color:var(--red-ink)}
+.riskcard.mid .rc-desc b{color:var(--yellow-ink)}
+.riskcard .rc-foot{display:flex;align-items:center;gap:9px;margin-top:11px;flex-wrap:wrap}
+.riskcard .rc-hint{font-size:11px;color:var(--gray-light);display:flex;align-items:center;gap:5px}
+.riskcard.applied{background:var(--green-bg);border-color:var(--green-line)}
+.riskcard.applied .rc-title{color:var(--green-ink)}
+.compliance-note{display:flex;gap:10px;align-items:flex-start;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:9px;padding:12px 15px;margin:14px 16px 16px;font-size:12.5px;color:var(--amber-ink);line-height:1.7}
+.compliance-note .ic{flex:none;margin-top:2px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(18,54,91,.45);z-index:100;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex;animation:fadein .2s ease}
+.modal{background:var(--card);border-radius:12px;max-width:600px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:0 12px 48px rgba(18,54,91,.25)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.modal-head .m-title{font-size:15px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:9px}
+.modal-close{border:none;background:none;color:var(--gray-light);padding:4px;display:flex}
+.modal-close:hover{color:var(--red-ink)}
+.modal-body{padding:18px 20px}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+.draft-block{border:1px solid var(--line);border-radius:9px;padding:13px 15px;margin:9px 0;font-size:12.5px}
+.draft-block .d-h{font-weight:700;color:var(--navy);margin-bottom:5px;display:flex;align-items:center;gap:7px}
+.modal .safe-note{font-size:11.5px;color:var(--green-ink);background:var(--green-bg);border:1px solid var(--green-line);border-radius:7px;padding:8px 11px;margin-top:10px;display:flex;gap:7px}
+.toast-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{display:flex;align-items:center;gap:9px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:11px 18px;border-radius:9px;box-shadow:0 6px 24px rgba(18,54,91,.3);animation:toastin .25s ease}
+.toast .ic{color:#7BE0AD}
+.toast.warn .ic{color:#FFD9A0}
+@keyframes toastin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.empty-hint{padding:26px 16px;text-align:center;color:var(--gray-light);font-size:13px}
+.empty-hint .ic{width:30px;height:30px;color:var(--line);margin-bottom:8px}
+/* 引导条 + 模式徽章 */
+.guide-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 13px;margin:-6px 0 16px;font-size:12px;color:var(--gray-light)}
+.guide-mode{display:inline-flex;align-items:center;gap:6px;background:var(--blue-soft);color:var(--navy);border:1px solid #C9E0FF;font-size:11.5px;font-weight:700;padding:3px 11px;border-radius:20px;white-space:nowrap}
+.guide-step{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:20px;border:1px solid transparent;transition:all .2s}
+.guide-step.active{color:var(--blue);background:var(--blue-soft);border-color:#C9E0FF;font-weight:600}
+.guide-arrow{color:var(--gray-light)}
+/* 溯源胶囊 */
+.trace-cap{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--blue);background:var(--blue-soft);border:1px solid #C9E0FF;border-radius:20px;padding:1px 8px;margin-left:2px;cursor:pointer;vertical-align:1px;transition:all .15s;white-space:nowrap}
+.trace-cap:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.trace-cap .ic{width:11px;height:11px}
+.trace-flash{outline:2px solid var(--blue);outline-offset:-2px;animation:traceflash 1s ease 2}
+@keyframes traceflash{0%,100%{box-shadow:0 0 0 0 rgba(22,119,255,0)}50%{box-shadow:0 0 0 5px rgba(22,119,255,.22)}}
+/* 场景一：指令舱 + 画布 */
+.cmd-cabin{padding:14px 16px;border-bottom:1px solid var(--line);background:#FBFCFE}
+.cmd-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cmd-chip{border:1px solid var(--line);background:var(--card);color:var(--gray);font-size:12px;font-weight:600;padding:6px 12px;border-radius:20px;transition:all .15s}
+.cmd-chip:hover{border-color:var(--blue);color:var(--blue)}
+.cmd-chip.active{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.cmd-input{width:100%;min-height:74px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px;line-height:1.7;color:var(--ink);background:var(--card)}
+.cmd-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.1)}
+.cmd-foot{display:flex;justify-content:flex-end;margin-top:10px}
+.canvas-bar{display:none;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.canvas-bar.show{display:flex}
+.canvas-bar .cb-file{font-size:12.5px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:7px}
+.canvas-bar .cb-file .ic{color:var(--blue)}
+.canvas-bar .cb-count{font-size:11.5px;color:var(--gray-light);margin-left:auto}
+.ver-badge{font-size:11px;font-weight:700;color:var(--gray);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+.ver-badge.v2{color:var(--green-ink);background:var(--green-bg);border-color:var(--green-line)}
+/* 场景二：汇流条 + KPI + 问数舱 */
+.conflux-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--line);background:#FBFCFE}
+.conflux-bar .cf-text{font-size:12.5px;color:var(--gray);display:flex;align-items:center;gap:7px;flex:1;min-width:200px}
+.conflux-bar .cf-text .ic{color:var(--blue)}
+.conflux-bar .cf-text b{color:var(--navy)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 12px}
+@media(max-width:1200px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi-card{border:1px solid var(--line);border-radius:9px;padding:12px 13px;background:var(--bg)}
+.kpi-card .k-num{font-size:19px;font-weight:800;color:var(--navy);line-height:1.2}
+.kpi-card .k-lab{font-size:11.5px;color:var(--gray);margin-top:3px}
+.kpi-card.warn .k-num{color:var(--red-ink)}
+.kpi-card.good .k-num{color:var(--green-ink)}
+.qa-cabin{display:none;border-top:1px solid var(--line);margin-top:6px;padding:14px 16px 16px;background:#FBFCFE}
+.qa-cabin.show{display:block;animation:fadein .3s ease}
+.qa-cabin .qa-title{font-size:13.5px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.qa-cabin .qa-title .ic{color:var(--blue)}
+.qa-bubbles{display:flex;flex-direction:column;gap:7px;margin-bottom:11px}
+.qa-bubble{text-align:left;border:1px solid #C9E0FF;background:var(--blue-soft);color:var(--navy);font-size:12.5px;font-weight:600;padding:9px 13px;border-radius:14px;border-bottom-left-radius:4px;transition:all .15s;display:flex;gap:8px;align-items:flex-start}
+.qa-bubble .ic{color:var(--blue);margin-top:2px}
+.qa-bubble:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.qa-bubble:hover .ic{color:#fff}
+.qa-inputrow{display:flex;gap:8px;margin-bottom:12px}
+.qa-input{flex:1;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-family:inherit;font-size:13px;color:var(--ink);background:var(--card)}
+.qa-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.1)}
+.qa-flow{display:flex;flex-direction:column;gap:10px}
+.qa-q{align-self:flex-end;max-width:88%;background:var(--blue);color:#fff;font-size:12.5px;font-weight:600;padding:8px 13px;border-radius:14px;border-bottom-right-radius:4px}
+.qa-answer{align-self:flex-start;width:100%;border:1px solid var(--line);border-radius:14px;border-bottom-left-radius:4px;background:var(--card);padding:12px 14px;font-size:12.5px}
+.qa-answer .ans-h{font-weight:700;color:var(--navy);display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.qa-answer .ans-h .ic{color:var(--blue)}
+.qa-answer .ans-tag{font-size:10.5px;color:var(--blue);background:var(--blue-soft);border:1px solid #C9E0FF;border-radius:5px;padding:0 6px;margin-left:auto}
+.bar-chart{display:flex;flex-direction:column;gap:9px;margin:6px 0}
+.bar-row{display:grid;grid-template-columns:130px 1fr 64px;align-items:center;gap:9px;font-size:11.5px}
+.bar-row .b-lab{color:var(--gray);text-align:right}
+.bar-row .b-track{display:block;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;height:18px;position:relative;overflow:hidden}
+.bar-row .b-fill{display:block;height:100%;border-radius:inherit;min-width:6px}
+.bar-row .b-val{font-weight:700;font-variant-numeric:tabular-nums}
+.resolution-card{border:1px solid var(--green-line);background:var(--green-bg);border-radius:9px;padding:11px 13px;margin:7px 0}
+.resolution-card .res-h{font-size:12.5px;font-weight:700;color:var(--green-ink);display:flex;align-items:center;gap:7px}
+.resolution-card .res-meta{font-size:11.5px;color:var(--gray);margin-top:4px}
+.resolution-card .res-meta b{color:var(--ink)}
+/* 场景三：协作空间 */
+.collab-tabs{display:flex;gap:6px;padding:12px 12px 0}
+.collab-tab{flex:1;border:1px solid var(--line);background:var(--card);color:var(--gray);font-size:12.5px;font-weight:600;padding:8px 10px;border-radius:var(--radius-sm);transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.collab-tab .ic{color:var(--gray-light)}
+.collab-tab.active{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.collab-tab.active .ic{color:var(--blue)}
+.collab-view{display:none;padding:14px}
+.collab-view.active{display:block;animation:fadein .2s ease}
+.msg-flow{display:flex;flex-direction:column;gap:11px;max-height:430px;overflow-y:auto;padding-right:4px}
+.msg{display:flex;gap:9px}
+.msg .m-avatar{width:30px;height:30px;border-radius:8px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.msg .m-body{flex:1;min-width:0}
+.msg .m-role{font-size:11.5px;font-weight:700;color:var(--navy)}
+.msg .m-role span{font-weight:600;color:var(--gray-light);margin-left:6px}
+.msg .m-text{font-size:12.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;border-top-left-radius:3px;padding:8px 11px;margin-top:3px;line-height:1.7}
+.msg .m-link{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--blue);font-weight:600;cursor:pointer;margin-top:5px}
+.msg .m-link:hover{text-decoration:underline}
+.msg.self .m-avatar{background:var(--navy);color:#fff}
+.msg.xq .m-avatar{background:var(--green-bg);color:var(--green-ink);border:1px solid var(--green-line)}
+.xq-reply{border:1px solid var(--green-line);background:var(--green-bg);border-radius:10px;border-top-left-radius:3px;padding:10px 12px;margin-top:3px;font-size:12.5px}
+.xq-reply .xq-h{font-weight:700;color:var(--green-ink);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.xq-reply .xq-line{display:flex;gap:7px;margin:4px 0;color:var(--ink)}
+.xq-reply .xq-line .ic{margin-top:2px}
+.at-bar{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.at-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #C9E0FF;background:var(--blue-soft);color:var(--blue);font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:20px;margin-bottom:8px;cursor:pointer}
+.at-chip:hover{background:var(--blue);color:#fff}
+.at-inputrow{display:flex;gap:8px}
+.at-input{flex:1;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-family:inherit;font-size:12.5px;color:var(--ink);background:var(--card)}
+.at-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.1)}
+.board-status{padding:12px 16px;font-size:12.5px;color:var(--gray-light);display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.board-status .ic{color:var(--blue)}
+/* 场景四：Skill 抽屉 + 定位条 + 移交单 */
+.skill-drawer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:16px}
+.skill-drawer .sd-h{font-size:13.5px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.skill-drawer .sd-h .ic{color:var(--blue)}
+.skill-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:1100px){.skill-cards{grid-template-columns:1fr}}
+.skill-card{border:1px solid var(--line);border-radius:9px;padding:12px 13px;background:var(--bg);cursor:pointer;transition:all .15s;position:relative}
+.skill-card:hover{border-color:var(--blue)}
+.skill-card.active{border-color:var(--blue);background:var(--blue-soft)}
+.skill-card .sk-name{font-size:12.5px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:7px}
+.skill-card .sk-name .ic{color:var(--blue)}
+.skill-card .sk-desc{font-size:11px;color:var(--gray);margin-top:5px;line-height:1.6}
+.skill-card .sk-badge{position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;color:var(--green-ink);background:var(--green-bg);border:1px solid var(--green-line);border-radius:20px;padding:1px 8px}
+.skill-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.skill-rules-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--gray);font-size:12px;font-weight:600;padding:7px 12px;border-radius:var(--radius-sm)}
+.skill-rules-btn:hover{border-color:var(--blue);color:var(--blue)}
+.skill-rules{display:none;margin-top:11px;border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:var(--bg)}
+.skill-rules.show{display:block;animation:fadein .2s ease}
+.skill-rules ol{margin:0 0 0 20px;columns:2;column-gap:28px}
+@media(max-width:900px){.skill-rules ol{columns:1}}
+.skill-rules li{font-size:11.5px;color:var(--gray);margin:5px 0;break-inside:avoid;line-height:1.6}
+.skill-rules li b{color:var(--navy)}
+.locate-bar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid var(--line);background:#FBFCFE}
+.locate-bar .lb-lab{font-size:11px;color:var(--gray-light);display:flex;align-items:center;gap:5px}
+.locate-toggle{border:1px solid var(--line);background:var(--card);color:var(--gray);font-size:11px;font-weight:600;padding:4px 9px;border-radius:20px}
+.locate-toggle.active{background:var(--red-bg);border-color:var(--red-line);color:var(--red-ink)}
+.locate-anchor{border:1px solid #C9E0FF;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px}
+.locate-anchor:hover{background:var(--blue);color:#fff}
+.handover-table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+.handover-table th{background:var(--bg);color:var(--navy);text-align:left;padding:7px 9px;border:1px solid var(--line)}
+.handover-table td{padding:7px 9px;border:1px solid var(--line);vertical-align:top}
+.sign-row{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}
+.sign-box{flex:1;min-width:200px;border:1px dashed var(--line);border-radius:9px;padding:12px 14px;font-size:12px;color:var(--gray)}
+.sign-box .sg-t{font-weight:700;color:var(--navy);margin-bottom:8px}
+.sign-box .sg-line{border-bottom:1px solid var(--line);height:26px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 6a3 3 0 0 1 0 6M18 20c0-2-1-3.5-2.5-4.3"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v12H3z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-trace" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></symbol>
+  <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo"><svg class="ic"><use href="#i-logo"/></svg></div>
+    <div class="brand-text">
+      <div class="brand-name">千问办公 <span class="badge-amber"><span class="dot"></span>演示样本</span></div>
+      <div class="brand-title">出版传媒「编 · 印 · 发 · 管」核心业务场景交互演示工作台</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <button class="btn" id="resetBtn"><svg class="ic"><use href="#i-reset"/></svg>重置当前场景演示</button>
+    <button class="btn" id="fsBtn"><svg class="ic"><use href="#i-expand"/></svg>全屏演示</button>
+    <div class="credit">北京中企云软网络科技有限公司<br>阿里云企业应用服务（FDE）伙伴</div>
+  </div>
+</header>
+
+<nav class="tabbar" id="tabbar">
+  <button class="tab active" data-tab="1"><span class="tno">1</span>典型场景一：新书选题论证归集与多渠道营销精修</button>
+  <button class="tab" data-tab="2"><span class="tno">2</span>典型场景二：多出版单位经营报告与印制预算核查</button>
+  <button class="tab" data-tab="3"><span class="tno">3</span>典型场景三：重点出版工程「编·校·印·发」多源追踪督办</button>
+  <button class="tab" data-tab="4"><span class="tno">4</span>典型场景四：图书出版及数字版权合同多视角风险初审</button>
+</nav>
+
+<main>
+  <section class="scene active" id="scene-1">
+    <div class="scene-banner">
+      <div class="banner-main">
+        <div class="banner-title"><svg class="ic lg" style="color:var(--blue)"><use href="#i-book"/></svg>新书选题论证归集与多渠道营销精修</div>
+        <div class="banner-meta">
+          <span class="banner-caps"><svg class="ic"><use href="#i-folder"/></svg>本地工作空间 + 同屏人机共创</span>
+          <span class="banner-value">指令驱动归集书稿、作者与竞品数据，一次生成在线文档画布，同屏框选即可精修调性。</span>
+        </div>
+      </div>
+      <span class="tag-green"><svg class="ic"><use href="#i-clock"/></svg>半天 → 15 分钟内</span>
+    </div>
+    <div class="scene-body"><div class="col-left">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title"><svg class="ic"><use href="#i-folder"/></svg>本地文件夹上下文 · 已挂载 3/3 份本地文件</div>
+      <span class="badge-amber"><span class="dot"></span>演示样本</span>
+    </div>
+    <div class="filetabs" data-filegroup="s1">
+      <button class="filetab active" data-file="s1f1"><span class="file-check"><svg class="ic"><use href="#i-check"/></svg></span><svg class="ic"><use href="#i-doc"/></svg><span class="fname">《大河城记》书稿目录与样章.docx</span><span class="ftag">DOCX</span></button>
+      <button class="filetab" data-file="s1f2"><span class="file-check"><svg class="ic"><use href="#i-check"/></svg></span><svg class="ic"><use href="#i-doc"/></svg><span class="fname">作者学术履历与专家审读意见.docx</span><span class="ftag">DOCX</span></button>
+      <button class="filetab" data-file="s1f3"><span class="file-check"><svg class="ic"><use href="#i-check"/></svg></span><svg class="ic"><use href="#i-sheet"/></svg><span class="fname">同类城市文化畅销书市场竞品表.xlsx</span><span class="ftag">XLSX</span></button>
+    </div>
+    <div class="fileview active" id="s1f1">
+      <div class="doc">
+        <div class="doc-title">《大河城记：近代城市文化图考》<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">书稿目录与样章 · 人文社科分社报送</div>
+        <h3><svg class="ic"><use href="#i-book"/></svg>选题基本信息</h3>
+        <div class="meta-grid" id="s1f1meta">
+          <div class="meta-cell"><div class="k">篇幅</div><div class="v">约 18 万字</div></div>
+          <div class="meta-cell"><div class="k">历史图档</div><div class="v">160 幅</div></div>
+          <div class="meta-cell"><div class="k">开本装帧</div><div class="v">16 开精装</div></div>
+        </div>
+        <h3><svg class="ic"><use href="#i-doc"/></svg>六章完整目录</h3>
+        <ol>
+          <li>河海交汇与近代商埠的崛起</li>
+          <li>百年老字号与市井百工图谱</li>
+          <li>租界街区与城市空间肌理</li>
+          <li>水陆码头与商贸网络流转</li>
+          <li>市井声腔与民间信仰图景</li>
+          <li>城市记忆的保护与当代活化</li>
+        </ol>
+        <h3><svg class="ic"><use href="#i-edit"/></svg>样章节选</h3>
+        <div class="excerpt"><div class="ex-h">第一章 · 河海交汇与近代商埠的崛起</div><p class="muted">大河入海处，泥沙淤积出沃野，也淤积出码头。自开埠通商以来，河海交汇的地理禀赋使这座城迅速成为南北货殖的枢纽：漕粮、海盐、棉布与洋货在此集散，票号与钱庄沿河而立，近代商埠的轮廓在水陆之间悄然成形。本章以 42 幅历史图档为证，复原开埠初期「因河而兴、因海而盛」的城市发生史。</p></div>
+        <div class="excerpt"><div class="ex-h">第二章 · 百年老字号与市井百工图谱</div><p class="muted">老字号是城市最鲜活的记忆载体。酱园、茶庄、绸缎庄、铜匠铺与书局，沿街铺陈出一幅市井百工图谱。本章走访 27 家百年老号，辑录 68 幅老照片与手绘招牌，以「一店一史」的笔法，记录手艺、商规与市井烟火如何在时代更迭中存续与转身。</p></div>
+      </div>
+    </div>
+    <div class="fileview" id="s1f2">
+      <div class="doc">
+        <div class="doc-title">作者学术履历与专家审读意见<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">选题论证附件 · 模拟数据</div>
+        <h3><svg class="ic"><use href="#i-users"/></svg>作者履历 · 林教授</h3>
+        <p>城市史学者，长期深耕近代商埠与城市文化研究，主持多项城市记忆整理工程，具备扎实的史料功底与公众写作能力。</p>
+        <div class="meta-grid" id="s1f2meta">
+          <div class="meta-cell"><div class="k">既往专著</div><div class="v">《近代商埠记忆》</div></div>
+          <div class="meta-cell"><div class="k">累计实销</div><div class="v">4.3 万册</div></div>
+          <div class="meta-cell"><div class="k">文化垂直粉丝</div><div class="v">18 万</div></div>
+        </div>
+        <h3><svg class="ic"><use href="#i-check"/></svg>专家审读推荐评语</h3>
+        <div class="quote">「书稿以图证史、以史释城，160 幅历史图档与严谨考据相互印证，兼具学术厚度与大众可读性，是近年城市文化题材中少见的扎实之作。」<br><span class="muted">—— 文史专家 · 研究员（演示脱敏）</span></div>
+        <div class="quote">「作者既有学院派的史料驾驭力，又有面向公众的叙事温度，前作已验证市场号召力，本书具备成为长销文化读物的潜质。」<br><span class="muted">—— 文史专家 · 教授（演示脱敏）</span></div>
+      </div>
+    </div>
+    <div class="fileview" id="s1f3">
+      <div class="doc">
+        <div class="doc-title">同类城市文化畅销书市场竞品表<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">6 款竞品 · 模拟数据</div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="s1f3tbl">
+            <thead><tr><th>竞品书名</th><th class="num">定价</th><th class="num">实销</th><th>装帧</th><th class="num">退货率</th><th>核心卖点</th></tr></thead>
+            <tbody>
+              <tr><td>《运河边上的老城》</td><td class="num">58 元</td><td class="num">6.2 万册</td><td>精装</td><td class="num">8.5%</td><td>运河城市影像志</td></tr>
+              <tr><td>《近代建筑里的中国》</td><td class="num">68 元</td><td class="num">3.8 万册</td><td>精装</td><td class="num">11.2%</td><td>建筑测绘图档</td></tr>
+              <tr><td>《市井百业图说》</td><td class="num">48 元</td><td class="num">8.5 万册</td><td>平装</td><td class="num">6.8%</td><td>百业手绘图谱</td></tr>
+              <tr><td>《商埠百年风物志》</td><td class="num">78 元</td><td class="num">2.8 万册</td><td>精装</td><td class="num">14.5%</td><td>商埠风物考证</td></tr>
+              <tr><td>《老字号里的烟火气》</td><td class="num">56 元</td><td class="num">4.9 万册</td><td>平装</td><td class="num">9.1%</td><td>老字号口述史</td></tr>
+              <tr><td>《城市漫步图鉴》</td><td class="num">52 元</td><td class="num">7.1 万册</td><td>平装</td><td class="num">7.3%</td><td>CityWalk 路线</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:11.5px;margin-top:8px">注：以上书名、定价与销量均为脱敏模拟数据，仅用于演示跨文件比对逻辑。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col-right">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title"><svg class="ic"><use href="#i-spark"/></svg>同屏文档画布 · 指令驱动生成</div>
+      <span class="panel-sub">点选段落精修 · 双向溯源</span>
+    </div>
+    <div class="cmd-cabin">
+      <div class="cmd-chips" id="s1Chips">
+        <button class="cmd-chip active" data-cmd="1">立项论证 + 三平台宣发全套生成</button>
+        <button class="cmd-chip" data-cmd="2">聚焦竞品定价卡位与首印测算</button>
+      </div>
+      <textarea class="cmd-input" id="s1CmdInput">读取本地《大河城记》样章、作者履历与 6 款竞品 Excel，完成立项定价印量论证，并同步产出电商详情页、60 秒短视频口播与公众号导读。</textarea>
+      <div class="cmd-foot"><button class="btn btn-primary" id="s1Send"><svg class="ic"><use href="#i-send"/></svg>发送指令生成画布</button></div>
+    </div>
+    <div class="pipeline" id="s1Pipeline">
+      <div class="step" data-step="1"><span class="s-dot">1</span><span class="s-label">解析书稿目录与样章</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="2"><span class="s-dot">2</span><span class="s-label">比对 6 款竞品定价与印量</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="3"><span class="s-dot">3</span><span class="s-label">生成选题立项论证</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="4"><span class="s-dot">4</span><span class="s-label">裂变多平台宣发文案</span><span class="s-state">等待</span></div>
+    </div>
+    <div class="canvas-bar" id="s1CanvasBar">
+      <span class="cb-file"><svg class="ic"><use href="#i-doc"/></svg>《大河城记》立项论证与宣发矩阵.docx</span>
+      <span class="cb-count" id="s1CharCount">0 字符</span>
+      <span class="ver-badge" id="s1VerBadge">v1 初稿</span>
+    </div>
+    <div class="refine-toolbar" id="s1Toolbar">
+      <span class="rt-label"><svg class="ic"><use href="#i-edit"/></svg>已框选段落 · 一键精修</span>
+      <button class="refine-btn" data-scene="1" data-variant="compact">压实为总编室立项会 3 条数字化理由</button>
+      <button class="refine-btn" data-scene="1" data-variant="citywalk">切换为面向青年读者的 CityWalk 轻快科普调性</button>
+      <button class="refine-btn" data-scene="1" data-variant="classic">切换为厚重典雅的人文馆藏调性</button>
+      <button class="refine-btn undo" data-scene="1" data-action="undo"><svg class="ic"><use href="#i-undo"/></svg>一键版本回退</button>
+      <span class="rt-custom">
+        <input type="text" class="rt-input" data-scene="1" placeholder="自定义微调指令，如：压缩到 80 字 / 更口语化 / 更正式典雅">
+        <button class="refine-btn" data-scene="1" data-action="custom">应用</button>
+        <label class="rt-compare"><input type="checkbox" class="rt-cmp" data-scene="1">显示原稿对比</label>
+      </span>
+    </div>
+    <div class="output" id="s1Output"></div>
+    <div class="empty-hint" id="s1Empty"><svg class="ic"><use href="#i-spark"/></svg><br>选用或编辑上方策划指令并发送，生成在线文档画布</div>
+  </div>
+</div></div>
+  </section>
+
+  <section class="scene" id="scene-2">
+    <div class="scene-banner">
+      <div class="banner-main">
+        <div class="banner-title"><svg class="ic lg" style="color:var(--blue)"><use href="#i-chart"/></svg>多出版单位经营报告与印制预算核查</div>
+        <div class="banner-meta">
+          <span class="banner-caps"><svg class="ic"><use href="#i-chart"/></svg>多表勾稽驾驶舱 + 高管交互问数</span>
+          <span class="banner-value">自动汇流多社月报与预算明细，生成异常勾稽驾驶舱，高管现场追问实时穿透底账与图表。</span>
+        </div>
+      </div>
+      <span class="tag-green"><svg class="ic"><use href="#i-clock"/></svg>3 小时 → 10 分钟内</span>
+    </div>
+    <div class="scene-body"><div class="col-left">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title"><svg class="ic"><use href="#i-folder"/></svg>本地工作空间 · 4 份月度文件</div>
+      <span class="badge-amber"><span class="dot"></span>演示样本</span>
+    </div>
+    <div class="filetabs" data-filegroup="s2">
+      <button class="filetab active" data-file="s2f1"><svg class="ic"><use href="#i-doc"/></svg><span class="fname">人文社科分社11月经营报告.docx</span><span class="ftag">DOCX</span></button>
+      <button class="filetab" data-file="s2f2"><svg class="ic"><use href="#i-doc"/></svg><span class="fname">少儿出版分社11月经营报告.docx</span><span class="ftag">DOCX</span></button>
+      <button class="filetab" data-file="s2f3"><svg class="ic"><use href="#i-doc"/></svg><span class="fname">教育科技分社11月经营报告.docx</span><span class="ftag">DOCX</span></button>
+      <button class="filetab" data-file="s2f4"><svg class="ic"><use href="#i-sheet"/></svg><span class="fname">集团11月纸张印装及营销预算执行明细表.xlsx</span><span class="ftag">XLSX</span></button>
+    </div>
+    <div class="fileview active" id="s2f1">
+      <div class="doc">
+        <div class="doc-title">人文社科分社 11 月经营报告<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">月度经营 · 模拟数据</div>
+        <h3><svg class="ic"><use href="#i-chart"/></svg>核心经营指标</h3>
+        <div class="meta-grid">
+          <div class="meta-cell"><div class="k">发货码洋</div><div class="v">680 万元</div></div>
+          <div class="meta-cell"><div class="k">实洋</div><div class="v">395 万元</div></div>
+          <div class="meta-cell"><div class="k">回款率</div><div class="v">93.8%</div></div>
+        </div>
+        <h3><svg class="ic"><use href="#i-flag"/></svg>需集团协调事项</h3>
+        <div class="quote" id="s2f1coord">申请集团协调印务中心，为重点主题图书开辟印制「绿色通道」，保障重点出版工程按期下厂。</div>
+        <h3><svg class="ic"><use href="#i-sheet"/></svg>纸张印装费预算执行</h3>
+        <p>预算 <b>120,000 元</b>，实际 <b>114,000 元</b>，<span style="color:var(--green-ink);font-weight:700">节约 5.0%</span>。通过集中拼版与纸张集采实现降本。</p>
+      </div>
+    </div>
+    <div class="fileview" id="s2f2">
+      <div class="doc">
+        <div class="doc-title">少儿出版分社 11 月经营报告<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">月度经营 · 模拟数据</div>
+        <h3><svg class="ic"><use href="#i-chart"/></svg>核心经营亮点</h3>
+        <p>科普绘本系列双十一销售突破 <b>1.8 万册</b>，带动少儿板块整体实洋环比增长。</p>
+        <h3><svg class="ic"><use href="#i-warn"/></svg>直播投流费超支说明</h3>
+        <div class="meta-grid">
+          <div class="meta-cell"><div class="k">预算</div><div class="v">50,000 元</div></div>
+          <div class="meta-cell"><div class="k">实际</div><div class="v">64,000 元</div></div>
+          <div class="meta-cell"><div class="k">偏差</div><div class="v" style="color:var(--red-ink)">+28.0%</div></div>
+        </div>
+        <div class="quote" id="s2f2over">超支动因：临时加投两场头部母婴科普达人专场直播，带动该系列 ROI 达 <b>1:4.6</b>，属战略性加投，建议集团予以追认。</div>
+      </div>
+    </div>
+    <div class="fileview" id="s2f3">
+      <div class="doc">
+        <div class="doc-title">教育科技分社 11 月经营报告<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">月度经营 · 模拟数据</div>
+        <h3><svg class="ic"><use href="#i-chart"/></svg>核心经营情况</h3>
+        <p>秋季同步教辅补货激增，紧急加印 <b>3 万册</b>，保障开学季渠道供应。</p>
+        <h3><svg class="ic"><use href="#i-warn"/></svg>大宗纸张印装费超支说明</h3>
+        <div class="meta-grid" id="s2f3over">
+          <div class="meta-cell"><div class="k">预算</div><div class="v">250,000 元</div></div>
+          <div class="meta-cell"><div class="k">实际</div><div class="v">310,000 元</div></div>
+          <div class="meta-cell"><div class="k">偏差</div><div class="v" style="color:var(--red-ink)">+24.0%</div></div>
+        </div>
+        <div class="quote">超支动因：紧急加印 3 万册致大宗纸张与印装费刚性上升，建议集团统筹印务产能与纸张集采以平抑成本。</div>
+        <h3><svg class="ic"><use href="#i-flag"/></svg>需集团协调事项</h3>
+        <div class="quote" id="s2f3coord">申请集团信息中心支持数字教育平台接口联调，打通教辅配套数字资源分发链路。</div>
+      </div>
+    </div>
+    <div class="fileview" id="s2f4">
+      <div class="doc">
+        <div class="doc-title">集团 11 月纸张印装及营销预算执行明细表<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">多科目预算执行 · 模拟数据</div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>单位</th><th>科目</th><th class="num">预算额</th><th class="num">实际支出</th><th class="num">差异金额</th><th class="num">偏差率</th></tr></thead>
+            <tbody>
+              <tr><td>人文社科分社</td><td>纸张印装费</td><td class="num">120,000</td><td class="num">114,000</td><td class="num pos">-6,000</td><td class="num pos">-5.0%</td></tr>
+              <tr><td>人文社科分社</td><td>主题营销费</td><td class="num">40,000</td><td class="num">38,500</td><td class="num pos">-1,500</td><td class="num pos">-3.8%</td></tr>
+              <tr class="row-red"><td>少儿出版分社</td><td>新书直播投流费</td><td class="num">50,000</td><td class="num">64,000</td><td class="num">+14,000</td><td class="num">+28.0%</td></tr>
+              <tr><td>少儿出版分社</td><td>纸张印装费</td><td class="num">90,000</td><td class="num">88,000</td><td class="num pos">-2,000</td><td class="num pos">-2.2%</td></tr>
+              <tr class="row-red"><td>教育科技分社</td><td>大宗纸张印装费</td><td class="num">250,000</td><td class="num">310,000</td><td class="num">+60,000</td><td class="num">+24.0%</td></tr>
+              <tr><td>教育科技分社</td><td>数字平台研发费</td><td class="num">150,000</td><td class="num">146,000</td><td class="num pos">-4,000</td><td class="num pos">-2.7%</td></tr>
+              <tr><td>连锁书店发行公司</td><td>门店营销费</td><td class="num">80,000</td><td class="num">79,000</td><td class="num pos">-1,000</td><td class="num pos">-1.3%</td></tr>
+              <tr><td>连锁书店发行公司</td><td>物流配送费</td><td class="num">60,000</td><td class="num">61,500</td><td class="num neg">+1,500</td><td class="num neg">+2.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:11.5px;margin-top:8px">注：红色行为偏差率超阈值（±20%）的异常科目，单位与金额均为脱敏模拟数据。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col-right">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title"><svg class="ic"><use href="#i-chart"/></svg>经营异常勾稽驾驶舱 · 高管交互问数</div>
+      <span class="panel-sub">追问实时穿透底账</span>
+    </div>
+    <div class="conflux-bar">
+      <span class="cf-text"><svg class="ic"><use href="#i-layers"/></svg><span>多源月报自动汇流：已接入 <b>3 份分社 Word 月报 + 1 份集团预算明细 Excel</b></span></span>
+      <button class="btn btn-primary" id="s2Run"><svg class="ic"><use href="#i-run"/></svg>执行跨单位自动归集与异常勾稽</button>
+    </div>
+    <div class="pipeline" id="s2Pipeline">
+      <div class="step" data-step="1"><span class="s-dot">1</span><span class="s-label">归集 4 份月度经营文件</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="2"><span class="s-dot">2</span><span class="s-label">勾稽预算执行差异</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="3"><span class="s-dot">3</span><span class="s-label">抓取超支业务动因</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="4"><span class="s-dot">4</span><span class="s-label">生成驾驶舱与统筹卡点</span><span class="s-state">等待</span></div>
+    </div>
+    <div class="output" id="s2Output"></div>
+    <div class="qa-cabin" id="s2QA">
+      <div class="qa-title"><svg class="ic"><use href="#i-chat"/></svg>高管现场交互问数舱 · 对账追问流<span class="sample-flag">演示样本</span></div>
+      <div class="qa-bubbles">
+        <button class="qa-bubble" data-qa="1"><svg class="ic"><use href="#i-chat"/></svg>少儿社直播超支 28%（+1.4 万）投了哪两场？ROI 1:4.6 怎么算的？</button>
+        <button class="qa-bubble" data-qa="2"><svg class="ic"><use href="#i-chart"/></svg>把四家单位纸张印装与物流预算偏差率拉个横向对比图</button>
+        <button class="qa-bubble" data-qa="3"><svg class="ic"><use href="#i-flag"/></svg>按集团办公会纪要口径，生成带责任部门与截止节点的 3 条督办决议</button>
+      </div>
+      <div class="qa-inputrow">
+        <input type="text" class="qa-input" id="s2QaInput" placeholder="自由问数，如：纸张 / 加印 / 教育 / 直播 / ROI / 卡点 / 回款 / 码洋">
+        <button class="btn btn-primary" id="s2QaAsk"><svg class="ic"><use href="#i-send"/></svg>追问</button>
+      </div>
+      <div class="qa-flow" id="s2Flow"></div>
+    </div>
+    <div class="empty-hint" id="s2Empty"><svg class="ic"><use href="#i-chart"/></svg><br>点击汇流条按钮，生成经营异常勾稽驾驶舱与高管问数舱</div>
+  </div>
+</div></div>
+  </section>
+
+  <section class="scene" id="scene-3">
+    <div class="scene-banner">
+      <div class="banner-main">
+        <div class="banner-title"><svg class="ic lg" style="color:var(--blue)"><use href="#i-flag"/></svg>重点出版工程「编·校·印·发」多源追踪督办</div>
+        <div class="banner-meta">
+          <span class="banner-caps"><svg class="ic"><use href="#i-users"/></svg>团队协作空间 @小Q + 受控自动任务</span>
+          <span class="banner-value">跨部门沟通流 @小Q 穿透排查档期风险，联动督办看板人工派单，受控自动任务杜绝擅自群发。</span>
+        </div>
+      </div>
+      <span class="tag-green"><svg class="ic"><use href="#i-clock"/></svg>排期对齐耗时减少 70%+</span>
+    </div>
+    <div class="scene-body"><div class="col-left">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title"><svg class="ic"><use href="#i-users"/></svg>「秋季重点出版工程」跨部门协作空间</div>
+      <span class="badge-amber"><span class="dot"></span>演示样本</span>
+    </div>
+    <div class="collab-tabs" id="s3CollabTabs">
+      <button class="collab-tab active" data-collab="flow"><svg class="ic"><use href="#i-chat"/></svg>协作沟通流 (4)</button>
+      <button class="collab-tab" data-collab="ledger"><svg class="ic"><use href="#i-folder"/></svg>空间共享台账 (2份文件)</button>
+    </div>
+    <div class="collab-view active" id="s3CollabFlow">
+      <div class="msg-flow" id="s3MsgFlow">
+        <div id="s3MsgList">
+          <div class="msg"><div class="m-avatar">周</div><div class="m-body"><div class="m-role">总编室 · 周主任<span>置顶</span></div><div class="m-text">已置顶《秋季重点出版工程联席评审纪要.docx》，锁定 6 项重点工程，请各部门每周五汇总档期风险报总编室。</div></div></div>
+          <div class="msg"><div class="m-avatar">赵</div><div class="m-body"><div class="m-role">印务中心 · 赵工</div><div class="m-text">已更新《重点图书编校印装与渠道征订里程碑台账.xlsx》（6 个重点项目），三审三校、版权、下厂与征订状态均已同步。</div><span class="m-link" data-action="viewLedger"><svg class="ic"><use href="#i-arrow"/></svg>查看共享台账</span></div></div>
+          <div class="msg"><div class="m-avatar">陈</div><div class="m-body"><div class="m-role">版权部 · 陈老师</div><div class="m-text">同步：《津门非遗图谱》12 幅馆藏古画授权确认函仍在等待回传，距锁定机台下厂仅剩 3 天，需重点催办。</div></div></div>
+          <div class="msg"><div class="m-avatar">刘</div><div class="m-body"><div class="m-role">连锁书店 · 刘经理</div><div class="m-text">同步：《秋季同步教辅升级版》200 套征订样章延迟 2 天寄出，主纸张已入库，尽快补寄保障征订。</div></div></div>
+        </div>
+        <div class="at-bar">
+          <span class="at-chip" data-action="fillAt"><svg class="ic"><use href="#i-at"/></svg>@小Q 穿透排查档期风险并拆解待办</span>
+          <div class="at-inputrow">
+            <input type="text" class="at-input" id="s3AtInput" value="@小Q 穿透核对本空间评审纪要与里程碑台账，排查撞期风险并拆解待办">
+            <button class="btn btn-primary" id="s3Send"><svg class="ic"><use href="#i-send"/></svg>发送至协作空间</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="collab-view" id="s3CollabLedger">
+      <div class="filetabs" data-filegroup="s3" style="padding:0 0 4px">
+        <button class="filetab active" data-file="s3f1"><svg class="ic"><use href="#i-doc"/></svg><span class="fname">秋季重点出版工程总编室联席评审纪要.docx</span><span class="ftag">DOCX</span></button>
+        <button class="filetab" data-file="s3f2"><svg class="ic"><use href="#i-sheet"/></svg><span class="fname">重点图书编校印装与渠道征订里程碑台账.xlsx</span><span class="ftag">XLSX</span></button>
+      </div>
+      <div class="fileview active" id="s3f1">
+        <div class="doc">
+          <div class="doc-title">秋季重点出版工程总编室联席评审纪要<span class="sample-flag">演示样本</span></div>
+          <div class="doc-sub">总编室 · 编校印发联席 · 模拟数据</div>
+          <h3><svg class="ic"><use href="#i-flag"/></svg>会议决议</h3>
+          <ol>
+            <li>锁定 6 项秋季重点图书工程，实行「编·校·印·发」里程碑周调度。</li>
+            <li>《津门非遗图谱》须在下厂前完成 12 幅馆藏古画授权确认函回传，版权部牵头催办。</li>
+            <li>《秋季同步教辅升级版》主纸张已入库，发行公司须补齐连锁书店 200 套征订样章寄出。</li>
+            <li>其余 4 项按期推进，总编室每周五汇总档期风险并督办。</li>
+          </ol>
+          <h3><svg class="ic"><use href="#i-shield"/></svg>风控要求</h3>
+          <div class="quote">督办信息须经总编室负责人确认后流转，受控自动任务仅生成草稿，绝不擅自群发。</div>
+        </div>
+      </div>
+      <div class="fileview" id="s3f2">
+        <div class="doc">
+          <div class="doc-title">重点图书编校印装与渠道征订里程碑台账<span class="sample-flag">演示样本</span></div>
+          <div class="doc-sub">6 个重点项目 · 模拟数据</div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="s3f2tbl" style="min-width:640px">
+              <thead><tr><th>重点项目</th><th>三审三校</th><th>版权状态</th><th>计划下厂</th><th>主纸张</th><th class="num">书店首配征订</th></tr></thead>
+              <tbody>
+                <tr class="row-red" id="s3rowJinmen"><td>《津门非遗图谱》</td><td>文字三校已过</td><td>12 幅古画授权确认函未回传</td><td>12-12</td><td>已锁定机台</td><td class="num">1,200 套</td></tr>
+                <tr id="s3rowJiaofu"><td>《秋季同步教辅升级版》</td><td>三审三校完成</td><td>版权清晰</td><td>12-15</td><td>已入库</td><td class="num">200 套样章延迟 2 天</td></tr>
+                <tr class="s3-green-row"><td>《大河城记：近代城市文化图考》</td><td>二审中</td><td>版权清晰</td><td>12-20</td><td>已备料</td><td class="num">1,500 册</td></tr>
+                <tr class="s3-green-row"><td>《少儿科普绘本·第三辑》</td><td>三校完成</td><td>版权清晰</td><td>12-18</td><td>已入库</td><td class="num">2,000 册</td></tr>
+                <tr class="s3-green-row"><td>《近代商埠记忆（修订版）》</td><td>三审三校完成</td><td>版权清晰</td><td>12-22</td><td>已备料</td><td class="num">800 册</td></tr>
+                <tr class="s3-green-row"><td>《老字号烟火气图说》</td><td>二审中</td><td>版权清晰</td><td>12-25</td><td>已备料</td><td class="num">1,000 册</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-size:11.5px;margin-top:8px">注：红色行为红灯阻塞项目，项目名与征订数均为脱敏模拟数据。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title"><svg class="ic"><use href="#i-clock"/></svg>受控自动任务配置卡</div>
+      <span class="panel-sub">写窄触发 · 人工门禁</span>
+    </div>
+    <div class="panel-body">
+      <div class="autotask" id="autoTaskCard">
+        <div class="a-title"><svg class="ic"><use href="#i-lock"/></svg>周度档期督办自动任务</div>
+        <div class="a-row"><svg class="ic"><use href="#i-clock"/></svg><span><b>触发条件（写窄）：</b>每周五 16:00，仅扫描本协作空间内的台账与纪要，不触达其他空间。</span></div>
+        <div class="a-row"><svg class="ic"><use href="#i-shield"/></svg><span><b>安全策略：</b>生成督办草稿推送总编室负责人确认，绝不擅自群发。</span></div>
+        <div class="a-safe"><svg class="ic"><use href="#i-check"/></svg>防乱发风控闭环：草稿 → 负责人复核 → 确认分发，全程留痕。</div>
+      </div>
+      <button class="btn btn-primary" id="s3AutoTrigger" style="width:100%;justify-content:center;margin-top:12px"><svg class="ic"><use href="#i-clock"/></svg>模拟周五 16:00 自动任务触发</button>
+    </div>
+  </div>
+</div>
+<div class="col-right">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title"><svg class="ic"><use href="#i-flag"/></svg>空间实时三色预警与督办待办看板</div>
+      <span class="panel-sub">待办须人工确认指派</span>
+    </div>
+    <div class="board-status" id="s3BoardStatus"><svg class="ic"><use href="#i-at"/></svg>等待左侧协作沟通流发送 @小Q 排查指令后实时点亮…</div>
+    <div class="output" id="s3Output"></div>
+    <div class="empty-hint" id="s3Empty"><svg class="ic"><use href="#i-users"/></svg><br>在左侧协作沟通流发送 @小Q 指令，此处实时点亮三色预警与督办待办</div>
+  </div>
+</div></div>
+  </section>
+
+  <section class="scene" id="scene-4">
+    <div class="scene-banner">
+      <div class="banner-main">
+        <div class="banner-title"><svg class="ic lg" style="color:var(--blue)"><use href="#i-shield"/></svg>图书出版及数字版权合同多视角风险初审</div>
+        <div class="banner-meta">
+          <span class="banner-caps"><svg class="ic"><use href="#i-cpu"/></svg>企业专属 Skill + 双栏合同审阅器</span>
+          <span class="banner-value">挂载集团版权合同审查 Skill，三视角全量排雷，双栏红删绿增核销并预览合规初审移交单。</span>
+        </div>
+      </div>
+      <span class="tag-green"><svg class="ic"><use href="#i-clock"/></svg>半天 → 15 分钟内</span>
+    </div>
+    <div class="skill-drawer">
+  <div class="sd-h"><svg class="ic"><use href="#i-cpu"/></svg>集团企业级 Skill 技能抽屉<span class="sample-flag">演示样本</span></div>
+  <div class="skill-cards" id="s4SkillCards">
+    <div class="skill-card active" data-skill="1"><span class="sk-badge">已挂载</span><div class="sk-name"><svg class="ic"><use href="#i-shield"/></svg>出版及数字融媒体版权合同审查 Skill</div><div class="sk-desc">集团法务部 × 版权部 FDE 共创 · 内置 3 视角 12 条审查规则</div></div>
+    <div class="skill-card" data-skill="2"><div class="sk-name"><svg class="ic"><use href="#i-sheet"/></svg>大宗纸张与印装招标核对 Skill</div><div class="sk-desc">资产矩阵 · 集采价格 / 印装产能 / 招标合规核对</div></div>
+    <div class="skill-card" data-skill="3"><div class="sk-name"><svg class="ic"><use href="#i-book"/></svg>外版引进书讯与术语试译 Skill</div><div class="sk-desc">资产矩阵 · 外版书讯评估 / 专业术语试译比对</div></div>
+  </div>
+  <div class="skill-foot">
+    <button class="skill-rules-btn" id="s4RulesBtn"><svg class="ic"><use href="#i-filter"/></svg>查看 Skill 内置风控规则 (12条)</button>
+    <button class="btn btn-primary" id="s4Run" style="margin-left:auto"><svg class="ic"><use href="#i-shield"/></svg>调用已挂载 Skill 执行 15 条全文初审</button>
+  </div>
+  <div class="skill-rules" id="s4Rules">
+    <ol>
+      <li><b>数字权利归属：</b>电子书 / 有声书 / 融媒体权利须明确归属，未约定不得视为授予。</li>
+      <li><b>AI 语料禁令：</b>禁止未经作者书面同意授权第三方公开 AI 大模型语料训练。</li>
+      <li><b>保底可抵扣：</b>首印保底须与实际销售挂钩，预付版税应可抵扣或按比例返还。</li>
+      <li><b>预付分期：</b>预付版税分期支付，避免一次性全额预付形成财务敞口。</li>
+      <li><b>侵权全额追偿：</b>配图侵权由作者担责，出版社追偿不以已收版税 20% 为限。</li>
+      <li><b>配图授权核验：</b>160 幅配图授权链条须完整核验（馆藏古画确认函）。</li>
+      <li><b>清仓宽限期：</b>合同期满设 12 个月自然清仓宽限期，不得径行销毁库存。</li>
+      <li><b>本地管辖：</b>争议管辖优先乙方所在地或合同签订地，避免单方异地管辖。</li>
+      <li><b>结算核查：</b>版税结算周期与销售清单核查权须明确约定。</li>
+      <li><b>修订再版：</b>修订再版须提前通知作者并另行协商印数与版税。</li>
+      <li><b>违约对等：</b>违约责任与逾期出版违约金须对等约定。</li>
+      <li><b>人机协同红线：</b>最终签署须经专业法务与总编终审，AI 仅做初筛排雷。</li>
+    </ol>
+  </div>
+</div>
+<div class="scene-body"><div class="col-left">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title"><svg class="ic"><use href="#i-doc"/></svg>合同原文 · 双栏审阅器</div>
+      <span class="badge-amber"><span class="dot"></span>演示样本</span>
+    </div>
+    <div class="locate-bar" id="s4LocateBar">
+      <span class="lb-lab"><svg class="ic"><use href="#i-locate"/></svg>条款快速定位</span>
+      <button class="locate-toggle" id="s4LocateToggle">只看涉险条款 (6)</button>
+      <button class="locate-anchor" data-art="2">第2条</button>
+      <button class="locate-anchor" data-art="6">第6条</button>
+      <button class="locate-anchor" data-art="8">第8条</button>
+      <button class="locate-anchor" data-art="9">第9条</button>
+      <button class="locate-anchor" data-art="11">第11条</button>
+      <button class="locate-anchor" data-art="15">第15条</button>
+    </div>
+    <div class="contract-scroll" id="contractScroll">
+      <div class="doc">
+        <div class="doc-title">图书出版及数字融媒体版权授权合同<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">甲方（著作权人）：林教授（脱敏） · 乙方（出版者）：人文社科分社（脱敏）<br>作品：《大河城记：近代城市文化图考》（约 18 万字，160 幅配图） · 模拟数据</div>
+        <div class="article" id="art-1" data-art="1"><div class="a-no">第一条 · 作品与授权标的<span class="a-anchor">锚点 1</span></div><div class="a-text">甲方系作品《大河城记：近代城市文化图考》（含文字约 18 万字及配图 160 幅）的著作权人，授权乙方在约定范围内出版发行该作品。作品署名方式为甲方实名署名，乙方不得擅自更改作品名称与署名。</div></div>
+        <div class="article" id="art-2" data-art="2" data-risk="1"><div class="a-no">第二条 · 授权权利种类<span class="a-anchor">锚点 2</span></div><div class="a-text">甲方授予乙方在授权期内以纸质图书形式出版发行该作品的专有出版权。本条未对电子书、有声书等数字出版权利作出约定，亦未就第三方公开 AI 大模型语料训练授权设置任何限制或保留条款。</div></div>
+        <div class="article" id="art-3" data-art="3"><div class="a-no">第三条 · 授权期限与地域<span class="a-anchor">锚点 3</span></div><div class="a-text">授权期限为合同生效之日起 5 年，授权地域为中国大陆地区。期满前 60 日双方可协商续约，未续约的按本合同期满条款处理。</div></div>
+        <div class="article" id="art-4" data-art="4"><div class="a-no">第四条 · 交稿与出版时限<span class="a-anchor">锚点 4</span></div><div class="a-text">甲方应于合同生效后 90 日内交付齐清定稿及全部配图授权文件；乙方应于收到齐清定稿后 120 日内出版。因甲方配图授权瑕疵导致延期的，出版时限相应顺延。</div></div>
+        <div class="article" id="art-5" data-art="5"><div class="a-no">第五条 · 版税计算方式<span class="a-anchor">锚点 5</span></div><div class="a-text">版税按图书定价 × 实际销售数 × 8% 计算。定价调整为 58 元，版税税率随印数阶梯浮动事项由双方另行书面确认。</div></div>
+        <div class="article" id="art-6" data-art="6" data-risk="1"><div class="a-no">第六条 · 首印保底与预付版税<span class="a-anchor">锚点 6</span></div><div class="a-text">乙方承诺首印 30,000 册保底，并于签约后 5 日内一次性全额预付版税人民币 18 万元。该预付款无论实际销量如何均不退不抵，即便实际销售远低于保底印数，甲方亦无义务返还或抵扣任何差额。</div></div>
+        <div class="article" id="art-7" data-art="7"><div class="a-no">第七条 · 版税结算与支付<span class="a-anchor">锚点 7</span></div><div class="a-text">版税每半年结算一次，乙方应于结算期结束后 30 日内向甲方提供销售清单并支付应付版税。甲方有权核查销售与库存数据。</div></div>
+        <div class="article" id="art-8" data-art="8" data-risk="1"><div class="a-no">第八条 · 权利瑕疵担保与侵权责任<span class="a-anchor">锚点 8</span></div><div class="a-text">甲方保证作品不侵犯第三方权利。若因甲方提供的文字或 160 幅配图引发第三方侵权索赔，由乙方先行承担全部赔偿责任，乙方向甲方追偿的上限仅限甲方已收版税的 20%。</div></div>
+        <div class="article" id="art-9" data-art="9" data-risk="1"><div class="a-no">第九条 · 数字与融媒体权利<span class="a-anchor">锚点 9</span></div><div class="a-text">本合同未锁定电子书、有声书及数字融媒体出版权利的归属与行使方式，相关权利视为未明确授予；同时未限制任何一方将作品用于第三方公开 AI 大模型语料训练授权，存在权利外溢风险。</div></div>
+        <div class="article" id="art-10" data-art="10"><div class="a-no">第十条 · 修订与再版<span class="a-anchor">锚点 10</span></div><div class="a-text">作品再版或修订时，甲方有权对内容进行修订，乙方应提前 30 日通知甲方。修订版的版税与印数由双方另行协商。</div></div>
+        <div class="article" id="art-11" data-art="11" data-risk="1"><div class="a-no">第十一条 · 合同期满与库存处理<span class="a-anchor">锚点 11</span></div><div class="a-text">合同期满当日，乙方须立即停止销售并销毁全部库存图书，不设任何自然清仓宽限期（无 12 个月清仓期）。销毁费用由乙方承担，甲方有权监督销毁过程。</div></div>
+        <div class="article" id="art-12" data-art="12"><div class="a-no">第十二条 · 违约责任<span class="a-anchor">锚点 12</span></div><div class="a-text">任何一方违反本合同约定，应赔偿守约方因此遭受的直接损失。乙方逾期出版的，每逾期一日按预付版税的万分之五支付违约金。</div></div>
+        <div class="article" id="art-13" data-art="13"><div class="a-no">第十三条 · 保密条款<span class="a-anchor">锚点 13</span></div><div class="a-text">双方对因履行本合同知悉的商业秘密与未公开内容负有保密义务，未经对方书面同意不得向第三方披露，保密义务不因合同终止而失效。</div></div>
+        <div class="article" id="art-14" data-art="14"><div class="a-no">第十四条 · 不可抗力<span class="a-anchor">锚点 14</span></div><div class="a-text">因不可抗力导致合同无法履行的，受影响方应及时通知对方并提供证明，双方可协商延期履行或解除合同，互不承担违约责任。</div></div>
+        <div class="article" id="art-15" data-art="15" data-risk="1"><div class="a-no">第十五条 · 争议解决与管辖<span class="a-anchor">锚点 15</span></div><div class="a-text">因本合同引起的争议，双方应协商解决；协商不成的，提交甲方（作者）居住地有管辖权的人民法院诉讼解决，构成异地管辖约定。</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col-right">
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title"><svg class="ic"><use href="#i-cpu"/></svg>三视角风险初审 · 红删绿增核销</div>
+      <span class="panel-sub">点击风险卡定位原文</span>
+    </div>
+    <div class="pipeline" id="s4Pipeline">
+      <div class="step" data-step="1"><span class="s-dot">1</span><span class="s-label">深度解析合同全文 15 条</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="2"><span class="s-dot">2</span><span class="s-label">版权法务 / 版税财务 / 编辑发行三视角排雷</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="3"><span class="s-dot">3</span><span class="s-label">生成风险定位与建议修订条款</span><span class="s-state">等待</span></div>
+    </div>
+    <div class="output" id="s4Output">
+      <div class="filtertabs" id="s4Filters">
+        <button class="filtertab active" data-view="all">全部视角 (4)</button>
+        <button class="filtertab" data-view="legal">版权法务视角</button>
+        <button class="filtertab" data-view="finance">版税财务视角</button>
+        <button class="filtertab" data-view="edit">编辑发行视角</button>
+      </div>
+      <div class="stat-overview">
+        <div class="stat-chip high"><div class="s-num" id="statHigh">3</div><div class="s-lab">待处理高危</div></div>
+        <div class="stat-chip mid"><div class="s-num" id="statMid">1</div><div class="s-lab">待处理中危</div></div>
+        <div class="stat-chip total"><div class="s-num" id="statDone">0 / 4</div><div class="s-lab">已合规修订</div></div>
+      </div>
+      <div class="compliance-banner" id="complianceBanner"><svg class="ic lg"><use href="#i-shield"/></svg>全部 4 项风险条款已生成合规修订对照草案，可提交集团法务与责任主编终审签批。</div>
+      <div style="display:flex;align-items:center;gap:10px;padding:13px 16px 0;flex-wrap:wrap">
+        <button class="btn btn-green btn-sm" id="s4ApplyAll"><svg class="ic"><use href="#i-edit"/></svg>一键全部套用修订</button>
+        <button class="btn btn-sm" id="s4Handover"><svg class="ic"><use href="#i-doc"/></svg>预览《合同初审合规移交单》</button>
+        <span class="panel-sub">红删绿增对照 · 支持单条撤回</span>
+      </div>
+      <div id="s4Cards"></div>
+    </div>
+    <div class="empty-hint" id="s4Empty"><svg class="ic"><use href="#i-shield"/></svg><br>在上方 Skill 抽屉调用已挂载技能，执行 15 条全文三视角初审</div>
+    <div class="compliance-note">
+      <svg class="ic lg"><use href="#i-shield"/></svg>
+      <span><b>人机协同红线：</b>AI 负责全量初筛排雷与原文定位，严格遵循出版管理与合同制度，最终签署须经专业法务与总编终审把关。</span>
+    </div>
+  </div>
+</div></div>
+  </section>
+</main>
+
+<div class="modal-overlay" id="autoModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="m-title"><svg class="ic lg" style="color:var(--blue)"><use href="#i-clock"/></svg>待审阅周度督办简报草稿</div>
+      <button class="modal-close" id="autoModalClose"><svg class="ic lg"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="autoModalBody"></div>
+    <div class="modal-foot">
+      <button class="btn" id="autoModalCancel">退回修改</button>
+      <button class="btn btn-green" id="autoModalApprove"><svg class="ic"><use href="#i-send"/></svg>负责人复核通过并分发</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="handoverModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="m-title"><svg class="ic lg" style="color:var(--blue)"><use href="#i-shield"/></svg>合同初审合规移交单</div>
+      <button class="modal-close" id="handoverClose"><svg class="ic lg"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="handoverBody"></div>
+    <div class="modal-foot">
+      <button class="btn" id="handoverCancel">关闭</button>
+      <button class="btn btn-primary" id="handoverPrint"><svg class="ic"><use href="#i-doc"/></svg>导出移交单（演示）</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+"use strict";
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg,type){
+  const w=$("#toastWrap");const t=document.createElement("div");
+  t.className="toast"+(type==="warn"?" warn":"");
+  t.innerHTML=ic(type==="warn"?"warn":"check")+`<span>${msg}</span>`;
+  w.appendChild(t);setTimeout(()=>{t.style.opacity="0";t.style.transition="opacity .3s";setTimeout(()=>t.remove(),320);},2600);
+}
+
+/* ---------- 全局状态 ---------- */
+const state={
+  1:{running:false,selectedKey:null,paras:{},compare:false},
+  2:{running:false},
+  3:{running:false,sent:false},
+  4:{running:false,revised:{},filter:"all",locateOnly:false}
+};
+let activeTab="1";
+
+/* ---------- 四套专属引导条 + 模式徽章 ---------- */
+const GUIDE_STEPS={
+  1:{mode:"模式一 · 指令驱动 × 同屏文档画布",steps:["① 检视本地已挂载选题文件夹（3份）","② 选用或编辑策划指令并发送","③ 右侧文档画布点选段落精修与双向溯源"]},
+  2:{mode:"模式二 · 多表勾稽 × 高管交互问数",steps:["① 汇集多社月报与预算明细表（4份）","② 生成经营异常勾稽驾驶舱","③ 底部点击/输入高管追问气泡实时穿透底账与图表"]},
+  3:{mode:"模式三 · 协作空间 @小Q × 受控自动任务",steps:["① 查看跨部门协作沟通流与共享台账","② 在群聊框发送 @小Q 排查档期风险","③ 右侧看板人工确认派单 / 弹窗复核周五定时草稿"]},
+  4:{mode:"模式四 · 企业 Skill 挂载 × 双栏合同审阅器",steps:["① 从集团 Skill 库检视规则并挂载审查技能","② 穿透 15 条合同执行三视角排雷","③ 双栏红删绿增对照核销并预览《合规初审移交单》"]}
+};
+$$(".scene").forEach(sc=>{
+  const n=sc.id.split("-")[1];const g=GUIDE_STEPS[n];
+  const gb=document.createElement("div");gb.className="guide-bar";gb.dataset.guide=n;
+  gb.innerHTML=`<span class="guide-mode">${ic("layers")}${g.mode}</span>`+g.steps.map((s,i)=>`<span class="guide-step${i===0?" active":""}" data-gstep="${i+1}">${s}</span>`).join('<span class="guide-arrow">→</span>');
+  (sc.querySelector(".skill-drawer")||sc.querySelector(".scene-body")).before(gb);
+});
+function setGuide(n,step){
+  const gb=$(`.guide-bar[data-guide="${n}"]`);if(!gb)return;
+  $$(".guide-step",gb).forEach(s=>s.classList.toggle("active",s.dataset.gstep===String(step)));
+}
+
+/* ---------- Tab / 文件切换 ---------- */
+$$(".tab").forEach(tab=>tab.addEventListener("click",()=>{
+  activeTab=tab.dataset.tab;
+  $$(".tab").forEach(t=>t.classList.toggle("active",t===tab));
+  $$(".scene").forEach(s=>s.classList.toggle("active",s.id==="scene-"+activeTab));
+  setGuide(activeTab,$("#s"+activeTab+"Output").classList.contains("show")?3:1);
+}));
+$$(".filetabs").forEach(group=>{
+  group.addEventListener("click",e=>{
+    const btn=e.target.closest(".filetab");if(!btn)return;
+    $$(".filetab",group).forEach(b=>b.classList.toggle("active",b===btn));
+    const panel=group.closest(".panel");
+    $$(".fileview",panel).forEach(v=>v.classList.toggle("active",v.id===btn.dataset.file));
+    setGuide(activeTab,1);
+  });
+});
+
+/* ---------- 流水线 ---------- */
+function resetPipeline(el){if(!el)return;el.classList.remove("show");$$(".step",el).forEach(s=>{s.classList.remove("active","done");$(".s-dot",s).textContent=s.dataset.step;$(".s-state",s).textContent="等待";});}
+async function runPipeline(el){
+  resetPipeline(el);el.classList.add("show");
+  for(const s of $$(".step",el)){
+    s.classList.add("active");$(".s-dot",s).innerHTML='<span class="spin"></span>';$(".s-state",s).textContent="进行中";
+    await sleep(600+Math.random()*340);
+    s.classList.remove("active");s.classList.add("done");$(".s-dot",s).innerHTML=ic("check");$(".s-state",s).textContent="完成";
+  }
+}
+
+/* ---------- 场景一：精修文案 ---------- */
+const REFINE={1:{
+  p1:{base:`综合书稿体量、作者势能与竞品格局，建议立项《大河城记：近代城市文化图考》，采用 <span class="lead">16 开精装、定价 58 元、首印 1.2 万册</span>。定价卡位竞品 48–78 元主流区间中位，精装对标实销 6.2 万册的《运河边上的老城》，首印量以作者前作 4.3 万册实销与 18 万垂直粉丝为转化底盘，稳健可控。`,
+    compact:{label:"立项会 3 条数字化理由",html:`<ol><li><span class="lead">定价卡位：</span>58 元处于竞品 48–78 元中位，精装对标实销 6.2 万册标杆。</li><li><span class="lead">印量底盘：</span>首印 1.2 万册，依托前作 4.3 万册实销 + 18 万垂直粉丝转化。</li><li><span class="lead">差异壁垒：</span>160 幅图档 + 18 万字考据，目标退货率控制在 8% 以内。</li></ol>`},
+    citywalk:{label:"CityWalk 轻快科普调性",html:`一句话：这是一本可以带着去 CityWalk 的城市记忆手册。16 开精装、58 元、首印 1.2 万册——把 160 幅老图档装进背包，沿着大河与老街边走边读，58 元买一段可以打卡的城市往事，年轻人愿意为「可逛可读」买单。`},
+    classic:{label:"厚重典雅人文馆藏调性",html:`谨按：是书凡十八万言，附图一百六十幅，考近代商埠之兴衰，辑百年老号之烟火。拟以十六开精装梓行，定价五十八元，首印一万二千册。定价酌中于同类，装帧取法乎上，印数核以作者前销四万三千册之实绩，庶几稳慎可行，堪备人文馆藏之选。`}},
+  p2:{base:`<ol><li><span class="lead">以图证史：</span>160 幅历史图档与严谨考据互证，区别于纯文字竞品。</li><li><span class="lead">一店一史：</span>27 家百年老号口述与手绘招牌，市井烟火可触可感。</li><li><span class="lead">学者背书：</span>城市史学者林教授前作实销 4.3 万册，学术厚度与公众可读性兼备。</li></ol>`,
+    compact:{label:"立项会 3 条数字化理由",html:`<ol><li>160 幅图档构成视觉壁垒，竞品多为纯文字或单一测绘。</li><li>27 家老号 + 68 幅老照片，内容颗粒度领先同类。</li><li>作者前作 4.3 万册实销验证号召力，转化风险低。</li></ol>`},
+    citywalk:{label:"CityWalk 轻快科普调性",html:`三个非买不可的理由：① 160 幅老图档，翻书像逛线上城市博物馆；② 27 家老字号「一店一史」，照着书就能去打卡同款酱园茶庄；③ 作者是写过 4.3 万册畅销书的城市史教授，好读不踩雷。`},
+    classic:{label:"厚重典雅人文馆藏调性",html:`其特色有三：一曰图史互证，百六十幅旧影与考据相发；二曰存史于市，二十七家老号各系一传，烟火可掬；三曰名家手笔，林氏前著已销四万三千册，学养与文采兼擅，足为馆藏增重。`}},
+  p3:{base:`6 款竞品实销区间 2.8 万–8.5 万册，定价 48–78 元。平装低价款（《市井百业图说》48 元 / 8.5 万册、《城市漫步图鉴》52 元 / 7.1 万册）走量最佳，精装高价款（《商埠百年风物志》78 元）退货率高达 14.5%。本书以 <span class="lead">58 元精装</span>切入，兼顾质感与价格接受度，避开 78 元高退货陷阱。`,
+    compact:{label:"立项会 3 条数字化理由",html:`<ol><li>竞品实销 2.8 万–8.5 万册，价格带 48–78 元。</li><li>平装低价走量（48–52 元 / 7 万册级），78 元精装退货率 14.5%。</li><li>58 元精装卡中位，质感与接受度平衡，规避高退货区。</li></ol>`},
+    citywalk:{label:"CityWalk 轻快科普调性",html:`看看书架上的对手：48–52 元的平装款最好卖（动辄 7 万册），78 元的精装款反而退货率高到 14.5%。我们定 58 元精装，刚好踩在「买得起又有质感」的甜区，不交智商税。`},
+    classic:{label:"厚重典雅人文馆藏调性",html:`察同类六种，实销自二万八千至八万五千册不等，价在四十八至七十八元之间。平装价廉者走量最盛，精装价昂者退货率至十四点五。今定五十八元精装，酌其中道，既全质感，复避高价滞销之弊。`}},
+  p4:{base:`林教授前作《近代商埠记忆》累计实销 <span class="lead">4.3 万册</span>，沉淀 <span class="lead">18 万</span>文化垂直粉丝，具备私域首发与口碑裂变基础；两位文史专家推荐评语可用于腰封与详情页背书，降低新书冷启动成本。`,
+    compact:{label:"立项会 3 条数字化理由",html:`<ol><li>前作实销 4.3 万册，作者号召力已验证。</li><li>18 万垂直粉丝可作私域首发底盘。</li><li>2 位专家评语供腰封 / 详情页背书，降冷启动成本。</li></ol>`},
+    citywalk:{label:"CityWalk 轻快科普调性",html:`作者自带 18 万文化粉，前作卖过 4.3 万册，新书一发朋友圈就能起量；还有两位文史大佬写推荐语，腰封一印，质感拉满，冷启动不慌。`},
+    classic:{label:"厚重典雅人文馆藏调性",html:`林氏前著《近代商埠记忆》已实销四万三千册，复拥文化垂类受众十八万，足为私域首发之基；更得文史名家二人荐语，可登腰封、入详情页，以壮声势而省启动之费。`}},
+  p5:{base:`【核心卖点卡】大河城记 · 一部可以「按图索城」的近代城市文化图考。<span class="lead">160 幅历史图档 × 18 万字考据 × 27 家百年老号一店一史</span>。16 开精装，定价 58 元。城市史学者林教授继实销 4.3 万册《近代商埠记忆》后全新力作，文史专家联袂推荐。`,
+    compact:{label:"立项会 3 条数字化理由",html:`<ol><li>160 幅图档 × 18 万字 × 27 家老号，内容硬指标。</li><li>16 开精装 / 58 元，质感价格双卡位。</li><li>前作 4.3 万册 + 专家推荐，信任背书。</li></ol>`},
+    citywalk:{label:"CityWalk 轻快科普调性",html:`【卖点卡】把一座城装进背包｜160 幅老图档 + 27 家老字号打卡指南，58 元精装，边逛边读的城市记忆手册。写过 4.3 万册畅销书的城市史教授新作，两位文史大佬盖章推荐。`},
+    classic:{label:"厚重典雅人文馆藏调性",html:`【卖点卡】《大河城记》——以图证史，以史释城。辑旧影一百六十幅，考老号二十七家，凡十八万言。十六开精装，定价五十八元。城市史名家林教授继《近代商埠记忆》后之精心结撰，文史专家共荐，宜读宜藏。`}},
+  p6:{base:`【0–8s 钩子】你每天路过的老街，一百年前长什么样？【8–25s 展开】这本《大河城记》用 160 幅历史图档，把近代商埠的码头、票号、老字号一帧帧复原。【25–45s 信任】作者是写过 4.3 万册畅销书的城市史林教授，27 家百年老号「一店一史」。【45–60s 行动】16 开精装 58 元，点下方链接，带一座城回家。`,
+    compact:{label:"立项会 3 条数字化理由",html:`<ol><li>0–8s 钩子：老街百年前模样。</li><li>8–45s：160 幅图档 + 4.3 万册作者背书。</li><li>45–60s：58 元精装，引导下单。</li></ol>`},
+    citywalk:{label:"CityWalk 轻快科普调性",html:`【0–8s】这条街你天天走，敢信它一百年前是码头？【8–25s】160 幅老图档直接「穿越」，票号、酱园、绸缎庄全给你扒出来。【25–45s】作者是卖过 4.3 万册的城市史教授，27 家老字号照着就能去打卡。【45–60s】58 元精装，戳链接，周末 CityWalk 搭子有了。`},
+    classic:{label:"厚重典雅人文馆藏调性",html:`【起】君日日所经之老街，百年前作何模样？【承】是书辑旧影一百六十幅，近代商埠之码头票号、老号市井，一一复原。【转】作者林氏，前著已销四万三千册，二十七家老号各系一传。【合】十六开精装，定价五十八元，展卷即携一城往事而归。`}},
+  p7:{base:`【导读】河海交汇处，一座城如何因水而兴？《大河城记》以 160 幅历史图档为经、18 万字考据为纬，织出近代商埠的崛起与百年老号的烟火。从漕粮海盐到票号钱庄，从酱园茶庄到铜匠书局，这是一部可以「按图索城」的城市记忆档案。城市史学者林教授全新力作，值得慢读与收藏。`,
+    compact:{label:"立项会 3 条数字化理由",html:`<ol><li>主题：河海交汇处的城市发生史。</li><li>内容：160 幅图档 + 18 万字 + 27 家老号。</li><li>定位：可慢读可收藏的城市记忆档案。</li></ol>`},
+    citywalk:{label:"CityWalk 轻快科普调性",html:`【导读】你逛的老街，以前是码头？《大河城记》用 160 幅老图档 + 27 家老字号故事，把一座城的「前世」扒给你看。58 元精装，周末带它去 CityWalk，边走边对图，比刷手机有意思多了。`},
+    classic:{label:"厚重典雅人文馆藏调性",html:`【导读】河海相激，沃野成埠，一城之兴，实由水始。《大河城记》以旧影百六十幅为经，考据十八万言为纬，自漕粮海盐、票号钱庄，以迄酱园茶庄、铜匠书局，粲然备陈。城市史名家林氏精心结撰，允为慢读珍藏之选。`}}
+}};
+const CMD_TEXT={
+  1:"读取本地《大河城记》样章、作者履历与 6 款竞品 Excel，完成立项定价印量论证，并同步产出电商详情页、60 秒短视频口播与公众号导读。",
+  2:"聚焦 6 款竞品定价与实销数据，测算《大河城记》58 元精装的价格卡位与首印 1.2 万册的合理性，输出定价印量论证要点。"
+};
+
+/* ---------- 段落框选与精修 ---------- */
+function paraHTML(scene,key){return `<div class="para" data-scene="${scene}" data-key="${key}"><span class="para-hint">点击框选精修</span><div class="para-body">${REFINE[scene][key].base}</div></div>`;}
+function initParas(scene){state[scene].paras={};Object.keys(REFINE[scene]).forEach(k=>state[scene].paras[k]={base:REFINE[scene][k].base,current:REFINE[scene][k].base,mark:null});}
+function cap(file,target,label){return `<button class="trace-cap" data-file="${file}" data-target="${target}">${ic("trace")}溯源: ${label}</button>`;}
+function selectPara(para){
+  const scene=para.dataset.scene,key=para.dataset.key;
+  $$(`.para[data-scene="${scene}"]`).forEach(p=>p.classList.toggle("selected",p===para));
+  state[scene].selectedKey=key;$("#s"+scene+"Toolbar").classList.add("show");
+  updateSemantic(scene,key);setGuide(scene,3);
+}
+function updateSemantic(scene,key){
+  const tb=$("#s"+scene+"Toolbar");if(!tb)return;
+  $$(".refine-btn",tb).forEach(b=>b.classList.remove("primary"));
+  if(scene==="1"){const n=parseInt(key.slice(1),10);
+    if(n<=4){const b=$('.refine-btn[data-variant="compact"]',tb);if(b)b.classList.add("primary");}
+    else{["citywalk","classic"].forEach(v=>{const b=$(`.refine-btn[data-variant="${v}"]`,tb);if(b)b.classList.add("primary");});}}
+}
+function updateCanvasMeta(){
+  const txt=($("#s1Output").textContent||"").replace(/\s+/g,"");
+  $("#s1CharCount").textContent=txt.length+" 字符";
+  const any=Object.values(state[1].paras).some(p=>p.mark);
+  const vb=$("#s1VerBadge");vb.textContent=any?"v2 已精修":"v1 初稿";vb.classList.toggle("v2",any);
+}
+function renderParaBody(scene,key){
+  const p=state[scene].paras[key];
+  const body=$(`.para[data-scene="${scene}"][data-key="${key}"] .para-body`);if(!body)return;
+  let h="";
+  if(state[scene].compare&&p.mark)h+=`<details class="orig-compare" open><summary>修改前原稿（点击折叠）</summary><div class="oc-body">${p.base}</div></details>`;
+  h+=p.current;
+  if(p.mark)h+=`<span class="editmark">${ic("edit")}已精修 · ${p.mark}</span>`;
+  body.innerHTML=h;updateCanvasMeta();
+}
+function customRefine(scene,key,instr){
+  const p=state[scene].paras[key];const R=REFINE[scene][key];let html;
+  if(/压缩|简短|精简|缩短|\d+\s*字/.test(instr)){
+    const tmp=document.createElement("div");tmp.innerHTML=p.current;let txt=(tmp.textContent||"").replace(/\s+/g," ").trim();
+    const m=instr.match(/(\d+)\s*字/);const lim=m?parseInt(m[1],10):80;if(txt.length>lim)txt=txt.slice(0,lim)+"……";
+    html=`<span class="hl">〔已按指令压缩至约 ${lim} 字〕</span>${txt}`;
+  }else if(/口语|轻快|青年|citywalk|活泼/i.test(instr)&&R.citywalk)html=R.citywalk.html;
+  else if(/典雅|正式|馆藏|厚重|文言/.test(instr)&&R.classic)html=R.classic.html;
+  else if(/数字化|理由|三条|3\s*条|结论/.test(instr)&&R.compact)html=R.compact.html;
+  else html=`<span class="hl">〔自定义微调〕</span>${p.current}`;
+  p.current=html;p.mark="自定义微调 · "+instr;renderParaBody(scene,key);
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest(".trace-cap"))return;
+  const para=e.target.closest(".para");if(para){selectPara(para);return;}
+  const rb=e.target.closest(".refine-btn");
+  if(rb){
+    const scene=rb.dataset.scene,key=state[scene].selectedKey;
+    if(!key){toast("请先在右栏框选一个段落","warn");return;}
+    const p=state[scene].paras[key];
+    if(rb.dataset.action==="undo"){p.current=p.base;p.mark=null;renderParaBody(scene,key);toast("已回退至原始版本");}
+    else if(rb.dataset.action==="custom"){const inp=$(`.rt-input[data-scene="${scene}"]`);const instr=(inp.value||"").trim();if(!instr){toast("请先输入自定义微调指令","warn");return;}customRefine(scene,key,instr);toast("已按自定义指令微调："+instr);}
+    else{const v=REFINE[scene][key][rb.dataset.variant];p.current=v.html;p.mark=v.label;renderParaBody(scene,key);toast("已就地精修："+v.label);}
+  }
+});
+document.addEventListener("change",e=>{
+  const cmp=e.target.closest(".rt-cmp");if(!cmp)return;
+  const scene=cmp.dataset.scene;state[scene].compare=cmp.checked;
+  Object.keys(state[scene].paras).forEach(k=>{if(state[scene].paras[k].mark)renderParaBody(scene,k);});
+  toast(cmp.checked?"已开启原稿对比":"已关闭原稿对比");
+});
+
+/* ---------- 溯源胶囊 ---------- */
+document.addEventListener("click",e=>{
+  const cp=e.target.closest(".trace-cap");if(!cp)return;
+  e.stopPropagation();
+  const fileId=cp.dataset.file,targetId=cp.dataset.target;const fv=document.getElementById(fileId);if(!fv)return;
+  const panel=fv.closest(".panel");
+  const collabView=fv.closest(".collab-view");
+  if(collabView){$$(".collab-view",panel).forEach(v=>v.classList.toggle("active",v===collabView));$$(".collab-tab",panel).forEach(t=>t.classList.toggle("active",t.dataset.collab==="ledger"));}
+  const group=$(".filetabs",panel);if(group)$$(".filetab",group).forEach(b=>b.classList.toggle("active",b.dataset.file===fileId));
+  $$(".fileview",panel).forEach(v=>v.classList.toggle("active",v.id===fileId));
+  const target=(targetId&&document.getElementById(targetId))||fv;
+  target.classList.remove("trace-flash");void target.offsetWidth;target.classList.add("trace-flash");
+  target.scrollIntoView({behavior:"smooth",block:"center"});
+  setGuide(activeTab,3);toast("已溯源至左栏源文件");
+});
+
+/* ---------- 场景一输出 + 指令舱 ---------- */
+function renderS1(){
+  initParas(1);
+  $("#s1Output").innerHTML=`
+   <div class="out-block">
+     <div class="out-h">${ic("book")}选题立项论证简报<span class="sample-flag">演示样本 / 模拟数据</span></div>
+     <div class="out-sub">${ic("target")}立项结论与定价印量建议${cap("s1f3","s1f3tbl","市场竞品表.xlsx")}${cap("s1f1","s1f1meta","书稿样章.docx")}</div>${paraHTML(1,"p1")}
+     <div class="out-sub">${ic("spark")}三大差异化卖点</div>${paraHTML(1,"p2")}
+     <div class="out-sub">${ic("chart")}市场与竞品判断${cap("s1f3","s1f3tbl","市场竞品表.xlsx")}</div>${paraHTML(1,"p3")}
+     <div class="out-sub">${ic("users")}作者与渠道势能${cap("s1f2","s1f2meta","作者履历.docx")}</div>${paraHTML(1,"p4")}
+   </div>
+   <div class="out-block">
+     <div class="out-h">${ic("send")}一书多平台宣发物料矩阵<span class="sample-flag">演示样本 / 模拟数据</span></div>
+     <div class="out-sub">${ic("sheet")}电商详情页 · 核心卖点卡</div>${paraHTML(1,"p5")}
+     <div class="out-sub">${ic("run")}60 秒短视频 · 荐书口播脚本</div>${paraHTML(1,"p6")}
+     <div class="out-sub">${ic("doc")}公众号 · 导读</div>${paraHTML(1,"p7")}
+   </div>`;
+}
+$("#s1Chips").addEventListener("click",e=>{
+  const ch=e.target.closest(".cmd-chip");if(!ch)return;
+  $$("#s1Chips .cmd-chip").forEach(c=>c.classList.toggle("active",c===ch));
+  $("#s1CmdInput").value=CMD_TEXT[ch.dataset.cmd];setGuide(1,2);
+});
+$("#s1CmdInput").addEventListener("input",()=>setGuide(1,2));
+$("#s1Send").addEventListener("click",()=>runScene(1));
+
+/* ---------- 场景二：驾驶舱 + 问数 ---------- */
+function renderS2(){
+  $("#s2Output").innerHTML=`
+   <div class="out-block">
+     <div class="out-h">${ic("chart")}经营异常勾稽驾驶舱<span class="sample-flag">演示样本 / 模拟数据</span></div>
+     <div class="kpi-grid">
+       <div class="kpi-card"><div class="k-num">680 万</div><div class="k-lab">人文社科码洋 · 回款率 93.8%</div></div>
+       <div class="kpi-card good"><div class="k-num">1.8 万册</div><div class="k-lab">少儿科普绘本双十一销量</div></div>
+       <div class="kpi-card warn"><div class="k-num">2 项</div><div class="k-lab">超阈值预算异常（±20%）</div></div>
+       <div class="kpi-card warn"><div class="k-num">2 项</div><div class="k-lab">需集团统筹跨单位卡点</div></div>
+     </div>
+     <div class="out-sub" style="color:var(--red-ink)">${ic("warn")}需集团统筹协调的 2 项跨单位卡点（置顶）</div>
+     <div class="blocker"><span class="b-ic">${ic("flag")}</span><div><div class="b-title">卡点一 · 重点主题图书印制绿色通道 <span class="b-tag">需集团协调印务中心</span></div><div class="b-desc">人文社科分社申请集团协调印务中心，为重点主题图书开辟印制绿色通道。${cap("s2f1","s2f1coord","人文分社月报")}</div></div></div>
+     <div class="blocker"><span class="b-ic">${ic("cpu")}</span><div><div class="b-title">卡点二 · 数字教育平台接口联调 <span class="b-tag">需集团信息中心支持</span></div><div class="b-desc">教育科技分社申请集团信息中心支持数字教育平台接口联调。${cap("s2f3","s2f3coord","教育分社月报")}</div></div></div>
+     <div class="out-sub">${ic("sheet")}预算异常交叉勾稽表（自动标红 + 抓取动因）</div>
+     <div class="tbl-wrap"><table class="tbl">
+       <thead><tr><th>单位</th><th>科目</th><th class="num">预算额</th><th class="num">实际</th><th class="num">偏差率</th><th class="reason">超支动因（自动抓取月报）</th></tr></thead>
+       <tbody>
+         <tr class="row-red"><td>教育科技分社</td><td>大宗纸张印装费</td><td class="num">250,000</td><td class="num">310,000</td><td class="num">+24.0%</td><td class="reason">秋季教辅紧急加印 3 万册，纸张印装刚性上升${cap("s2f3","s2f3over","教育分社月报")}</td></tr>
+         <tr class="row-red"><td>少儿出版分社</td><td>新书直播投流费</td><td class="num">50,000</td><td class="num">64,000</td><td class="num">+28.0%</td><td class="reason">临时加投 2 场头部母婴科普达人专场，ROI 1:4.6${cap("s2f2","s2f2over","少儿分社月报")}</td></tr>
+         <tr><td>人文社科分社</td><td>纸张印装费</td><td class="num">120,000</td><td class="num">114,000</td><td class="num pos">-5.0%</td><td class="reason">集中拼版 + 纸张集采降本</td></tr>
+         <tr><td>连锁书店发行公司</td><td>物流配送费</td><td class="num">60,000</td><td class="num">61,500</td><td class="num neg">+2.5%</td><td class="reason">双十一发货峰值，属正常波动</td></tr>
+       </tbody>
+     </table></div>
+   </div>`;
+}
+function dataCard(rows){return `<div class="tbl-wrap"><table class="tbl" style="min-width:0">${rows}</table></div>`;}
+const QA={
+  1:{q:"少儿社直播超支 28%（+1.4 万）投了哪两场？ROI 1:4.6 怎么算的？",file:"s2f2",target:"s2f2over",h:"少儿出版分社 · 两场达人专场 ROI 核算",html:`<p style="margin-bottom:6px">临时加投两场头部母婴科普达人专场，明细如下：</p>${dataCard(`<thead><tr><th>专场</th><th class="num">投流投入</th><th class="num">成交码洋</th><th class="num">单场 ROI</th></tr></thead><tbody><tr><td>母婴科普达人专场 A</td><td class="num">32,000</td><td class="num">147,200</td><td class="num">1:4.6</td></tr><tr><td>母婴科普达人专场 B</td><td class="num">32,000</td><td class="num">147,200</td><td class="num">1:4.6</td></tr><tr><td><b>合计</b></td><td class="num"><b>64,000</b></td><td class="num"><b>294,400</b></td><td class="num"><b>1:4.6</b></td></tr></tbody>`)}<p class="muted" style="font-size:11.5px;margin-top:6px">预算 50,000，实际 64,000，超支 +14,000（+28.0%）；综合 ROI = 294,400 ÷ 64,000 ≈ 1:4.6，属战略性加投。</p>`},
+  2:{q:"把四家单位纸张印装与物流预算偏差率拉个横向对比图",h:"四家单位纸张印装 / 物流预算偏差率横向对比",html:`<div class="bar-chart">
+     <div class="bar-row"><span class="b-lab">教育科技 · 大宗纸张</span><span class="b-track"><span class="b-fill" style="width:100%;background:var(--red-ink)"></span></span><span class="b-val" style="color:var(--red-ink)">+24.0%</span></div>
+     <div class="bar-row"><span class="b-lab">连锁书店 · 物流</span><span class="b-track"><span class="b-fill" style="width:10.4%;background:#8A94A6"></span></span><span class="b-val" style="color:var(--gray)">+2.5%</span></div>
+     <div class="bar-row"><span class="b-lab">少儿出版 · 纸张</span><span class="b-track"><span class="b-fill" style="width:9.2%;background:var(--green-ink)"></span></span><span class="b-val" style="color:var(--green-ink)">-2.2%</span></div>
+     <div class="bar-row"><span class="b-lab">人文社科 · 纸张</span><span class="b-track"><span class="b-fill" style="width:20.8%;background:var(--green-ink)"></span></span><span class="b-val" style="color:var(--green-ink)">-5.0%</span></div>
+   </div><p class="muted" style="font-size:11.5px">红色为超阈值警示（+24.0%），灰蓝为正常波动（+2.5%），绿色为节约（-2.2% / -5.0%）。</p>`},
+  3:{q:"按集团办公会纪要口径，生成带责任部门与截止节点的 3 条督办决议",h:"集团办公会 · 3 条督办决议",html:`
+     <div class="resolution-card"><div class="res-h">${ic("flag")}决议一 · 开辟重点主题图书印制绿色通道并平抑大宗纸张成本</div><div class="res-meta">责任部门：<b>集团印务中心 / 采购部</b> · 截止节点：<b>12 月 20 日前</b></div></div>
+     <div class="resolution-card"><div class="res-h">${ic("cpu")}决议二 · 支持教育科技数字教育平台接口联调</div><div class="res-meta">责任部门：<b>集团信息中心</b> · 截止节点：<b>12 月 25 日前</b></div></div>
+     <div class="resolution-card"><div class="res-h">${ic("chart")}决议三 · 追认少儿战略性直播加投并建立超阈值预算事前报备机制</div><div class="res-meta">责任部门：<b>集团市场部 / 财务部</b> · 截止节点：<b>12 月 12 日前</b></div></div>
+     <button class="btn btn-green btn-sm" data-action="copyRes" style="margin-top:8px">${ic("copy")}一键复制决议</button>`}
+};
+const RES_TEXT="集团办公会督办决议：\n一、开辟重点主题图书印制绿色通道并平抑大宗纸张成本（集团印务中心/采购部，12月20日前）；\n二、支持教育科技数字教育平台接口联调（集团信息中心，12月25日前）；\n三、追认少儿战略性直播加投并建立超阈值预算事前报备机制（集团市场部/财务部，12月12日前）。";
+function freeAnswer(t){
+  if(/纸张|加印|教育/.test(t))return{file:"s2f3",target:"s2f3over",h:"教育科技分社 · 大宗纸张印装费",html:dataCard(`<tbody><tr><td>预算 / 实际</td><td class="num">250,000 / 310,000 元</td></tr><tr><td>偏差率</td><td class="num neg">+24.0%（超支 60,000）</td></tr><tr><td>动因</td><td>秋季教辅紧急加印 3 万册</td></tr></tbody>`)};
+  if(/直播|少儿|ROI/.test(t))return{file:"s2f2",target:"s2f2over",h:"少儿出版分社 · 新书直播投流费",html:dataCard(`<tbody><tr><td>预算 / 实际</td><td class="num">50,000 / 64,000 元</td></tr><tr><td>偏差率</td><td class="num neg">+28.0%（超支 14,000）</td></tr><tr><td>动因 / ROI</td><td>加投 2 场达人专场，ROI 1:4.6</td></tr></tbody>`)};
+  if(/卡点|绿色通道|接口/.test(t))return{h:"需集团统筹的 2 项跨单位卡点",html:`<p>① 人文社科分社申请印务中心开辟重点主题图书印制绿色通道；② 教育科技分社申请信息中心支持数字教育平台接口联调。</p>`};
+  if(/回款|码洋/.test(t))return{file:"s2f1",target:null,h:"人文社科分社 · 核心经营",html:dataCard(`<tbody><tr><td>发货码洋 / 实洋</td><td class="num">680 万 / 395 万元</td></tr><tr><td>回款率</td><td class="num pos">93.8%</td></tr><tr><td>纸张印装费</td><td class="num pos">节约 5.0%</td></tr></tbody>`)};
+  return{h:"11 月集团经营总览摘要",html:`<p>人文社科码洋 680 万、回款 93.8%；少儿科普绘本双十一破 1.8 万册；教育科技教辅加印 3 万册。超阈值预算异常 2 项（教育 +24.0%、少儿 +28.0%），需集团统筹卡点 2 项。可继续追问「纸张 / 直播 / 卡点 / 回款」穿透底账。</p>`};
+}
+function appendQA(q,ans){
+  const flow=$("#s2Flow");
+  flow.insertAdjacentHTML("beforeend",`<div class="qa-q">${escapeHtml(q)}</div>`);
+  flow.insertAdjacentHTML("beforeend",`<div class="qa-answer"><div class="ans-h">${ic("spark")}${ans.h}<span class="ans-tag">小Q · 穿透底账</span></div>${ans.html}</div>`);
+  if(ans.file){const fv=document.getElementById(ans.file);const panel=fv.closest(".panel");const group=$(".filetabs",panel);if(group)$$(".filetab",group).forEach(b=>b.classList.toggle("active",b.dataset.file===ans.file));$$(".fileview",panel).forEach(v=>v.classList.toggle("active",v.id===ans.file));const tg=ans.target?document.getElementById(ans.target):fv;tg.classList.remove("trace-flash");void tg.offsetWidth;tg.classList.add("trace-flash");tg.scrollIntoView({behavior:"smooth",block:"center"});}
+  flow.scrollIntoView({behavior:"smooth",block:"end"});setGuide(2,3);
+}
+document.addEventListener("click",e=>{
+  const bub=e.target.closest(".qa-bubble");
+  if(bub){const a=QA[bub.dataset.qa];appendQA(a.q,a);return;}
+  const ask=e.target.closest("#s2QaAsk");
+  if(ask){const t=$("#s2QaInput").value.trim();if(!t){toast("请输入追问内容","warn");return;}appendQA(t,freeAnswer(t));$("#s2QaInput").value="";return;}
+  const cp=e.target.closest('[data-action="copyRes"]');
+  if(cp){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(RES_TEXT).then(()=>toast("已复制 3 条督办决议")).catch(()=>toast("已复制 3 条督办决议"));}else toast("已复制 3 条督办决议");}
+});
+$("#s2QaInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#s2QaAsk").click();});
+$("#s2Run").addEventListener("click",()=>runScene(2));
+
+/* ---------- 场景三：协作空间 + 看板 ---------- */
+const DEFAULT_AT="@小Q 穿透核对本空间评审纪要与里程碑台账，排查撞期风险并拆解待办";
+const S3_MSG_ORIG=$("#s3MsgList").innerHTML;
+const TODOS=[
+ {level:"red",tag:"红灯 · 阻塞",title:"催办《津门非遗图谱》12 幅馆藏古画授权确认函回传",desc:"文字三校已过，但 12 幅馆藏古画授权确认函未回传，距锁定机台下厂仅剩 3 天，须在下厂前完成授权回传。",dept:"责任部门：版权部 / 总编室 · 完成节点：本周五（12-12）前"},
+ {level:"yellow",tag:"黄灯 · 预警",title:"跟进《秋季同步教辅升级版》200 套征订样章补寄",desc:"主纸张已入库，连锁书店 200 套征订样章延迟 2 天寄出，须尽快补寄以保障渠道征订。",dept:"责任部门：连锁书店发行公司 / 印制部 · 完成节点：2 日内补寄"},
+ {level:"green",tag:"绿灯 · 例行",title:"确认其余 4 项重点工程里程碑按期推进",desc:"《大河城记》《少儿科普绘本·第三辑》《近代商埠记忆（修订版）》《老字号烟火气图说》按期推进，周五例会汇总确认。",dept:"责任部门：总编室 · 完成节点：周五例会"}
+];
+function renderS3(){
+  const risks=`
+   <div class="out-block">
+     <div class="out-h">${ic("flag")}三色档期风险预警面板<span class="sample-flag">演示样本 / 模拟数据</span></div>
+     <div class="risk-row red"><span class="r-light"></span><div class="r-body"><div class="r-title">红灯阻塞 · 《津门非遗图谱》<span class="risk-count">阻塞 1 项</span></div><div class="r-desc">文字三校已过，但 12 幅馆藏古画授权确认函未回传，距锁定机台下厂仅剩 3 天。</div><div class="r-meta">计划下厂 12-12 · 牵头：版权部${cap("s3f2","s3rowJinmen","里程碑台账.xlsx")}</div></div></div>
+     <div class="risk-row yellow"><span class="r-light"></span><div class="r-body"><div class="r-title">黄灯预警 · 《秋季同步教辅升级版》<span class="risk-count">预警 1 项</span></div><div class="r-desc">主纸张已入库，但连锁书店 200 套征订样章延迟 2 天寄出。</div><div class="r-meta">计划下厂 12-15 · 牵头：连锁书店发行公司${cap("s3f2","s3rowJiaofu","里程碑台账.xlsx")}</div></div></div>
+     <div class="risk-row green"><span class="r-light"></span><div class="r-body"><div class="r-title">绿灯正常 · 其余 4 项按期推进<span class="risk-count">正常 4 项</span></div><div class="r-desc">《大河城记》等 4 项编校印发节点均在计划内。</div><div class="r-meta">总编室周五例会汇总确认${cap("s3f2","s3f2tbl","里程碑台账.xlsx")}</div></div></div>
+   </div>`;
+  const cards=TODOS.map((t,i)=>`
+   <div class="todocard" data-todo="${i}">
+     <div class="t-top"><span class="t-level ${t.level}">${t.tag}</span><span class="t-title">${t.title}</span></div>
+     <div class="t-desc">${t.desc}</div><div class="t-dept">${t.dept}</div>
+     <div class="t-foot"><span class="t-status"><span class="dot"></span>待负责人确认（未指派）</span><button class="btn btn-green btn-sm t-confirm" data-todo="${i}">${ic("check")}人工确认指派</button></div>
+   </div>`).join("");
+  $("#s3Output").innerHTML=risks+`<div class="out-block"><div class="out-h">${ic("users")}AI 建议督办待办卡片<span class="todo-count" id="todoCount">已确认指派 0 / 3</span><button class="btn btn-green btn-sm" id="confirmAll" style="margin-left:8px">${ic("check")}一键全部确认指派</button></div>${cards}</div>`;
+}
+const XQ_REPLY=`<div class="msg xq"><div class="m-avatar">Q</div><div class="m-body"><div class="m-role">数字同事 · 小Q<span>风险播报</span></div><div class="xq-reply"><div class="xq-h">${ic("shield")}已穿透核对评审纪要与里程碑台账（6 项工程）</div><div class="xq-line">${ic("warn")}<span><b style="color:var(--red-ink)">红灯 1 项：</b>《津门非遗图谱》12 幅古画授权确认函未回传，距下厂仅剩 3 天。</span></div><div class="xq-line">${ic("clock")}<span><b style="color:var(--yellow-ink)">黄灯 1 项：</b>《秋季同步教辅升级版》200 套征订样章延迟 2 天寄出。</span></div><div class="xq-line">${ic("check")}<span><b style="color:var(--green-ink)">绿灯 4 项：</b>其余 4 项按期推进。已拆解 3 条督办待办，请在右侧看板人工确认指派。</span></div></div></div></div>`;
+function sendXiaoQ(){
+  if(state[3].running)return;state[3].running=true;
+  const txt=$("#s3AtInput").value.trim()||DEFAULT_AT;
+  $("#s3MsgList").insertAdjacentHTML("beforeend",`<div class="msg self"><div class="m-avatar">我</div><div class="m-body"><div class="m-role">发起人 · 总编室<span>刚刚</span></div><div class="m-text">${escapeHtml(txt)}</div></div></div>`);
+  $("#s3MsgFlow").scrollTop=$("#s3MsgFlow").scrollHeight;
+  setGuide(3,2);$("#s3Send").disabled=true;
+  setTimeout(()=>{
+    $("#s3MsgList").insertAdjacentHTML("beforeend",XQ_REPLY);
+    $("#s3MsgFlow").scrollTop=$("#s3MsgFlow").scrollHeight;
+    renderS3();$("#s3Output").classList.add("show");$("#s3Empty").style.display="none";
+    $("#s3BoardStatus").innerHTML=ic("check")+"小Q 已完成穿透排查 · 三色预警与督办待办已点亮";
+    state[3].sent=true;state[3].running=false;$("#s3Send").disabled=false;setGuide(3,3);
+    toast("小Q 已回复风险播报并点亮督办看板");
+  },650);
+}
+$("#s3Send").addEventListener("click",sendXiaoQ);
+$("#s3AtInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendXiaoQ();});
+$("#s3CollabTabs").addEventListener("click",e=>{
+  const t=e.target.closest(".collab-tab");if(!t)return;
+  $$(".collab-tab").forEach(x=>x.classList.toggle("active",x===t));
+  $("#s3CollabFlow").classList.toggle("active",t.dataset.collab==="flow");
+  $("#s3CollabLedger").classList.toggle("active",t.dataset.collab==="ledger");
+  setGuide(3,1);
+});
+document.addEventListener("click",e=>{
+  const vl=e.target.closest('[data-action="viewLedger"]');
+  if(vl){$$(".collab-tab").forEach(x=>x.classList.toggle("active",x.dataset.collab==="ledger"));$("#s3CollabFlow").classList.remove("active");$("#s3CollabLedger").classList.add("active");const tb=$("#s3f2tbl");tb.classList.remove("trace-flash");void tb.offsetWidth;tb.classList.add("trace-flash");tb.scrollIntoView({behavior:"smooth",block:"center"});setGuide(3,1);return;}
+  const fa=e.target.closest('[data-action="fillAt"]');if(fa){$("#s3AtInput").value=DEFAULT_AT;setGuide(3,2);}
+});
+const TODO_ROW_MAP={0:["s3rowJinmen"],1:["s3rowJiaofu"]};
+function markLedgerRow(id){const row=document.getElementById(id);if(!row)return;const td=row.querySelector("td");if(td&&!td.querySelector(".duban-tag"))td.insertAdjacentHTML("beforeend",`<span class="duban-tag">${ic("check")}督办已下达</span>`);}
+function confirmTodo(card){
+  if(card.classList.contains("confirmed"))return;
+  card.classList.add("confirmed");$(".t-status",card).innerHTML='<span class="dot"></span>已确认并流转至责任部门';
+  const cb=$(".t-confirm",card);cb.disabled=true;cb.classList.remove("btn-green");cb.innerHTML=ic("check")+"已确认指派";
+  const idx=card.dataset.todo;
+  if(idx==="2")$$(".s3-green-row").forEach(row=>{const td=row.querySelector("td");if(td&&!td.querySelector(".duban-tag"))td.insertAdjacentHTML("beforeend",`<span class="duban-tag">${ic("check")}督办已下达</span>`);});
+  else(TODO_ROW_MAP[idx]||[]).forEach(markLedgerRow);
+  updateTodoCount();setGuide(3,3);
+}
+function updateTodoCount(){const done=$$(".todocard.confirmed").length;const c=$("#todoCount");if(c)c.textContent=`已确认指派 ${done} / 3`;const all=$("#confirmAll");if(all&&done>=3){all.disabled=true;all.classList.remove("btn-green");all.innerHTML=ic("check")+"已全部确认";}}
+document.addEventListener("click",e=>{
+  const cb=e.target.closest(".t-confirm");if(cb){confirmTodo(cb.closest(".todocard"));toast("待办已确认并流转至责任部门（演示）");return;}
+  const all=e.target.closest("#confirmAll");if(all){$$(".todocard").forEach(confirmTodo);toast("3 条督办待办已全部确认指派");}
+});
+const autoModal=$("#autoModal");
+$("#s3AutoTrigger").addEventListener("click",()=>{
+  $("#autoModalBody").innerHTML=`
+   <div class="draft-block"><div class="d-h">${ic("clock")}周度督办简报草稿（待审阅）</div>本周扫描本协作空间 6 项重点出版工程：<b style="color:var(--red-ink)">红灯 1 项</b>、<b style="color:var(--yellow-ink)">黄灯 1 项</b>、<b style="color:var(--green-ink)">绿灯 4 项</b>。建议督办待办 3 条，已拆解责任部门与完成节点。</div>
+   <div class="draft-block"><div class="d-h">${ic("users")}拟分发范围</div>仅推送总编室负责人复核；复核通过后按确认范围流转至版权部、连锁书店发行公司与总编室。</div>
+   <div class="safe-note">${ic("shield")}防乱发风控：本草稿尚未向任何群或个人发送，须经负责人复核通过后方可分发，全程留痕。</div>`;
+  $("#autoModalApprove").disabled=false;$("#autoModalApprove").innerHTML=ic("send")+"负责人复核通过并分发";
+  autoModal.classList.add("show");setGuide(3,3);
+});
+function closeAutoModal(){autoModal.classList.remove("show");}
+$("#autoModalClose").addEventListener("click",closeAutoModal);
+$("#autoModalCancel").addEventListener("click",()=>{closeAutoModal();toast("已退回修改，未分发","warn");});
+autoModal.addEventListener("click",e=>{if(e.target===autoModal)closeAutoModal();});
+$("#autoModalApprove").addEventListener("click",()=>{
+  $("#autoModalApprove").disabled=true;$("#autoModalApprove").innerHTML=ic("check")+"已复核通过并分发";
+  const d=new Date();const pad=x=>String(x).padStart(2,"0");const ts=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const card=$("#autoTaskCard");if(card&&!card.querySelector(".audit-log"))card.insertAdjacentHTML("beforeend",`<div class="audit-log">${ic("shield")}<span><b>[审计留痕 · ${ts}]</b> 周五 16:00 周度督办草稿已由总编室负责人复核确认并定向分发（未触发全员群发）。</span></div>`);
+  setTimeout(()=>{closeAutoModal();toast("负责人已复核通过，督办简报按确认范围分发（演示）");},500);
+});
+
+/* ---------- 场景四：合同风险 ---------- */
+const ART_REV={
+ 2:`甲方授予乙方纸质图书专有出版权的同时，明确电子书、有声书及数字融媒体出版权利的归属与行使方式；未经甲方书面同意，乙方不得将作品授权任何第三方用于公开 AI 大模型语料训练。`,
+ 9:`电子书、有声书及数字融媒体权利由双方另行签订补充协议明确授予范围与收益分成；任何一方不得单独将作品用于第三方公开 AI 大模型语料训练授权，违者承担违约责任。`,
+ 6:`首印数调整为 12,000 册，预付版税按首印数 × 定价 × 8% 计算并分期支付（签约付 50%，出版后 30 日付 50%）；实际销售低于保底印数的，预付版税可抵扣后续版税或按约定比例返还。`,
+ 8:`因甲方提供的文字或配图引发第三方侵权索赔的，由甲方承担相应责任；乙方先行垫付的，有权向甲方全额追偿，追偿不以已收版税 20% 为限。甲方应保证配图授权链条完整。`,
+ 11:`合同期满后设 12 个月自然清仓宽限期，宽限期内乙方可继续销售库存图书并按约定结算版税；宽限期届满仍未售出的库存，由双方协商处理，不得径行销毁。`,
+ 15:`因本合同引起的争议，协商不成的，提交乙方（出版者）所在地或合同签订地有管辖权的人民法院诉讼解决，避免单方异地管辖。`
+};
+const ART_ORIG={};
+$$(".article").forEach(a=>{const n=a.dataset.art;ART_ORIG[n]={no:$(".a-no",a).innerHTML,text:$(".a-text",a).innerHTML};});
+const RISKS=[
+ {id:"r1",level:"high",view:"legal",loc:"第二条 / 第九条",arts:[2,9],title:"数字权利与 AI 语料训练授权双重失守",desc:`仅授予纸质专有出版权，未锁定电子书 / 有声书权利，且<b>未限制第三方公开 AI 大模型语料训练授权</b>，存在权利外溢风险。`},
+ {id:"r2",level:"high",view:"finance",loc:"第六条",arts:[6],title:"首印保底 + 全额预付且不退不抵",desc:`承诺首印 30,000 册保底，签约 5 日内一次性全额预付 18 万元版税，<b>无论实际销量如何均不退不抵</b>，财务风险敞口大。`},
+ {id:"r3",level:"high",view:"legal",loc:"第八条",arts:[8],title:"侵权先行全赔 + 追偿上限畸低",desc:`作者文字或 160 幅配图引发第三方侵权索赔时，<b>出版社先行承担全部赔偿且向作者追偿上限仅限已收版税 20%</b>，权责失衡。`},
+ {id:"r4",level:"mid",view:"edit",loc:"第十一条 / 第十五条",arts:[11,15],title:"期满即销毁无宽限 + 异地管辖",desc:`<b>合同期满当日须立即停售并销毁全部库存（无 12 个月自然清仓宽限期）</b>，且约定作者居住地异地管辖，发行与诉讼成本上升。`}
+];
+function renderS4Cards(){
+  $("#s4Cards").innerHTML=RISKS.map(r=>`
+   <div class="riskcard ${r.level}" data-risk="${r.id}" data-view="${r.view}">
+     <div class="rc-top"><span class="rc-level">${r.level==="high"?"高危":"中危"}</span><span class="rc-view">${r.view==="legal"?"版权法务":r.view==="finance"?"版税财务":"编辑发行"}</span><span class="rc-loc">${ic("locate")}${r.loc}</span></div>
+     <div class="rc-title">${r.title}</div><div class="rc-desc">${r.desc}</div>
+     <div class="rc-foot"><button class="btn btn-green btn-sm rc-apply" data-risk="${r.id}">${ic("edit")}套用建议修订条款</button><span class="rc-hint">${ic("locate")}点击卡片定位左栏原文</span></div>
+   </div>`).join("");
+}
+function applyArt(n){const a=$("#art-"+n);a.classList.add("revised");a.innerHTML=`<div class="a-no">${ART_ORIG[n].no}</div><div class="rev-wrap"><div class="orig">${ART_ORIG[n].text}</div><div class="rev-add"><span class="rev-tag">${ic("check")}建议修订条款</span>${ART_REV[n]}</div><button class="btn btn-sm rev-undo" data-art="${n}">${ic("undo")}撤回本条修订</button></div>`;state[4].revised[n]=true;}
+function revertArt(n){const a=$("#art-"+n);a.classList.remove("revised","flash");a.innerHTML=`<div class="a-no">${ART_ORIG[n].no}</div><div class="a-text">${ART_ORIG[n].text}</div>`;state[4].revised[n]=false;}
+function updateRiskCards(){
+  let done=0,high=0,mid=0;
+  RISKS.forEach(r=>{const all=r.arts.every(n=>state[4].revised[n]);if(all)done++;else if(r.level==="high")high++;else mid++;
+    const card=$(`.riskcard[data-risk="${r.id}"]`);if(!card)return;card.classList.toggle("applied",all);const btn=$(".rc-apply",card);
+    if(all){btn.disabled=true;btn.classList.remove("btn-green");btn.innerHTML=ic("check")+"已套用（左栏可单条撤回）";}else{btn.disabled=false;btn.classList.add("btn-green");btn.innerHTML=ic("edit")+"套用建议修订条款";}});
+  $("#statHigh").textContent=high;$("#statMid").textContent=mid;$("#statDone").textContent=done+" / 4";
+  $("#complianceBanner").classList.toggle("show",done===4);
+}
+function locateArts(arts){const scroll=$("#contractScroll");arts.forEach((n,i)=>{const el=$("#art-"+n);el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");if(i===0){const top=el.getBoundingClientRect().top-scroll.getBoundingClientRect().top+scroll.scrollTop-12;scroll.scrollTo({top,behavior:"smooth"});}});}
+function applyRisk(id){const r=RISKS.find(x=>x.id===id);r.arts.forEach(applyArt);updateRiskCards();locateArts(r.arts);setGuide(4,3);toast("已套用建议修订："+r.loc);}
+$("#s4Filters").addEventListener("click",e=>{const ft=e.target.closest(".filtertab");if(!ft)return;state[4].filter=ft.dataset.view;$$(".filtertab").forEach(f=>f.classList.toggle("active",f===ft));$$(".riskcard").forEach(c=>c.style.display=(state[4].filter==="all"||c.dataset.view===state[4].filter)?"":"none");});
+$("#s4ApplyAll").addEventListener("click",()=>{RISKS.forEach(r=>r.arts.forEach(applyArt));updateRiskCards();setGuide(4,3);toast("已一键全部套用修订（6 条款）");});
+$("#s4SkillCards").addEventListener("click",e=>{const c=e.target.closest(".skill-card");if(!c)return;setGuide(4,1);if(c.dataset.skill!=="1")toast("当前待审文档为版权合同，已为您自动匹配版权合同审查 Skill");});
+$("#s4RulesBtn").addEventListener("click",()=>{$("#s4Rules").classList.toggle("show");setGuide(4,1);});
+$("#s4LocateToggle").addEventListener("click",()=>{state[4].locateOnly=!state[4].locateOnly;$("#s4LocateToggle").classList.toggle("active",state[4].locateOnly);$$(".article").forEach(a=>a.classList.toggle("dim",state[4].locateOnly&&!a.dataset.risk));});
+document.addEventListener("click",e=>{
+  const la=e.target.closest(".locate-anchor");if(la){locateArts([la.dataset.art]);setGuide(4,3);return;}
+  const undo=e.target.closest(".rev-undo");if(undo){const n=Number(undo.dataset.art);const r=RISKS.find(x=>x.arts.includes(n));(r?r.arts:[n]).forEach(m=>{if(state[4].revised[m])revertArt(m);});updateRiskCards();toast("已撤回本条修订");return;}
+  const apply=e.target.closest(".rc-apply");if(apply){e.stopPropagation();applyRisk(apply.dataset.risk);return;}
+  const card=e.target.closest(".riskcard");if(card){const r=RISKS.find(x=>x.id===card.dataset.risk);locateArts(r.arts);setGuide(4,3);}
+});
+const handoverModal=$("#handoverModal");
+$("#s4Handover").addEventListener("click",()=>{
+  const rows=RISKS.map(r=>{const all=r.arts.every(n=>state[4].revised[n]);return `<tr><td>${r.loc}</td><td>${r.title}</td><td>${r.level==="high"?"高危":"中危"}</td><td style="color:${all?"var(--green-ink)":"var(--red-ink)"};font-weight:700">${all?"已生成合规修订":"待处理"}</td></tr>`;}).join("");
+  $("#handoverBody").innerHTML=`
+   <div class="draft-block"><div class="d-h">${ic("book")}合同标的</div>《图书出版及数字融媒体版权授权合同》· 作品《大河城记：近代城市文化图考》（约 18 万字，160 幅配图）· 甲方林教授（脱敏）/ 乙方人文社科分社（脱敏）<span class="sample-flag">演示样本</span></div>
+   <div class="draft-block"><div class="d-h">${ic("shield")}三视角检出隐患与修订状态（4 项）</div><table class="handover-table"><thead><tr><th>条款</th><th>隐患</th><th>等级</th><th>修订状态</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <div class="safe-note">${ic("shield")}人机协同红线：本移交单由 AI 初筛排雷生成，最终签署须经专业法务与总编终审把关。</div>
+   <div class="sign-row"><div class="sign-box"><div class="sg-t">责任编辑复核签字</div><div class="sg-line"></div></div><div class="sign-box"><div class="sg-t">集团法务终审签批</div><div class="sg-line"></div></div></div>`;
+  handoverModal.classList.add("show");setGuide(4,3);
+});
+function closeHandover(){handoverModal.classList.remove("show");}
+$("#handoverClose").addEventListener("click",closeHandover);
+$("#handoverCancel").addEventListener("click",closeHandover);
+handoverModal.addEventListener("click",e=>{if(e.target===handoverModal)closeHandover();});
+$("#handoverPrint").addEventListener("click",()=>toast("已导出合规初审移交单（演示）"));
+$("#s4Run").addEventListener("click",()=>runScene(4));
+
+/* ---------- 运行入口（场景一/二/四） ---------- */
+async function runScene(n){
+  if(state[n].running)return;state[n].running=true;
+  const btn=n===1?$("#s1Send"):n===2?$("#s2Run"):$("#s4Run");btn.disabled=true;setGuide(n,2);
+  $("#s"+n+"Empty").style.display="none";$("#s"+n+"Output").classList.remove("show");
+  if(n===1)$("#s1Toolbar").classList.remove("show");
+  await runPipeline($("#s"+n+"Pipeline"));
+  if(n===1){renderS1();$("#s1CanvasBar").classList.add("show");updateCanvasMeta();const p1=$('.para[data-scene="1"][data-key="p1"]');if(p1)selectPara(p1);}
+  if(n===2){renderS2();$("#s2QA").classList.add("show");}
+  if(n===4){renderS4Cards();updateRiskCards();}
+  $("#s"+n+"Output").classList.add("show");setGuide(n,3);
+  btn.disabled=false;state[n].running=false;
+}
+
+/* ---------- 重置当前场景（防崩溃，精准还原） ---------- */
+function resetScene(n){
+  n=Number(n);state[n].running=false;resetPipeline($("#s"+n+"Pipeline"));
+  const out=$("#s"+n+"Output");out.classList.remove("show");
+  if(n===1){
+    $("#s1Send").disabled=false;$("#s1CanvasBar").classList.remove("show");$("#s1Toolbar").classList.remove("show");
+    out.innerHTML="";$("#s1Empty").style.display="";
+    state[1].selectedKey=null;state[1].paras={};state[1].compare=false;const c=$('.rt-cmp[data-scene="1"]');if(c)c.checked=false;
+    $("#s1CmdInput").value=CMD_TEXT[1];$$("#s1Chips .cmd-chip").forEach(ch=>ch.classList.toggle("active",ch.dataset.cmd==="1"));
+    $("#s1CharCount").textContent="0 字符";const vb=$("#s1VerBadge");vb.textContent="v1 初稿";vb.classList.remove("v2");
+  }
+  if(n===2){$("#s2Run").disabled=false;out.innerHTML="";$("#s2Empty").style.display="";$("#s2QA").classList.remove("show");$("#s2Flow").innerHTML="";$("#s2QaInput").value="";}
+  if(n===3){
+    out.innerHTML="";$("#s3Empty").style.display="";closeAutoModal();
+    $("#s3MsgList").innerHTML=S3_MSG_ORIG;$("#s3AtInput").value=DEFAULT_AT;$("#s3Send").disabled=false;
+    $("#s3BoardStatus").innerHTML=ic("at")+"等待左侧协作沟通流发送 @小Q 排查指令后实时点亮…";
+    $$(".duban-tag").forEach(t=>t.remove());$$(".audit-log").forEach(t=>t.remove());state[3].sent=false;
+    $$(".collab-tab").forEach(t=>t.classList.toggle("active",t.dataset.collab==="flow"));$("#s3CollabFlow").classList.add("active");$("#s3CollabLedger").classList.remove("active");
+  }
+  if(n===4){
+    $("#s4Run").disabled=false;$("#s4Cards").innerHTML="";$("#s4Empty").style.display="";
+    Object.keys(ART_ORIG).forEach(revertArt);state[4].revised={};state[4].filter="all";state[4].locateOnly=false;
+    $$(".filtertab").forEach(f=>f.classList.toggle("active",f.dataset.view==="all"));
+    $("#s4LocateToggle").classList.remove("active");$$(".article").forEach(a=>a.classList.remove("dim"));
+    $("#s4Rules").classList.remove("show");closeHandover();updateRiskCards();
+  }
+  setGuide(n,1);
+}
+$("#resetBtn").addEventListener("click",()=>{resetScene(activeTab);toast("已重置当前场景演示");});
+
+/* ---------- 全屏演示 ---------- */
+$("#fsBtn").addEventListener("click",()=>{
+  if(!document.fullscreenElement){const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast("当前环境不支持全屏","warn"));else toast("当前环境不支持全屏","warn");}
+  else if(document.exitFullscreen)document.exitFullscreen();
+});
+document.addEventListener("fullscreenchange",()=>{$("#fsBtn").innerHTML=document.fullscreenElement?ic("close")+"退出全屏":ic("expand")+"全屏演示";});
+</script>
+</body>
+</html>
