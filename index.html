@@ -413,6 +413,7 @@ button{font-family:inherit;cursor:pointer}
 .sign-box .sg-t{font-weight:700;color:var(--navy);margin-bottom:8px}
 .sign-box .sg-line{border-bottom:1px solid var(--line);height:26px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body.cap-mode,body.cap-mode *{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -466,9 +467,9 @@ button{font-family:inherit;cursor:pointer}
 </header>
 
 <nav class="tabbar" id="tabbar">
-  <button class="tab active" data-tab="1"><span class="tno">1</span>典型场景一：新书选题论证归集与多渠道营销精修</button>
-  <button class="tab" data-tab="2"><span class="tno">2</span>典型场景二：多出版单位经营报告与印制预算核查</button>
-  <button class="tab" data-tab="3"><span class="tno">3</span>典型场景三：重点出版工程「编·校·印·发」多源追踪督办</button>
+  <button class="tab active" data-tab="1"><span class="tno">1</span>典型场景一：长篇书稿「三审三校」前一致性与合规初筛</button>
+  <button class="tab" data-tab="2"><span class="tno">2</span>典型场景二：大宗纸张与印装招标核查与隐性加价排雷</button>
+  <button class="tab" data-tab="3"><span class="tno">3</span>典型场景三：重点出版工程「编·校·印·发」四单合拢督办</button>
   <button class="tab" data-tab="4"><span class="tno">4</span>典型场景四：图书出版及数字版权合同多视角风险初审</button>
 </nav>
 
@@ -476,83 +477,76 @@ button{font-family:inherit;cursor:pointer}
   <section class="scene active" id="scene-1">
     <div class="scene-banner">
       <div class="banner-main">
-        <div class="banner-title"><svg class="ic lg" style="color:var(--blue)"><use href="#i-book"/></svg>新书选题论证归集与多渠道营销精修</div>
+        <div class="banner-title"><svg class="ic lg" style="color:var(--blue)"><use href="#i-book"/></svg>长篇书稿「三审三校」前跨章节一致性与地图合规初筛</div>
         <div class="banner-meta">
-          <span class="banner-caps"><svg class="ic"><use href="#i-folder"/></svg>本地工作空间 + 同屏人机共创</span>
-          <span class="banner-value">指令驱动归集书稿、作者与竞品数据，一次生成在线文档画布，同屏框选即可精修调性。</span>
+          <span class="banner-caps"><svg class="ic"><use href="#i-folder"/></svg>本地长稿穿透 + 同屏审读画布</span>
+          <span class="banner-value">跨几十万字书稿与史料底表揪出跨章穿帮与地图送审暗雷，同屏一键改写为委婉退修函，严守三审三校人工终审。</span>
         </div>
       </div>
-      <span class="tag-green"><svg class="ic"><use href="#i-clock"/></svg>半天 → 15 分钟内</span>
+      <span class="tag-green"><svg class="ic"><use href="#i-clock"/></svg>3 天通读 → 15 分钟初筛</span>
     </div>
     <div class="scene-body"><div class="col-left">
   <div class="panel">
     <div class="panel-head">
-      <div class="panel-title"><svg class="ic"><use href="#i-folder"/></svg>本地文件夹上下文 · 已挂载 3/3 份本地文件</div>
+      <div class="panel-title"><svg class="ic"><use href="#i-folder"/></svg>本地审稿上下文 · 已挂载 3/3 份本地文件</div>
       <span class="badge-amber"><span class="dot"></span>演示样本</span>
     </div>
     <div class="filetabs" data-filegroup="s1">
-      <button class="filetab active" data-file="s1f1"><span class="file-check"><svg class="ic"><use href="#i-check"/></svg></span><svg class="ic"><use href="#i-doc"/></svg><span class="fname">《大河城记》书稿目录与样章.docx</span><span class="ftag">DOCX</span></button>
-      <button class="filetab" data-file="s1f2"><span class="file-check"><svg class="ic"><use href="#i-check"/></svg></span><svg class="ic"><use href="#i-doc"/></svg><span class="fname">作者学术履历与专家审读意见.docx</span><span class="ftag">DOCX</span></button>
-      <button class="filetab" data-file="s1f3"><span class="file-check"><svg class="ic"><use href="#i-check"/></svg></span><svg class="ic"><use href="#i-sheet"/></svg><span class="fname">同类城市文化畅销书市场竞品表.xlsx</span><span class="ftag">XLSX</span></button>
+      <button class="filetab active" data-file="s1f1"><span class="file-check"><svg class="ic"><use href="#i-check"/></svg></span><svg class="ic"><use href="#i-doc"/></svg><span class="fname">《大河城记》送审全稿_跨章冲突样段.docx</span><span class="ftag">DOCX</span></button>
+      <button class="filetab" data-file="s1f2"><span class="file-check"><svg class="ic"><use href="#i-check"/></svg></span><svg class="ic"><use href="#i-sheet"/></svg><span class="fname">近代商埠老字号与史料纪年核校底表.xlsx</span><span class="ftag">XLSX</span></button>
+      <button class="filetab" data-file="s1f3"><span class="file-check"><svg class="ic"><use href="#i-check"/></svg></span><svg class="ic"><use href="#i-doc"/></svg><span class="fname">集团「三审三校」前初筛与地图送审规范.docx</span><span class="ftag">DOCX</span></button>
     </div>
     <div class="fileview active" id="s1f1">
       <div class="doc">
-        <div class="doc-title">《大河城记：近代城市文化图考》<span class="sample-flag">演示样本</span></div>
-        <div class="doc-sub">书稿目录与样章 · 人文社科分社报送</div>
-        <h3><svg class="ic"><use href="#i-book"/></svg>选题基本信息</h3>
+        <div class="doc-title">《大河城记：近代城市文化图考》送审全稿<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">人文社科分社初审待校稿 · 18.2 万字 · 含 160 幅历史图档</div>
+        <h3><svg class="ic"><use href="#i-book"/></svg>稿件规模与插图构成</h3>
         <div class="meta-grid" id="s1f1meta">
-          <div class="meta-cell"><div class="k">篇幅</div><div class="v">约 18 万字</div></div>
-          <div class="meta-cell"><div class="k">历史图档</div><div class="v">160 幅</div></div>
-          <div class="meta-cell"><div class="k">开本装帧</div><div class="v">16 开精装</div></div>
+          <div class="meta-cell"><div class="k">全稿总字数</div><div class="v">18.2 万字（6 章）</div></div>
+          <div class="meta-cell"><div class="k">跨章人物/商号</div><div class="v">34 处 · 27 家</div></div>
+          <div class="meta-cell"><div class="k">第 3 章历史地图</div><div class="v" style="color:var(--red-ink)">18 幅（未报审）</div></div>
         </div>
-        <h3><svg class="ic"><use href="#i-doc"/></svg>六章完整目录</h3>
-        <ol>
-          <li>河海交汇与近代商埠的崛起</li>
-          <li>百年老字号与市井百工图谱</li>
-          <li>租界街区与城市空间肌理</li>
-          <li>水陆码头与商贸网络流转</li>
-          <li>市井声腔与民间信仰图景</li>
-          <li>城市记忆的保护与当代活化</li>
-        </ol>
-        <h3><svg class="ic"><use href="#i-edit"/></svg>样章节选</h3>
-        <div class="excerpt"><div class="ex-h">第一章 · 河海交汇与近代商埠的崛起</div><p class="muted">大河入海处，泥沙淤积出沃野，也淤积出码头。自开埠通商以来，河海交汇的地理禀赋使这座城迅速成为南北货殖的枢纽：漕粮、海盐、棉布与洋货在此集散，票号与钱庄沿河而立，近代商埠的轮廓在水陆之间悄然成形。本章以 42 幅历史图档为证，复原开埠初期「因河而兴、因海而盛」的城市发生史。</p></div>
-        <div class="excerpt"><div class="ex-h">第二章 · 百年老字号与市井百工图谱</div><p class="muted">老字号是城市最鲜活的记忆载体。酱园、茶庄、绸缎庄、铜匠铺与书局，沿街铺陈出一幅市井百工图谱。本章走访 27 家百年老号，辑录 68 幅老照片与手绘招牌，以「一店一史」的笔法，记录手艺、商规与市井烟火如何在时代更迭中存续与转身。</p></div>
+        <h3><svg class="ic"><use href="#i-warn"/></svg>跨章节双段并排冲突锚点（人眼极易遗漏）</h3>
+        <div class="excerpt" id="s1f1age"><div class="ex-h">锚点 A｜第 1 章（P12）与第 5 章（P118）人物生平算术穿帮</div>
+          <p class="muted"><b>第 1 章 P12：</b>「光绪二十四年（1898 年），买办林公年方四十二岁，独资筹建北岸货栈。」</p>
+          <p class="muted" style="margin-top:4px"><b>第 5 章 P118：</b>「民国三年（1914 年）秋，林公年届五十，亲自督办码头扩建事宜。」<span style="color:var(--red-ink);font-weight:700">（注：1898 年 42 岁，16 年后 1914 年应为 58 岁，相差 8 岁）</span></p>
+        </div>
+        <div class="excerpt" id="s1f1shop"><div class="ex-h">锚点 B｜第 2 章（P46）与第 4 章（P94）老字号名称写串 + 古籍纪年差 1 年</div>
+          <p class="muted"><b>第 2 章 P46：</b>「北门外『裕泰祥』茶庄创于道光壬寅年（1842 年），民国后仍沿用旧匾。」</p>
+          <p class="muted" style="margin-top:4px"><b>第 4 章 P94：</b>「『裕丰祥』茶庄创设于道光二十一年（1842 年），后并入商会。」<span style="color:var(--red-ink);font-weight:700">（注：字号一作裕泰祥一作裕丰祥；且道光二十一年实为 1841 年，1842 年为二十二年）</span></p>
+        </div>
+        <div class="excerpt" id="s1f1map"><div class="ex-h">锚点 C｜第 3 章（P63–P78）夹杂 18 幅近代历史疆域/租界地图</div>
+          <p class="muted">第 3 章《租界街区与城市空间肌理》共附 18 幅近代港口界线及老城厢区划图，图注均未标注自然资源部门「审图号」，且当前排期仅剩 20 天下厂。</p>
+        </div>
       </div>
     </div>
     <div class="fileview" id="s1f2">
       <div class="doc">
-        <div class="doc-title">作者学术履历与专家审读意见<span class="sample-flag">演示样本</span></div>
-        <div class="doc-sub">选题论证附件 · 模拟数据</div>
-        <h3><svg class="ic"><use href="#i-users"/></svg>作者履历 · 林教授</h3>
-        <p>城市史学者，长期深耕近代商埠与城市文化研究，主持多项城市记忆整理工程，具备扎实的史料功底与公众写作能力。</p>
-        <div class="meta-grid" id="s1f2meta">
-          <div class="meta-cell"><div class="k">既往专著</div><div class="v">《近代商埠记忆》</div></div>
-          <div class="meta-cell"><div class="k">累计实销</div><div class="v">4.3 万册</div></div>
-          <div class="meta-cell"><div class="k">文化垂直粉丝</div><div class="v">18 万</div></div>
+        <div class="doc-title">近代商埠老字号与史料纪年核校底表<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">编辑室内部史料比对库 · 模拟数据</div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="s1f2tbl">
+            <thead><tr><th>核校条目</th><th>权威史料口径</th><th>书稿中出现位置</th><th>核对结论</th></tr></thead>
+            <tbody>
+              <tr class="row-red"><td>人物年龄推算</td><td>1898 年（42 岁）→ 1914 年应为 58 岁</td><td>第 1 章 P12 / 第 5 章 P118</td><td class="neg">相差 8 岁穿帮</td></tr>
+              <tr class="row-red"><td>老字号定名</td><td>《商埠志》作「裕泰祥」</td><td>第 2 章 P46 / 第 4 章 P94</td><td class="neg">后文误写「裕丰祥」</td></tr>
+              <tr class="row-red"><td>干支纪年换算</td><td>道光壬寅年 = 道光二十二年（1842 年）</td><td>第 4 章 P94</td><td class="neg">误作「二十一年」</td></tr>
+              <tr><td>引文核对</td><td>《近代市政实录》卷三</td><td>第 6 章 P142</td><td class="pos">一字不差</td></tr>
+            </tbody>
+          </table>
         </div>
-        <h3><svg class="ic"><use href="#i-check"/></svg>专家审读推荐评语</h3>
-        <div class="quote">「书稿以图证史、以史释城，160 幅历史图档与严谨考据相互印证，兼具学术厚度与大众可读性，是近年城市文化题材中少见的扎实之作。」<br><span class="muted">—— 文史专家 · 研究员（演示脱敏）</span></div>
-        <div class="quote">「作者既有学院派的史料驾驭力，又有面向公众的叙事温度，前作已验证市场号召力，本书具备成为长销文化读物的潜质。」<br><span class="muted">—— 文史专家 · 教授（演示脱敏）</span></div>
       </div>
     </div>
     <div class="fileview" id="s1f3">
       <div class="doc">
-        <div class="doc-title">同类城市文化畅销书市场竞品表<span class="sample-flag">演示样本</span></div>
-        <div class="doc-sub">6 款竞品 · 模拟数据</div>
-        <div class="tbl-wrap">
-          <table class="tbl" id="s1f3tbl">
-            <thead><tr><th>竞品书名</th><th class="num">定价</th><th class="num">实销</th><th>装帧</th><th class="num">退货率</th><th>核心卖点</th></tr></thead>
-            <tbody>
-              <tr><td>《运河边上的老城》</td><td class="num">58 元</td><td class="num">6.2 万册</td><td>精装</td><td class="num">8.5%</td><td>运河城市影像志</td></tr>
-              <tr><td>《近代建筑里的中国》</td><td class="num">68 元</td><td class="num">3.8 万册</td><td>精装</td><td class="num">11.2%</td><td>建筑测绘图档</td></tr>
-              <tr><td>《市井百业图说》</td><td class="num">48 元</td><td class="num">8.5 万册</td><td>平装</td><td class="num">6.8%</td><td>百业手绘图谱</td></tr>
-              <tr><td>《商埠百年风物志》</td><td class="num">78 元</td><td class="num">2.8 万册</td><td>精装</td><td class="num">14.5%</td><td>商埠风物考证</td></tr>
-              <tr><td>《老字号里的烟火气》</td><td class="num">56 元</td><td class="num">4.9 万册</td><td>平装</td><td class="num">9.1%</td><td>老字号口述史</td></tr>
-              <tr><td>《城市漫步图鉴》</td><td class="num">52 元</td><td class="num">7.1 万册</td><td>平装</td><td class="num">7.3%</td><td>CityWalk 路线</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="muted" style="font-size:11.5px;margin-top:8px">注：以上书名、定价与销量均为脱敏模拟数据，仅用于演示跨文件比对逻辑。</p>
+        <div class="doc-title">集团「三审三校」前初筛与地图送审规范<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">总编室质量红线 · 模拟规范</div>
+        <h3><svg class="ic"><use href="#i-shield"/></svg>核心合规红线</h3>
+        <ol>
+          <li id="s1f3map"><b>历史地图前置送审：</b>凡涉及近代疆域、租界、海岸线及行政区划历史地图，必须在下厂前至少 <b>45 个工作日</b>报自然资源部门核发审图号，未取号严禁付印。</li>
+          <li><b>编校差错率控制：</b>依据《图书质量管理规定》，差错率超过万分之一即属不合格；跨章人名、字号、纪年不一致每处计 1.0–2.0 差错分。</li>
+          <li><b>人机协同边界：</b>AI 仅作「一审前机械一致性初筛」，政治导向、史料定论及「三审三校」发稿签字必须由责编、复审与总编人工终审把关。</li>
+        </ol>
       </div>
     </div>
   </div>
@@ -560,42 +554,42 @@ button{font-family:inherit;cursor:pointer}
 <div class="col-right">
   <div class="panel">
     <div class="panel-head">
-      <div class="panel-title"><svg class="ic"><use href="#i-spark"/></svg>同屏文档画布 · 指令驱动生成</div>
-      <span class="panel-sub">点选段落精修 · 双向溯源</span>
+      <div class="panel-title"><svg class="ic"><use href="#i-spark"/></svg>同屏审读画布 · 初审排雷与作者退修</div>
+      <span class="panel-sub">点选段落一键切退修语气 · 双向溯源</span>
     </div>
     <div class="cmd-cabin">
       <div class="cmd-chips" id="s1Chips">
-        <button class="cmd-chip active" data-cmd="1">立项论证 + 三平台宣发全套生成</button>
-        <button class="cmd-chip" data-cmd="2">聚焦竞品定价卡位与首印测算</button>
+        <button class="cmd-chip active" data-cmd="1">全稿一致性排雷 + 地图送审预警 + 退修意见</button>
+        <button class="cmd-chip" data-cmd="2">仅输出《三审三校前硬伤与差错计分清单》</button>
       </div>
-      <textarea class="cmd-input" id="s1CmdInput">读取本地《大河城记》样章、作者履历与 6 款竞品 Excel，完成立项定价印量论证，并同步产出电商详情页、60 秒短视频口播与公众号导读。</textarea>
-      <div class="cmd-foot"><button class="btn btn-primary" id="s1Send"><svg class="ic"><use href="#i-send"/></svg>发送指令生成画布</button></div>
+      <textarea class="cmd-input" id="s1CmdInput">挂载《大河城记》18.2 万字送审稿、史料核校底表与集团规范，执行三审三校前跨章节一致性初筛与地图合规排雷，并生成致作者退修意见书。</textarea>
+      <div class="cmd-foot"><button class="btn btn-primary" id="s1Send"><svg class="ic"><use href="#i-send"/></svg>执行初筛并生成审读画布</button></div>
     </div>
     <div class="pipeline" id="s1Pipeline">
-      <div class="step" data-step="1"><span class="s-dot">1</span><span class="s-label">解析书稿目录与样章</span><span class="s-state">等待</span></div>
-      <div class="step" data-step="2"><span class="s-dot">2</span><span class="s-label">比对 6 款竞品定价与印量</span><span class="s-state">等待</span></div>
-      <div class="step" data-step="3"><span class="s-dot">3</span><span class="s-label">生成选题立项论证</span><span class="s-state">等待</span></div>
-      <div class="step" data-step="4"><span class="s-dot">4</span><span class="s-label">裂变多平台宣发文案</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="1"><span class="s-dot">1</span><span class="s-label">通读 18.2 万字 6 章长稿并切分实体锚点</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="2"><span class="s-dot">2</span><span class="s-label">比对史料纪年底表与商号称谓一致性</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="3"><span class="s-dot">3</span><span class="s-label">扫描第 3 章 18 幅地图合规与 45 天送审期</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="4"><span class="s-dot">4</span><span class="s-label">生成《初审排雷与作者退修意见书》</span><span class="s-state">等待</span></div>
     </div>
     <div class="canvas-bar" id="s1CanvasBar">
-      <span class="cb-file"><svg class="ic"><use href="#i-doc"/></svg>《大河城记》立项论证与宣发矩阵.docx</span>
+      <span class="cb-file"><svg class="ic"><use href="#i-doc"/></svg>《大河城记》初审排雷与作者退修意见书.docx</span>
       <span class="cb-count" id="s1CharCount">0 字符</span>
-      <span class="ver-badge" id="s1VerBadge">v1 初稿</span>
+      <span class="ver-badge" id="s1VerBadge">初稿状态</span>
     </div>
     <div class="refine-toolbar" id="s1Toolbar">
       <span class="rt-label"><svg class="ic"><use href="#i-edit"/></svg>已框选段落 · 一键精修</span>
-      <button class="refine-btn" data-scene="1" data-variant="compact">压实为总编室立项会 3 条数字化理由</button>
-      <button class="refine-btn" data-scene="1" data-variant="citywalk">切换为面向青年读者的 CityWalk 轻快科普调性</button>
-      <button class="refine-btn" data-scene="1" data-variant="classic">切换为厚重典雅的人文馆藏调性</button>
+      <button class="refine-btn" data-scene="1" data-variant="compact">压实为总编室终审签批「3条硬核结论」</button>
+      <button class="refine-btn" data-scene="1" data-variant="tactful">切换为致名家作者「委婉商榷退修函」语气</button>
+      <button class="refine-btn" data-scene="1" data-variant="scoring">补齐《图书编校差错计分表》条款依据</button>
       <button class="refine-btn undo" data-scene="1" data-action="undo"><svg class="ic"><use href="#i-undo"/></svg>一键版本回退</button>
       <span class="rt-custom">
-        <input type="text" class="rt-input" data-scene="1" placeholder="自定义微调指令，如：压缩到 80 字 / 更口语化 / 更正式典雅">
+        <input type="text" class="rt-input" data-scene="1" placeholder="自定义微调指令，如：压缩到 80 字 / 更委婉商榷 / 补差错计分">
         <button class="refine-btn" data-scene="1" data-action="custom">应用</button>
         <label class="rt-compare"><input type="checkbox" class="rt-cmp" data-scene="1">显示原稿对比</label>
       </span>
     </div>
     <div class="output" id="s1Output"></div>
-    <div class="empty-hint" id="s1Empty"><svg class="ic"><use href="#i-spark"/></svg><br>选用或编辑上方策划指令并发送，生成在线文档画布</div>
+    <div class="empty-hint" id="s1Empty"><svg class="ic"><use href="#i-spark"/></svg><br>点击上方按钮执行 18.2 万字书稿跨章排雷，生成同屏审读画布</div>
   </div>
 </div></div>
   </section>
@@ -603,94 +597,85 @@ button{font-family:inherit;cursor:pointer}
   <section class="scene" id="scene-2">
     <div class="scene-banner">
       <div class="banner-main">
-        <div class="banner-title"><svg class="ic lg" style="color:var(--blue)"><use href="#i-chart"/></svg>多出版单位经营报告与印制预算核查</div>
+        <div class="banner-title"><svg class="ic lg" style="color:var(--blue)"><use href="#i-chart"/></svg>大宗纸张与印装招标报价核查与隐性加价排雷</div>
         <div class="banner-meta">
-          <span class="banner-caps"><svg class="ic"><use href="#i-chart"/></svg>多表勾稽驾驶舱 + 高管交互问数</span>
-          <span class="banner-value">自动汇流多社月报与预算明细，生成异常勾稽驾驶舱，高管现场追问实时穿透底账与图表。</span>
+          <span class="banner-caps"><svg class="ic"><use href="#i-chart"/></svg>多标书穿透折算 + 评标议价问数舱</span>
+          <span class="banner-value">ERP 管不到的外部非标标书小字备注，穿透折算加放损耗与账期隐性成本，现场揪出“表面最低、实则最贵”投标陷阱。</span>
         </div>
       </div>
-      <span class="tag-green"><svg class="ic"><use href="#i-clock"/></svg>3 小时 → 10 分钟内</span>
+      <span class="tag-green"><svg class="ic"><use href="#i-clock"/></svg>1 天折算 → 10 分钟核清</span>
     </div>
     <div class="scene-body"><div class="col-left">
   <div class="panel">
     <div class="panel-head">
-      <div class="panel-title"><svg class="ic"><use href="#i-folder"/></svg>本地工作空间 · 4 份月度文件</div>
+      <div class="panel-title"><svg class="ic"><use href="#i-folder"/></svg>招采评标文件夹 · 3 份非标标书 + 1 份定额表</div>
       <span class="badge-amber"><span class="dot"></span>演示样本</span>
     </div>
     <div class="filetabs" data-filegroup="s2">
-      <button class="filetab active" data-file="s2f1"><svg class="ic"><use href="#i-doc"/></svg><span class="fname">人文社科分社11月经营报告.docx</span><span class="ftag">DOCX</span></button>
-      <button class="filetab" data-file="s2f2"><svg class="ic"><use href="#i-doc"/></svg><span class="fname">少儿出版分社11月经营报告.docx</span><span class="ftag">DOCX</span></button>
-      <button class="filetab" data-file="s2f3"><svg class="ic"><use href="#i-doc"/></svg><span class="fname">教育科技分社11月经营报告.docx</span><span class="ftag">DOCX</span></button>
-      <button class="filetab" data-file="s2f4"><svg class="ic"><use href="#i-sheet"/></svg><span class="fname">集团11月纸张印装及营销预算执行明细表.xlsx</span><span class="ftag">XLSX</span></button>
+      <button class="filetab active" data-file="s2f1"><svg class="ic"><use href="#i-doc"/></svg><span class="fname">甲供应商（宏达印务）投标报价与商务响应书.docx</span><span class="ftag">DOCX</span></button>
+      <button class="filetab" data-file="s2f2"><svg class="ic"><use href="#i-doc"/></svg><span class="fname">乙供应商（博雅印装）投标报价与补充计价备注.docx</span><span class="ftag">DOCX</span></button>
+      <button class="filetab" data-file="s2f3"><svg class="ic"><use href="#i-doc"/></svg><span class="fname">丙供应商（津海彩印）投标报价与商务响应书.docx</span><span class="ftag">DOCX</span></button>
+      <button class="filetab" data-file="s2f4"><svg class="ic"><use href="#i-sheet"/></svg><span class="fname">集团年度纸张克重折算与印装工价定额标准表.xlsx</span><span class="ftag">XLSX</span></button>
     </div>
     <div class="fileview active" id="s2f1">
       <div class="doc">
-        <div class="doc-title">人文社科分社 11 月经营报告<span class="sample-flag">演示样本</span></div>
-        <div class="doc-sub">月度经营 · 模拟数据</div>
-        <h3><svg class="ic"><use href="#i-chart"/></svg>核心经营指标</h3>
+        <div class="doc-title">甲供应商（宏达印务）投标报价与商务响应书<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">年度教辅及人文书框采包（80 万册 / 1,160 万印张）</div>
+        <h3><svg class="ic"><use href="#i-chart"/></svg>核心报价与商务条件</h3>
         <div class="meta-grid">
-          <div class="meta-cell"><div class="k">发货码洋</div><div class="v">680 万元</div></div>
-          <div class="meta-cell"><div class="k">实洋</div><div class="v">395 万元</div></div>
-          <div class="meta-cell"><div class="k">回款率</div><div class="v">93.8%</div></div>
+          <div class="meta-cell"><div class="k">表面总报价</div><div class="v">196.0 万元</div></div>
+          <div class="meta-cell"><div class="k">纸张加放损耗</div><div class="v" style="color:var(--green-ink)">4.2%（合规）</div></div>
+          <div class="meta-cell"><div class="k">付款账期</div><div class="v">验收后 60 天月结</div></div>
         </div>
-        <h3><svg class="ic"><use href="#i-flag"/></svg>需集团协调事项</h3>
-        <div class="quote" id="s2f1coord">申请集团协调印务中心，为重点主题图书开辟印制「绿色通道」，保障重点出版工程按期下厂。</div>
-        <h3><svg class="ic"><use href="#i-sheet"/></svg>纸张印装费预算执行</h3>
-        <p>预算 <b>120,000 元</b>，实际 <b>114,000 元</b>，<span style="color:var(--green-ink);font-weight:700">节约 5.0%</span>。通过集中拼版与纸张集采实现降本。</p>
+        <div class="quote" id="s2f1note">完全响应集团定额：锁线精装 0.28 元/帖不额外跳涨，含市区及周边 200 公里免费送仓，无附加开机费，<b>真实落地总成本 196.0 万元</b>。</div>
       </div>
     </div>
     <div class="fileview" id="s2f2">
       <div class="doc">
-        <div class="doc-title">少儿出版分社 11 月经营报告<span class="sample-flag">演示样本</span></div>
-        <div class="doc-sub">月度经营 · 模拟数据</div>
-        <h3><svg class="ic"><use href="#i-chart"/></svg>核心经营亮点</h3>
-        <p>科普绘本系列双十一销售突破 <b>1.8 万册</b>，带动少儿板块整体实洋环比增长。</p>
-        <h3><svg class="ic"><use href="#i-warn"/></svg>直播投流费超支说明</h3>
+        <div class="doc-title">乙供应商（博雅印装）投标报价与补充计价备注<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">表面总报价全场最低，暗藏 3 项小字隐性加价</div>
+        <h3><svg class="ic"><use href="#i-warn"/></svg>报价摘要（表面最低价）</h3>
         <div class="meta-grid">
-          <div class="meta-cell"><div class="k">预算</div><div class="v">50,000 元</div></div>
-          <div class="meta-cell"><div class="k">实际</div><div class="v">64,000 元</div></div>
-          <div class="meta-cell"><div class="k">偏差</div><div class="v" style="color:var(--red-ink)">+28.0%</div></div>
+          <div class="meta-cell"><div class="k">表面总报价</div><div class="v" style="color:var(--blue)">182.0 万元</div></div>
+          <div class="meta-cell"><div class="k">加放损耗备注</div><div class="v" style="color:var(--red-ink)">8.5%（超上限）</div></div>
+          <div class="meta-cell"><div class="k">账期备注</div><div class="v" style="color:var(--red-ink)">到厂预付 80%</div></div>
         </div>
-        <div class="quote" id="s2f2over">超支动因：临时加投两场头部母婴科普达人专场直播，带动该系列 ROI 达 <b>1:4.6</b>，属战略性加投，建议集团予以追认。</div>
+        <h3><svg class="ic"><use href="#i-warn"/></svg>第 14 页底部小字《补充计价备注》</h3>
+        <div class="excerpt" id="s2f2loss"><div class="ex-h">小字条款 ① 纸张损耗与装订跳涨（隐性加价 +29.4 万元）</div>
+          <p class="muted">1. 本报价 80g 胶版纸与纯质纸综合加放损耗按 <b>8.5%</b> 计收（超集团 4.5% 定额上限 4.0%，按标包用纸量折算全年虚增纸款 <b>+16.8 万元</b>）。</p>
+          <p class="muted" style="margin-top:4px">2. 单册超 16 印张锁线装订工价上浮 45%，且专色封面晒版开机费另计（全年刚性加收 <b>+12.6 万元</b>）。</p>
+        </div>
+        <div class="quote" id="s2f2pay" style="border-left-color:var(--red-ink);background:var(--red-bg);color:var(--red-ink)">小字条款 ② 付款负偏离：纸张到厂 15 日内须预付合同总价 <b>80%</b>（占压资金 145.6 万元），不接受验收后 60 天结算。</div>
       </div>
     </div>
     <div class="fileview" id="s2f3">
       <div class="doc">
-        <div class="doc-title">教育科技分社 11 月经营报告<span class="sample-flag">演示样本</span></div>
-        <div class="doc-sub">月度经营 · 模拟数据</div>
-        <h3><svg class="ic"><use href="#i-chart"/></svg>核心经营情况</h3>
-        <p>秋季同步教辅补货激增，紧急加印 <b>3 万册</b>，保障开学季渠道供应。</p>
-        <h3><svg class="ic"><use href="#i-warn"/></svg>大宗纸张印装费超支说明</h3>
-        <div class="meta-grid" id="s2f3over">
-          <div class="meta-cell"><div class="k">预算</div><div class="v">250,000 元</div></div>
-          <div class="meta-cell"><div class="k">实际</div><div class="v">310,000 元</div></div>
-          <div class="meta-cell"><div class="k">偏差</div><div class="v" style="color:var(--red-ink)">+24.0%</div></div>
+        <div class="doc-title">丙供应商（津海彩印）投标报价与商务响应书<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">模拟投标书 · 物流短驳附加费</div>
+        <div class="meta-grid">
+          <div class="meta-cell"><div class="k">表面总报价</div><div class="v">191.5 万元</div></div>
+          <div class="meta-cell"><div class="k">异地物流附加</div><div class="v" style="color:var(--amber-ink)">+6.5 万元</div></div>
+          <div class="meta-cell"><div class="k">真实总成本</div><div class="v">198.0 万元</div></div>
         </div>
-        <div class="quote">超支动因：紧急加印 3 万册致大宗纸张与印装费刚性上升，建议集团统筹印务产能与纸张集采以平抑成本。</div>
-        <h3><svg class="ic"><use href="#i-flag"/></svg>需集团协调事项</h3>
-        <div class="quote" id="s2f3coord">申请集团信息中心支持数字教育平台接口联调，打通教辅配套数字资源分发链路。</div>
+        <div class="quote" id="s2f3note">报价备注说明：分厂位于外埠，超出 150 公里物流短驳费按吨另计（折算全年 <b>+6.5 万元</b>），且缺少年度绿色印刷环保认证年检页。</div>
       </div>
     </div>
     <div class="fileview" id="s2f4">
       <div class="doc">
-        <div class="doc-title">集团 11 月纸张印装及营销预算执行明细表<span class="sample-flag">演示样本</span></div>
-        <div class="doc-sub">多科目预算执行 · 模拟数据</div>
+        <div class="doc-title">集团年度纸张克重折算与印装工价定额标准表<span class="sample-flag">演示样本</span></div>
+        <div class="doc-sub">集团采招中心底线标准 · 标包总预算红线 200.0 万元</div>
         <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>单位</th><th>科目</th><th class="num">预算额</th><th class="num">实际支出</th><th class="num">差异金额</th><th class="num">偏差率</th></tr></thead>
+          <table class="tbl" id="s2f4tbl">
+            <thead><tr><th>核查项</th><th>集团定额/红线标准</th><th>甲厂（宏达）</th><th>乙厂（博雅）</th><th>丙厂（津海）</th></tr></thead>
             <tbody>
-              <tr><td>人文社科分社</td><td>纸张印装费</td><td class="num">120,000</td><td class="num">114,000</td><td class="num pos">-6,000</td><td class="num pos">-5.0%</td></tr>
-              <tr><td>人文社科分社</td><td>主题营销费</td><td class="num">40,000</td><td class="num">38,500</td><td class="num pos">-1,500</td><td class="num pos">-3.8%</td></tr>
-              <tr class="row-red"><td>少儿出版分社</td><td>新书直播投流费</td><td class="num">50,000</td><td class="num">64,000</td><td class="num">+14,000</td><td class="num">+28.0%</td></tr>
-              <tr><td>少儿出版分社</td><td>纸张印装费</td><td class="num">90,000</td><td class="num">88,000</td><td class="num pos">-2,000</td><td class="num pos">-2.2%</td></tr>
-              <tr class="row-red"><td>教育科技分社</td><td>大宗纸张印装费</td><td class="num">250,000</td><td class="num">310,000</td><td class="num">+60,000</td><td class="num">+24.0%</td></tr>
-              <tr><td>教育科技分社</td><td>数字平台研发费</td><td class="num">150,000</td><td class="num">146,000</td><td class="num pos">-4,000</td><td class="num pos">-2.7%</td></tr>
-              <tr><td>连锁书店发行公司</td><td>门店营销费</td><td class="num">80,000</td><td class="num">79,000</td><td class="num pos">-1,000</td><td class="num pos">-1.3%</td></tr>
-              <tr><td>连锁书店发行公司</td><td>物流配送费</td><td class="num">60,000</td><td class="num">61,500</td><td class="num neg">+1,500</td><td class="num neg">+2.5%</td></tr>
+              <tr><td>表面投标总价</td><td class="num">≤ 200.0 万</td><td class="num">196.0 万</td><td class="num">182.0 万</td><td class="num">191.5 万</td></tr>
+              <tr class="row-red"><td>纸张加放损耗上限</td><td class="num">≤ 4.5%</td><td class="num pos">4.2%</td><td class="num">8.5% (+16.8万)</td><td class="num pos">4.4%</td></tr>
+              <tr class="row-red"><td>超16印张锁线/晒版</td><td class="num">≤ 0.29 元/帖</td><td class="num pos">0.28 元（无加价）</td><td class="num">上浮 45% (+12.6万)</td><td class="num pos">0.29 元</td></tr>
+              <tr><td>物流及环保资质</td><td class="num">含送仓 + 绿印</td><td class="num pos">全含/证齐</td><td class="num pos">含送仓/证齐</td><td class="num neg">+6.5万 / 缺年检</td></tr>
+              <tr class="row-red"><td>穿透真实落地总成本</td><td class="num">预算红线 200.0万</td><td class="num pos">196.0 万（真最低）</td><td class="num">211.4 万（破红线）</td><td class="num">198.0 万</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="muted" style="font-size:11.5px;margin-top:8px">注：红色行为偏差率超阈值（±20%）的异常科目，单位与金额均为脱敏模拟数据。</p>
       </div>
     </div>
   </div>
@@ -698,34 +683,34 @@ button{font-family:inherit;cursor:pointer}
 <div class="col-right">
   <div class="panel">
     <div class="panel-head">
-      <div class="panel-title"><svg class="ic"><use href="#i-chart"/></svg>经营异常勾稽驾驶舱 · 高管交互问数</div>
-      <span class="panel-sub">追问实时穿透底账</span>
+      <div class="panel-title"><svg class="ic"><use href="#i-chart"/></svg>标书真实成本穿透驾驶舱 · 评标问数舱</div>
+      <span class="panel-sub">拆穿隐性加价 · 现场拉对比图</span>
     </div>
     <div class="conflux-bar">
-      <span class="cf-text"><svg class="ic"><use href="#i-layers"/></svg><span>多源月报自动汇流：已接入 <b>3 份分社 Word 月报 + 1 份集团预算明细 Excel</b></span></span>
-      <button class="btn btn-primary" id="s2Run"><svg class="ic"><use href="#i-run"/></svg>执行跨单位自动归集与异常勾稽</button>
+      <span class="cf-text"><svg class="ic"><use href="#i-layers"/></svg><span>已挂载 <b>3 份外部非标印厂投标书 + 1 份集团印装定额标准表</b></span></span>
+      <button class="btn btn-primary" id="s2Run"><svg class="ic"><use href="#i-run"/></svg>穿透折算标书隐性加价与真实成本</button>
     </div>
     <div class="pipeline" id="s2Pipeline">
-      <div class="step" data-step="1"><span class="s-dot">1</span><span class="s-label">归集 4 份月度经营文件</span><span class="s-state">等待</span></div>
-      <div class="step" data-step="2"><span class="s-dot">2</span><span class="s-label">勾稽预算执行差异</span><span class="s-state">等待</span></div>
-      <div class="step" data-step="3"><span class="s-dot">3</span><span class="s-label">抓取超支业务动因</span><span class="s-state">等待</span></div>
-      <div class="step" data-step="4"><span class="s-dot">4</span><span class="s-label">生成驾驶舱与统筹卡点</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="1"><span class="s-dot">1</span><span class="s-label">抽取 3 份非标标书条款与补充小字备注</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="2"><span class="s-dot">2</span><span class="s-label">按 1,160 万印张折算加放损耗与装订上浮</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="3"><span class="s-dot">3</span><span class="s-label">对齐集团 200 万预算与 60 天账期红线</span><span class="s-state">等待</span></div>
+      <div class="step" data-step="4"><span class="s-dot">4</span><span class="s-label">生成真实成本排名与评标议价底牌</span><span class="s-state">等待</span></div>
     </div>
     <div class="output" id="s2Output"></div>
     <div class="qa-cabin" id="s2QA">
-      <div class="qa-title"><svg class="ic"><use href="#i-chat"/></svg>高管现场交互问数舱 · 对账追问流<span class="sample-flag">演示样本</span></div>
+      <div class="qa-title"><svg class="ic"><use href="#i-chat"/></svg>评标委员会现场交互问数舱<span class="sample-flag">演示样本</span></div>
       <div class="qa-bubbles">
-        <button class="qa-bubble" data-qa="1"><svg class="ic"><use href="#i-chat"/></svg>少儿社直播超支 28%（+1.4 万）投了哪两场？ROI 1:4.6 怎么算的？</button>
-        <button class="qa-bubble" data-qa="2"><svg class="ic"><use href="#i-chart"/></svg>把四家单位纸张印装与物流预算偏差率拉个横向对比图</button>
-        <button class="qa-bubble" data-qa="3"><svg class="ic"><use href="#i-flag"/></svg>按集团办公会纪要口径，生成带责任部门与截止节点的 3 条督办决议</button>
+        <button class="qa-bubble" data-qa="1"><svg class="ic"><use href="#i-chat"/></svg>乙厂表面报 182 万最低，多出的 29.4 万隐性加价具体怎么算出来的？</button>
+        <button class="qa-bubble" data-qa="2"><svg class="ic"><use href="#i-chart"/></svg>把甲、乙、丙三家「表面报价 vs 真实落地总成本」拉个横向对比图</button>
+        <button class="qa-bubble" data-qa="3"><svg class="ic"><use href="#i-flag"/></svg>按评标委员会口径，生成针对三家供应商的 3 条商务质询与议价底牌</button>
       </div>
       <div class="qa-inputrow">
-        <input type="text" class="qa-input" id="s2QaInput" placeholder="自由问数，如：纸张 / 加印 / 教育 / 直播 / ROI / 卡点 / 回款 / 码洋">
+        <input type="text" class="qa-input" id="s2QaInput" placeholder="自由追问，如：乙厂 / 损耗 / 预付 / 账期 / 甲厂 / 丙厂 / 砍价">
         <button class="btn btn-primary" id="s2QaAsk"><svg class="ic"><use href="#i-send"/></svg>追问</button>
       </div>
       <div class="qa-flow" id="s2Flow"></div>
     </div>
-    <div class="empty-hint" id="s2Empty"><svg class="ic"><use href="#i-chart"/></svg><br>点击汇流条按钮，生成经营异常勾稽驾驶舱与高管问数舱</div>
+    <div class="empty-hint" id="s2Empty"><svg class="ic"><use href="#i-chart"/></svg><br>点击上方按钮穿透 3 份标书小字备注，还原真实落地成本</div>
   </div>
 </div></div>
   </section>
@@ -733,13 +718,13 @@ button{font-family:inherit;cursor:pointer}
   <section class="scene" id="scene-3">
     <div class="scene-banner">
       <div class="banner-main">
-        <div class="banner-title"><svg class="ic lg" style="color:var(--blue)"><use href="#i-flag"/></svg>重点出版工程「编·校·印·发」多源追踪督办</div>
+        <div class="banner-title"><svg class="ic lg" style="color:var(--blue)"><use href="#i-flag"/></svg>重点出版工程「编·校·印·发」四单合拢排雷与受控督办</div>
         <div class="banner-meta">
-          <span class="banner-caps"><svg class="ic"><use href="#i-users"/></svg>团队协作空间 @小Q + 受控自动任务</span>
-          <span class="banner-value">跨部门沟通流 @小Q 穿透排查档期风险，联动督办看板人工派单，受控自动任务杜绝擅自群发。</span>
+          <span class="banner-caps"><svg class="ic"><use href="#i-users"/></svg>协作空间 @小Q 跨表排雷 + 双锁受控督办</span>
+          <span class="banner-value">群聊表面都在报“正常推进”，@小Q 跨 3 份底表做图号差集揪出隐性红灯与 10.5 万空机风险，人工确认后方派单。</span>
         </div>
       </div>
-      <span class="tag-green"><svg class="ic"><use href="#i-clock"/></svg>排期对齐耗时减少 70%+</span>
+      <span class="tag-green"><svg class="ic"><use href="#i-clock"/></svg>排期核对省时 75%+ · 零空机违约</span>
     </div>
     <div class="scene-body"><div class="col-left">
   <div class="panel">
@@ -749,20 +734,20 @@ button{font-family:inherit;cursor:pointer}
     </div>
     <div class="collab-tabs" id="s3CollabTabs">
       <button class="collab-tab active" data-collab="flow"><svg class="ic"><use href="#i-chat"/></svg>协作沟通流 (4)</button>
-      <button class="collab-tab" data-collab="ledger"><svg class="ic"><use href="#i-folder"/></svg>空间共享台账 (2份文件)</button>
+      <button class="collab-tab" data-collab="ledger"><svg class="ic"><use href="#i-folder"/></svg>空间共享台账 (3份底表)</button>
     </div>
     <div class="collab-view active" id="s3CollabFlow">
       <div class="msg-flow" id="s3MsgFlow">
         <div id="s3MsgList">
-          <div class="msg"><div class="m-avatar">周</div><div class="m-body"><div class="m-role">总编室 · 周主任<span>置顶</span></div><div class="m-text">已置顶《秋季重点出版工程联席评审纪要.docx》，锁定 6 项重点工程，请各部门每周五汇总档期风险报总编室。</div></div></div>
-          <div class="msg"><div class="m-avatar">赵</div><div class="m-body"><div class="m-role">印务中心 · 赵工</div><div class="m-text">已更新《重点图书编校印装与渠道征订里程碑台账.xlsx》（6 个重点项目），三审三校、版权、下厂与征订状态均已同步。</div><span class="m-link" data-action="viewLedger"><svg class="ic"><use href="#i-arrow"/></svg>查看共享台账</span></div></div>
-          <div class="msg"><div class="m-avatar">陈</div><div class="m-body"><div class="m-role">版权部 · 陈老师</div><div class="m-text">同步：《津门非遗图谱》12 幅馆藏古画授权确认函仍在等待回传，距锁定机台下厂仅剩 3 天，需重点催办。</div></div></div>
-          <div class="msg"><div class="m-avatar">刘</div><div class="m-body"><div class="m-role">连锁书店 · 刘经理</div><div class="m-text">同步：《秋季同步教辅升级版》200 套征订样章延迟 2 天寄出，主纸张已入库，尽快补寄保障征订。</div></div></div>
+          <div class="msg"><div class="m-avatar">周</div><div class="m-body"><div class="m-role">总编室 · 周主任<span>置顶</span></div><div class="m-text">已置顶《重点图书下厂前四单合拢门禁规范》，6 项重点工程须确保文字三校、图录版权与审图号全齐方可开机。</div></div></div>
+          <div class="msg"><div class="m-avatar">孙</div><div class="m-body"><div class="m-role">人文分社 · 孙编辑</div><div class="m-text">同步进展：《津门非遗图谱》文字三审三校已全部签字通过，刚上传《终审清样插图与地图总目（168幅）.xlsx》，按计划周五 08:00 开机。</div><span class="m-link" data-action="viewLedger"><svg class="ic"><use href="#i-arrow"/></svg>查看空间共享台账</span></div></div>
+          <div class="msg"><div class="m-avatar">陈</div><div class="m-body"><div class="m-role">版权部 · 陈老师</div><div class="m-text">同步：《图片授权入库台账（已签回156项）.xlsx》上周已归档，合作批次手续均已登记完毕。</div></div></div>
+          <div class="msg"><div class="m-avatar">赵</div><div class="m-body"><div class="m-role">印务中心 · 赵工</div><div class="m-text">确认：周五 08:00 八色轮转机台已为《津门非遗图谱》锁机（距锁机仅剩 48h，临期 24h 内停机空转违约金 3.5 万元/天）。</div></div></div>
         </div>
         <div class="at-bar">
-          <span class="at-chip" data-action="fillAt"><svg class="ic"><use href="#i-at"/></svg>@小Q 穿透排查档期风险并拆解待办</span>
+          <span class="at-chip" data-action="fillAt"><svg class="ic"><use href="#i-at"/></svg>@小Q 跨表核对 168 幅清样图号与授权/审图号差集</span>
           <div class="at-inputrow">
-            <input type="text" class="at-input" id="s3AtInput" value="@小Q 穿透核对本空间评审纪要与里程碑台账，排查撞期风险并拆解待办">
+            <input type="text" class="at-input" id="s3AtInput" value="@小Q 按四单合拢门禁交叉比对本空间清样图录、版权台账与锁机排期，排查暗雷并拆解督办待办">
             <button class="btn btn-primary" id="s3Send"><svg class="ic"><use href="#i-send"/></svg>发送至协作空间</button>
           </div>
         </div>
@@ -770,42 +755,55 @@ button{font-family:inherit;cursor:pointer}
     </div>
     <div class="collab-view" id="s3CollabLedger">
       <div class="filetabs" data-filegroup="s3" style="padding:0 0 4px">
-        <button class="filetab active" data-file="s3f1"><svg class="ic"><use href="#i-doc"/></svg><span class="fname">秋季重点出版工程总编室联席评审纪要.docx</span><span class="ftag">DOCX</span></button>
-        <button class="filetab" data-file="s3f2"><svg class="ic"><use href="#i-sheet"/></svg><span class="fname">重点图书编校印装与渠道征订里程碑台账.xlsx</span><span class="ftag">XLSX</span></button>
+        <button class="filetab active" data-file="s3f1"><svg class="ic"><use href="#i-sheet"/></svg><span class="fname">《津门非遗图谱》终审清样插图与地图总目（168幅）.xlsx</span><span class="ftag">XLSX</span></button>
+        <button class="filetab" data-file="s3f2"><svg class="ic"><use href="#i-sheet"/></svg><span class="fname">版权入库台账（156项）与6大重点工程锁机排期总表.xlsx</span><span class="ftag">XLSX</span></button>
+        <button class="filetab" data-file="s3f3"><svg class="ic"><use href="#i-doc"/></svg><span class="fname">重点图书下厂前四单合拢门禁与受控督办规范.docx</span><span class="ftag">DOCX</span></button>
       </div>
       <div class="fileview active" id="s3f1">
         <div class="doc">
-          <div class="doc-title">秋季重点出版工程总编室联席评审纪要<span class="sample-flag">演示样本</span></div>
-          <div class="doc-sub">总编室 · 编校印发联席 · 模拟数据</div>
-          <h3><svg class="ic"><use href="#i-flag"/></svg>会议决议</h3>
-          <ol>
-            <li>锁定 6 项秋季重点图书工程，实行「编·校·印·发」里程碑周调度。</li>
-            <li>《津门非遗图谱》须在下厂前完成 12 幅馆藏古画授权确认函回传，版权部牵头催办。</li>
-            <li>《秋季同步教辅升级版》主纸张已入库，发行公司须补齐连锁书店 200 套征订样章寄出。</li>
-            <li>其余 4 项按期推进，总编室每周五汇总档期风险并督办。</li>
-          </ol>
-          <h3><svg class="ic"><use href="#i-shield"/></svg>风控要求</h3>
-          <div class="quote">督办信息须经总编室负责人确认后流转，受控自动任务仅生成草稿，绝不擅自群发。</div>
+          <div class="doc-title">《津门非遗图谱》终审清样插图与地图总目（168 幅）<span class="sample-flag">演示样本</span></div>
+          <div class="doc-sub">人文分社清样导出 · 编号差集核对前肉眼极易忽略</div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="s3f1tbl">
+              <thead><tr><th>清样图号区间</th><th>数量</th><th>素材属性</th><th>授权/审图号核验状态</th></tr></thead>
+              <tbody>
+                <tr><td>图 001 – 图 150</td><td class="num">150 幅</td><td>民俗实拍与非遗技艺照片</td><td class="pos">均在 156 项授权库内</td></tr>
+                <tr class="row-red"><td>GZ-01 – GZ-12</td><td class="num">12 幅</td><td>馆藏一级古画高清扫描件</td><td class="neg">不在已签回授权台账内（缺商业出版函）</td></tr>
+                <tr class="row-red"><td>DT-01 – DT-06</td><td class="num">6 幅</td><td>近代历史疆域与租界街区图</td><td class="neg">自然资源「审图号」栏为空（严禁开机）</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
       <div class="fileview" id="s3f2">
         <div class="doc">
-          <div class="doc-title">重点图书编校印装与渠道征订里程碑台账<span class="sample-flag">演示样本</span></div>
+          <div class="doc-title">版权入库台账（156项）与 6 大重点工程锁机排期总表<span class="sample-flag">演示样本</span></div>
           <div class="doc-sub">6 个重点项目 · 模拟数据</div>
           <div class="tbl-wrap">
             <table class="tbl" id="s3f2tbl" style="min-width:640px">
-              <thead><tr><th>重点项目</th><th>三审三校</th><th>版权状态</th><th>计划下厂</th><th>主纸张</th><th class="num">书店首配征订</th></tr></thead>
+              <thead><tr><th>重点项目</th><th>三审三校</th><th>版权/审图状态</th><th>计划锁机</th><th>主纸张</th><th class="num">首配征订</th></tr></thead>
               <tbody>
-                <tr class="row-red" id="s3rowJinmen"><td>《津门非遗图谱》</td><td>文字三校已过</td><td>12 幅古画授权确认函未回传</td><td>12-12</td><td>已锁定机台</td><td class="num">1,200 套</td></tr>
-                <tr id="s3rowJiaofu"><td>《秋季同步教辅升级版》</td><td>三审三校完成</td><td>版权清晰</td><td>12-15</td><td>已入库</td><td class="num">200 套样章延迟 2 天</td></tr>
-                <tr class="s3-green-row"><td>《大河城记：近代城市文化图考》</td><td>二审中</td><td>版权清晰</td><td>12-20</td><td>已备料</td><td class="num">1,500 册</td></tr>
-                <tr class="s3-green-row"><td>《少儿科普绘本·第三辑》</td><td>三校完成</td><td>版权清晰</td><td>12-18</td><td>已入库</td><td class="num">2,000 册</td></tr>
-                <tr class="s3-green-row"><td>《近代商埠记忆（修订版）》</td><td>三审三校完成</td><td>版权清晰</td><td>12-22</td><td>已备料</td><td class="num">800 册</td></tr>
-                <tr class="s3-green-row"><td>《老字号烟火气图说》</td><td>二审中</td><td>版权清晰</td><td>12-25</td><td>已备料</td><td class="num">1,000 册</td></tr>
+                <tr class="row-red" id="s3rowJinmen"><td>《津门非遗图谱》</td><td>文字三校已过</td><td>缺 GZ-01~12 授权 + 6 图审图号空</td><td>本周五 08:00</td><td>八色机已锁</td><td class="num">1,200 套</td></tr>
+                <tr id="s3rowJiaofu"><td>《秋季同步教辅升级版》</td><td>三审三校完成</td><td>版权清晰</td><td>下周一</td><td>已入库</td><td class="num">漏配 80 网点(200套)</td></tr>
+                <tr class="s3-green-row"><td>《少儿科普绘本·第三辑》</td><td>三审三校完成</td><td>版权/审图全齐</td><td>下周三（可顶替）</td><td>已入库</td><td class="num">2,000 册</td></tr>
+                <tr class="s3-green-row"><td>《大河城记》</td><td>二审中</td><td>版权清晰</td><td>下周五</td><td>已备料</td><td class="num">1,500 册</td></tr>
+                <tr class="s3-green-row"><td>《近代商埠记忆（修订版）》</td><td>三审三校完成</td><td>版权清晰</td><td>下周四</td><td>已备料</td><td class="num">800 册</td></tr>
+                <tr class="s3-green-row"><td>《老字号烟火气图说》</td><td>二审中</td><td>版权清晰</td><td>本月 25 日</td><td>已备料</td><td class="num">1,000 册</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="muted" style="font-size:11.5px;margin-top:8px">注：红色行为红灯阻塞项目，项目名与征订数均为脱敏模拟数据。</p>
+          <p class="muted" style="font-size:11.5px;margin-top:8px">注：红色行为红灯拦截项目；《少儿科普绘本·第三辑》已备料齐套，可在 24h 免责窗内顶替机台。</p>
+        </div>
+      </div>
+      <div class="fileview" id="s3f3">
+        <div class="doc">
+          <div class="doc-title">重点图书下厂前四单合拢门禁与受控督办规范<span class="sample-flag">演示样本</span></div>
+          <div class="doc-sub">总编室 · 编校印发联席门禁</div>
+          <ol>
+            <li>下厂前必须核对「清样图录总目 ∩ 版权入库台账 ∩ 审图号记录 ∩ 锁机排期」，严禁带缺授权或无审图号开机。</li>
+            <li>距锁机不足 48 小时发现重大阻塞的，应优先从绿灯备选池调剂已齐套书目顶替机台，避免 3.5 万/天停机空转违约。</li>
+            <li>所有 AI 督办待办须经总编室负责人点击确认方生效，周五 16:00 自动任务仅生成草稿，绝不擅自群发。</li>
+          </ol>
         </div>
       </div>
     </div>
@@ -817,9 +815,9 @@ button{font-family:inherit;cursor:pointer}
     </div>
     <div class="panel-body">
       <div class="autotask" id="autoTaskCard">
-        <div class="a-title"><svg class="ic"><use href="#i-lock"/></svg>周度档期督办自动任务</div>
-        <div class="a-row"><svg class="ic"><use href="#i-clock"/></svg><span><b>触发条件（写窄）：</b>每周五 16:00，仅扫描本协作空间内的台账与纪要，不触达其他空间。</span></div>
-        <div class="a-row"><svg class="ic"><use href="#i-shield"/></svg><span><b>安全策略：</b>生成督办草稿推送总编室负责人确认，绝不擅自群发。</span></div>
+        <div class="a-title"><svg class="ic"><use href="#i-lock"/></svg>周度四单合拢自动巡检任务</div>
+        <div class="a-row"><svg class="ic"><use href="#i-clock"/></svg><span><b>触发条件（写窄）：</b>每周五 16:00，仅扫描本协作空间内的图录、台账与排期，不触达其他群。</span></div>
+        <div class="a-row"><svg class="ic"><use href="#i-shield"/></svg><span><b>安全策略：</b>先生成督办草稿推送总编室负责人复核确认，绝不擅自群发。</span></div>
         <div class="a-safe"><svg class="ic"><use href="#i-check"/></svg>防乱发风控闭环：草稿 → 负责人复核 → 确认分发，全程留痕。</div>
       </div>
       <button class="btn btn-primary" id="s3AutoTrigger" style="width:100%;justify-content:center;margin-top:12px"><svg class="ic"><use href="#i-clock"/></svg>模拟周五 16:00 自动任务触发</button>
@@ -832,9 +830,9 @@ button{font-family:inherit;cursor:pointer}
       <div class="panel-title"><svg class="ic"><use href="#i-flag"/></svg>空间实时三色预警与督办待办看板</div>
       <span class="panel-sub">待办须人工确认指派</span>
     </div>
-    <div class="board-status" id="s3BoardStatus"><svg class="ic"><use href="#i-at"/></svg>等待左侧协作沟通流发送 @小Q 排查指令后实时点亮…</div>
+    <div class="board-status" id="s3BoardStatus"><svg class="ic"><use href="#i-at"/></svg>群聊表面全在报喜，请发送 @小Q 指令跨 3 份底表揪出隐性暗雷…</div>
     <div class="output" id="s3Output"></div>
-    <div class="empty-hint" id="s3Empty"><svg class="ic"><use href="#i-users"/></svg><br>在左侧协作沟通流发送 @小Q 指令，此处实时点亮三色预警与督办待办</div>
+    <div class="empty-hint" id="s3Empty"><svg class="ic"><use href="#i-users"/></svg><br>在左侧协作沟通流发送 @小Q 指令，跨表核对 168 幅图号与锁机排期</div>
   </div>
 </div></div>
   </section>
@@ -1013,9 +1011,9 @@ let activeTab="1";
 
 /* ---------- 四套专属引导条 + 模式徽章 ---------- */
 const GUIDE_STEPS={
-  1:{mode:"模式一 · 指令驱动 × 同屏文档画布",steps:["① 检视本地已挂载选题文件夹（3份）","② 选用或编辑策划指令并发送","③ 右侧文档画布点选段落精修与双向溯源"]},
-  2:{mode:"模式二 · 多表勾稽 × 高管交互问数",steps:["① 汇集多社月报与预算明细表（4份）","② 生成经营异常勾稽驾驶舱","③ 底部点击/输入高管追问气泡实时穿透底账与图表"]},
-  3:{mode:"模式三 · 协作空间 @小Q × 受控自动任务",steps:["① 查看跨部门协作沟通流与共享台账","② 在群聊框发送 @小Q 排查档期风险","③ 右侧看板人工确认派单 / 弹窗复核周五定时草稿"]},
+  1:{mode:"模式一 · 本地长稿穿透 × 同屏审读画布精修",steps:["① 检视 18.2 万字送审稿跨章锚点与底表（3份）","② 发送初筛指令生成排雷与退修画布","③ 框选段落一键切委婉退修函与双向溯源"]},
+  2:{mode:"模式二 · 多标书穿透折算 × 评标议价问数舱",steps:["① 挂载 3 家外部非标标书与集团定额表（4份）","② 穿透折算隐性加价还原真实落地成本","③ 底部点击/输入评标追问实时出图与议价底牌"]},
+  3:{mode:"模式三 · 协作空间 @小Q 跨表排雷 × 双锁受控督办",steps:["① 群聊表面报喜，切看空间共享台账（3份底表）","② 发送 @小Q 跨表做图号差集揪出 10.5 万空机暗雷","③ 人工确认派单回写台账 / 弹窗复核周五草稿"]},
   4:{mode:"模式四 · 企业 Skill 挂载 × 双栏合同审阅器",steps:["① 从集团 Skill 库检视规则并挂载审查技能","② 穿透 15 条合同执行三视角排雷","③ 双栏红删绿增对照核销并预览《合规初审移交单》"]}
 };
 $$(".scene").forEach(sc=>{
@@ -1057,40 +1055,24 @@ async function runPipeline(el){
   }
 }
 
-/* ---------- 场景一：精修文案 ---------- */
+/* ---------- 场景一：审校排雷与退修精修 ---------- */
 const REFINE={1:{
-  p1:{base:`综合书稿体量、作者势能与竞品格局，建议立项《大河城记：近代城市文化图考》，采用 <span class="lead">16 开精装、定价 58 元、首印 1.2 万册</span>。定价卡位竞品 48–78 元主流区间中位，精装对标实销 6.2 万册的《运河边上的老城》，首印量以作者前作 4.3 万册实销与 18 万垂直粉丝为转化底盘，稳健可控。`,
-    compact:{label:"立项会 3 条数字化理由",html:`<ol><li><span class="lead">定价卡位：</span>58 元处于竞品 48–78 元中位，精装对标实销 6.2 万册标杆。</li><li><span class="lead">印量底盘：</span>首印 1.2 万册，依托前作 4.3 万册实销 + 18 万垂直粉丝转化。</li><li><span class="lead">差异壁垒：</span>160 幅图档 + 18 万字考据，目标退货率控制在 8% 以内。</li></ol>`},
-    citywalk:{label:"CityWalk 轻快科普调性",html:`一句话：这是一本可以带着去 CityWalk 的城市记忆手册。16 开精装、58 元、首印 1.2 万册——把 160 幅老图档装进背包，沿着大河与老街边走边读，58 元买一段可以打卡的城市往事，年轻人愿意为「可逛可读」买单。`},
-    classic:{label:"厚重典雅人文馆藏调性",html:`谨按：是书凡十八万言，附图一百六十幅，考近代商埠之兴衰，辑百年老号之烟火。拟以十六开精装梓行，定价五十八元，首印一万二千册。定价酌中于同类，装帧取法乎上，印数核以作者前销四万三千册之实绩，庶几稳慎可行，堪备人文馆藏之选。`}},
-  p2:{base:`<ol><li><span class="lead">以图证史：</span>160 幅历史图档与严谨考据互证，区别于纯文字竞品。</li><li><span class="lead">一店一史：</span>27 家百年老号口述与手绘招牌，市井烟火可触可感。</li><li><span class="lead">学者背书：</span>城市史学者林教授前作实销 4.3 万册，学术厚度与公众可读性兼备。</li></ol>`,
-    compact:{label:"立项会 3 条数字化理由",html:`<ol><li>160 幅图档构成视觉壁垒，竞品多为纯文字或单一测绘。</li><li>27 家老号 + 68 幅老照片，内容颗粒度领先同类。</li><li>作者前作 4.3 万册实销验证号召力，转化风险低。</li></ol>`},
-    citywalk:{label:"CityWalk 轻快科普调性",html:`三个非买不可的理由：① 160 幅老图档，翻书像逛线上城市博物馆；② 27 家老字号「一店一史」，照着书就能去打卡同款酱园茶庄；③ 作者是写过 4.3 万册畅销书的城市史教授，好读不踩雷。`},
-    classic:{label:"厚重典雅人文馆藏调性",html:`其特色有三：一曰图史互证，百六十幅旧影与考据相发；二曰存史于市，二十七家老号各系一传，烟火可掬；三曰名家手笔，林氏前著已销四万三千册，学养与文采兼擅，足为馆藏增重。`}},
-  p3:{base:`6 款竞品实销区间 2.8 万–8.5 万册，定价 48–78 元。平装低价款（《市井百业图说》48 元 / 8.5 万册、《城市漫步图鉴》52 元 / 7.1 万册）走量最佳，精装高价款（《商埠百年风物志》78 元）退货率高达 14.5%。本书以 <span class="lead">58 元精装</span>切入，兼顾质感与价格接受度，避开 78 元高退货陷阱。`,
-    compact:{label:"立项会 3 条数字化理由",html:`<ol><li>竞品实销 2.8 万–8.5 万册，价格带 48–78 元。</li><li>平装低价走量（48–52 元 / 7 万册级），78 元精装退货率 14.5%。</li><li>58 元精装卡中位，质感与接受度平衡，规避高退货区。</li></ol>`},
-    citywalk:{label:"CityWalk 轻快科普调性",html:`看看书架上的对手：48–52 元的平装款最好卖（动辄 7 万册），78 元的精装款反而退货率高到 14.5%。我们定 58 元精装，刚好踩在「买得起又有质感」的甜区，不交智商税。`},
-    classic:{label:"厚重典雅人文馆藏调性",html:`察同类六种，实销自二万八千至八万五千册不等，价在四十八至七十八元之间。平装价廉者走量最盛，精装价昂者退货率至十四点五。今定五十八元精装，酌其中道，既全质感，复避高价滞销之弊。`}},
-  p4:{base:`林教授前作《近代商埠记忆》累计实销 <span class="lead">4.3 万册</span>，沉淀 <span class="lead">18 万</span>文化垂直粉丝，具备私域首发与口碑裂变基础；两位文史专家推荐评语可用于腰封与详情页背书，降低新书冷启动成本。`,
-    compact:{label:"立项会 3 条数字化理由",html:`<ol><li>前作实销 4.3 万册，作者号召力已验证。</li><li>18 万垂直粉丝可作私域首发底盘。</li><li>2 位专家评语供腰封 / 详情页背书，降冷启动成本。</li></ol>`},
-    citywalk:{label:"CityWalk 轻快科普调性",html:`作者自带 18 万文化粉，前作卖过 4.3 万册，新书一发朋友圈就能起量；还有两位文史大佬写推荐语，腰封一印，质感拉满，冷启动不慌。`},
-    classic:{label:"厚重典雅人文馆藏调性",html:`林氏前著《近代商埠记忆》已实销四万三千册，复拥文化垂类受众十八万，足为私域首发之基；更得文史名家二人荐语，可登腰封、入详情页，以壮声势而省启动之费。`}},
-  p5:{base:`【核心卖点卡】大河城记 · 一部可以「按图索城」的近代城市文化图考。<span class="lead">160 幅历史图档 × 18 万字考据 × 27 家百年老号一店一史</span>。16 开精装，定价 58 元。城市史学者林教授继实销 4.3 万册《近代商埠记忆》后全新力作，文史专家联袂推荐。`,
-    compact:{label:"立项会 3 条数字化理由",html:`<ol><li>160 幅图档 × 18 万字 × 27 家老号，内容硬指标。</li><li>16 开精装 / 58 元，质感价格双卡位。</li><li>前作 4.3 万册 + 专家推荐，信任背书。</li></ol>`},
-    citywalk:{label:"CityWalk 轻快科普调性",html:`【卖点卡】把一座城装进背包｜160 幅老图档 + 27 家老字号打卡指南，58 元精装，边逛边读的城市记忆手册。写过 4.3 万册畅销书的城市史教授新作，两位文史大佬盖章推荐。`},
-    classic:{label:"厚重典雅人文馆藏调性",html:`【卖点卡】《大河城记》——以图证史，以史释城。辑旧影一百六十幅，考老号二十七家，凡十八万言。十六开精装，定价五十八元。城市史名家林教授继《近代商埠记忆》后之精心结撰，文史专家共荐，宜读宜藏。`}},
-  p6:{base:`【0–8s 钩子】你每天路过的老街，一百年前长什么样？【8–25s 展开】这本《大河城记》用 160 幅历史图档，把近代商埠的码头、票号、老字号一帧帧复原。【25–45s 信任】作者是写过 4.3 万册畅销书的城市史林教授，27 家百年老号「一店一史」。【45–60s 行动】16 开精装 58 元，点下方链接，带一座城回家。`,
-    compact:{label:"立项会 3 条数字化理由",html:`<ol><li>0–8s 钩子：老街百年前模样。</li><li>8–45s：160 幅图档 + 4.3 万册作者背书。</li><li>45–60s：58 元精装，引导下单。</li></ol>`},
-    citywalk:{label:"CityWalk 轻快科普调性",html:`【0–8s】这条街你天天走，敢信它一百年前是码头？【8–25s】160 幅老图档直接「穿越」，票号、酱园、绸缎庄全给你扒出来。【25–45s】作者是卖过 4.3 万册的城市史教授，27 家老字号照着就能去打卡。【45–60s】58 元精装，戳链接，周末 CityWalk 搭子有了。`},
-    classic:{label:"厚重典雅人文馆藏调性",html:`【起】君日日所经之老街，百年前作何模样？【承】是书辑旧影一百六十幅，近代商埠之码头票号、老号市井，一一复原。【转】作者林氏，前著已销四万三千册，二十七家老号各系一传。【合】十六开精装，定价五十八元，展卷即携一城往事而归。`}},
-  p7:{base:`【导读】河海交汇处，一座城如何因水而兴？《大河城记》以 160 幅历史图档为经、18 万字考据为纬，织出近代商埠的崛起与百年老号的烟火。从漕粮海盐到票号钱庄，从酱园茶庄到铜匠书局，这是一部可以「按图索城」的城市记忆档案。城市史学者林教授全新力作，值得慢读与收藏。`,
-    compact:{label:"立项会 3 条数字化理由",html:`<ol><li>主题：河海交汇处的城市发生史。</li><li>内容：160 幅图档 + 18 万字 + 27 家老号。</li><li>定位：可慢读可收藏的城市记忆档案。</li></ol>`},
-    citywalk:{label:"CityWalk 轻快科普调性",html:`【导读】你逛的老街，以前是码头？《大河城记》用 160 幅老图档 + 27 家老字号故事，把一座城的「前世」扒给你看。58 元精装，周末带它去 CityWalk，边走边对图，比刷手机有意思多了。`},
-    classic:{label:"厚重典雅人文馆藏调性",html:`【导读】河海相激，沃野成埠，一城之兴，实由水始。《大河城记》以旧影百六十幅为经，考据十八万言为纬，自漕粮海盐、票号钱庄，以迄酱园茶庄、铜匠书局，粲然备陈。城市史名家林氏精心结撰，允为慢读珍藏之选。`}}
+  p1:{base:`全稿共 <span class="lead">18.2 万字 / 6 章</span>，已比对史料底表与集团送审规范：共检出 <span class="lead">3 项跨章硬伤与 1 项前置送审红灯</span>（第 1/5 章人物年龄算术相差 8 岁、第 2/4 章老字号称谓写串兼干支纪年差 1 年、第 3 章夹杂 18 幅历史地图未取审图号）。严守三审三校制度，建议先退作者核改后再进复审终审。`,
+    compact:{label:"总编室终审签批 3 条硬核结论",html:`<ol><li><span class="lead">硬伤清零：</span>责成作者 3 日内修正 P118 林公年龄（50→58岁）及 P94 商号与纪年（裕泰祥 / 道光二十二年）。</li><li><span class="lead">合规红线：</span>第 3 章 18 幅历史地图立即抽离送自然资源部门报审（45 个工作日），未取审图号严禁排入印厂机台。</li><li><span class="lead">终审把关：</span>退修回稿经责编、复审、总编人工三审三校签字后方可发稿。</li></ol>`},
+    tactful:{label:"致名家作者委婉商榷退修函",html:`林教授钧鉴：拜读大作《大河城记》全稿，史料厚重、图史互证，编辑部深感钦佩。一审前技术核校中发现两处微小笔误谨向先生商榷核实：① 第 1 章 P12 载 1898 年林公 42 岁，第 5 章 P118 记 1914 年年届五十，似可再核岁数；② 第 4 章「裕丰祥」「道光二十一年」与前文「裕泰祥」「1842 年」略有出入。另第 3 章 18 幅历史地图按出版规定须先行报批审图号，恳请先生抽暇赐改，俾臻完美。`},
+    scoring:{label:"补齐《图书编校差错计分表》条款",html:`依据《图书质量管理规定》附件《图书编校质量差错率计算方法》：① 人物生平与年代前后矛盾每处计 <span class="lead">2.0 差错分</span>（P118 计 2 分）；② 同一专有名词（老字号）前后不统一每处计 <span class="lead">1.0 分</span>（P94 计 1 分）；③ 历史纪年换算失误计 <span class="lead">2.0 分</span>。三项合计已达 5.0 差错分，必须退修清零方可进入下一审次。`}},
+  p2:{base:`<ol><li><span class="lead">跨章年龄穿帮：</span>第 1 章（P12）记 1898 年林公 42 岁，第 5 章（P118）记 1914 年年届五十，前后相差 8 岁（应为 58 岁）。</li><li><span class="lead">商号与纪年双错：</span>第 2 章（P46）作「裕泰祥」「道光壬寅年（1842年）」，第 4 章（P94）误作「裕丰祥」「道光二十一年（1842年）」，实则道光二十一年为 1841 年。</li></ol>`,
+    compact:{label:"总编室终审签批 3 条硬核结论",html:`<ol><li>P118 人物年龄算术穿帮（相差 8 岁），须作者核正。</li><li>P94 老字号误作「裕丰祥」且道光纪年差 1 年，须统一为「裕泰祥」「道光二十二年」。</li><li>核校依据已锁定《近代商埠老字号与史料纪年核校底表.xlsx》。</li></ol>`},
+    tactful:{label:"致名家作者委婉商榷退修函",html:`先生大作细节丰赡，唯第 5 章 P118「年届五十」与前文光绪二十四年（1898）四十二岁推算相差八载，或为手民误植「五十八」；第 4 章「裕丰祥」及「道光二十一年」亦似笔误，拟请先生一并酌定改为「裕泰祥」「道光二十二年（1842年）」，免致读者生疑。`},
+    scoring:{label:"补齐《图书编校差错计分表》条款",html:`按差错计分细则：P118 年龄前后矛盾计 <span class="lead">2.0 分</span>；P94 商号不一致计 <span class="lead">1.0 分</span>、干支公元换算错误计 <span class="lead">2.0 分</span>；第 6 章 P142《近代市政实录》引文核对一字不差（0 分）。`}},
+  p3:{base:`第 3 章（P63–P78）附有 <span class="lead">18 幅近代历史疆域与租界街区地图</span>，图注均未标注国家自然资源部门「审图号」。按集团规范须至少提前 <span class="lead">45 个工作日</span>送审，当前距计划下厂仅剩 20 天，直接排印将构成重大出版合规事故，须立即启动前置送审并调整下厂档期。`,
+    compact:{label:"总编室终审签批 3 条硬核结论",html:`<ol><li>第 3 章 18 幅历史地图全数缺审图号，严禁带病下厂。</li><li>45 个工作日送审周期与 20 天后下厂排期冲突，总编室须协调印务延期。</li><li>未取得正式审图号前，本书不得进入付印流程。</li></ol>`},
+    tactful:{label:"致名家作者委婉商榷退修函",html:`另有一事须向先生提前说明：第 3 章所附 18 幅近代港口与老城厢地图极具史料价值，但按国家出版及测绘法规，凡涉历史疆域与租界线地图须提前 45 个工作日送审取得「审图号」方可印行。编辑部正加紧协助报审，拟请先生确认各图底本出处以便同步提交，出版档期亦将酌情顺延。`},
+    scoring:{label:"补齐《图书编校差错计分表》条款",html:`依据《地图管理条例》及《图书质量管理规定》，未取得审图号擅自出版历史地图属<span class="lead">重大出版质量与合规红线问题</span>（一票否决），不适用普通差错计分豁免，必须先送审取号。`}}
 }};
 const CMD_TEXT={
-  1:"读取本地《大河城记》样章、作者履历与 6 款竞品 Excel，完成立项定价印量论证，并同步产出电商详情页、60 秒短视频口播与公众号导读。",
-  2:"聚焦 6 款竞品定价与实销数据，测算《大河城记》58 元精装的价格卡位与首印 1.2 万册的合理性，输出定价印量论证要点。"
+  1:"挂载《大河城记》18.2 万字送审稿、史料核校底表与集团规范，执行三审三校前跨章节一致性初筛与地图合规排雷，并生成致作者退修意见书。",
+  2:"仅比对全稿跨章节人物生平、老字号称谓与干支纪年，输出《三审三校前硬伤与差错计分清单》。"
 };
 
 /* ---------- 段落框选与精修 ---------- */
@@ -1106,15 +1088,16 @@ function selectPara(para){
 function updateSemantic(scene,key){
   const tb=$("#s"+scene+"Toolbar");if(!tb)return;
   $$(".refine-btn",tb).forEach(b=>b.classList.remove("primary"));
-  if(scene==="1"){const n=parseInt(key.slice(1),10);
-    if(n<=4){const b=$('.refine-btn[data-variant="compact"]',tb);if(b)b.classList.add("primary");}
-    else{["citywalk","classic"].forEach(v=>{const b=$(`.refine-btn[data-variant="${v}"]`,tb);if(b)b.classList.add("primary");});}}
+  if(scene==="1"){
+    if(key==="p1"){const b=$('.refine-btn[data-variant="compact"]',tb);if(b)b.classList.add("primary");}
+    else{["tactful","scoring"].forEach(v=>{const b=$(`.refine-btn[data-variant="${v}"]`,tb);if(b)b.classList.add("primary");});}
+  }
 }
 function updateCanvasMeta(){
   const txt=($("#s1Output").textContent||"").replace(/\s+/g,"");
   $("#s1CharCount").textContent=txt.length+" 字符";
   const any=Object.values(state[1].paras).some(p=>p.mark);
-  const vb=$("#s1VerBadge");vb.textContent=any?"v2 已精修":"v1 初稿";vb.classList.toggle("v2",any);
+  const vb=$("#s1VerBadge");vb.textContent=any?"已精修":"初稿状态";vb.classList.toggle("v2",any);
 }
 function renderParaBody(scene,key){
   const p=state[scene].paras[key];
@@ -1131,9 +1114,9 @@ function customRefine(scene,key,instr){
     const tmp=document.createElement("div");tmp.innerHTML=p.current;let txt=(tmp.textContent||"").replace(/\s+/g," ").trim();
     const m=instr.match(/(\d+)\s*字/);const lim=m?parseInt(m[1],10):80;if(txt.length>lim)txt=txt.slice(0,lim)+"……";
     html=`<span class="hl">〔已按指令压缩至约 ${lim} 字〕</span>${txt}`;
-  }else if(/口语|轻快|青年|citywalk|活泼/i.test(instr)&&R.citywalk)html=R.citywalk.html;
-  else if(/典雅|正式|馆藏|厚重|文言/.test(instr)&&R.classic)html=R.classic.html;
-  else if(/数字化|理由|三条|3\s*条|结论/.test(instr)&&R.compact)html=R.compact.html;
+  }else if(/委婉|商榷|退修|作者|客气/.test(instr)&&R.tactful)html=R.tactful.html;
+  else if(/计分|差错|条款|依据/.test(instr)&&R.scoring)html=R.scoring.html;
+  else if(/结论|三条|3\s*条|终审|压实/.test(instr)&&R.compact)html=R.compact.html;
   else html=`<span class="hl">〔自定义微调〕</span>${p.current}`;
   p.current=html;p.mark="自定义微调 · "+instr;renderParaBody(scene,key);
 }
@@ -1178,17 +1161,11 @@ function renderS1(){
   initParas(1);
   $("#s1Output").innerHTML=`
    <div class="out-block">
-     <div class="out-h">${ic("book")}选题立项论证简报<span class="sample-flag">演示样本 / 模拟数据</span></div>
-     <div class="out-sub">${ic("target")}立项结论与定价印量建议${cap("s1f3","s1f3tbl","市场竞品表.xlsx")}${cap("s1f1","s1f1meta","书稿样章.docx")}</div>${paraHTML(1,"p1")}
-     <div class="out-sub">${ic("spark")}三大差异化卖点</div>${paraHTML(1,"p2")}
-     <div class="out-sub">${ic("chart")}市场与竞品判断${cap("s1f3","s1f3tbl","市场竞品表.xlsx")}</div>${paraHTML(1,"p3")}
-     <div class="out-sub">${ic("users")}作者与渠道势能${cap("s1f2","s1f2meta","作者履历.docx")}</div>${paraHTML(1,"p4")}
-   </div>
-   <div class="out-block">
-     <div class="out-h">${ic("send")}一书多平台宣发物料矩阵<span class="sample-flag">演示样本 / 模拟数据</span></div>
-     <div class="out-sub">${ic("sheet")}电商详情页 · 核心卖点卡</div>${paraHTML(1,"p5")}
-     <div class="out-sub">${ic("run")}60 秒短视频 · 荐书口播脚本</div>${paraHTML(1,"p6")}
-     <div class="out-sub">${ic("doc")}公众号 · 导读</div>${paraHTML(1,"p7")}
+     <div class="out-h">${ic("book")}《大河城记》三审三校前初筛与退修意见书<span class="sample-flag">演示样本 / 模拟数据</span></div>
+     <div class="out-sub">${ic("target")}初筛总评与合规处置建议${cap("s1f2","s1f2tbl","史料核校底表.xlsx")}${cap("s1f3","s1f3map","三审三校规范.docx")}</div>${paraHTML(1,"p1")}
+     <div class="out-sub">${ic("warn")}跨章节事实穿帮与纪年差错（2 处硬伤）${cap("s1f1","s1f1age","书稿锚点A：年龄")}${cap("s1f1","s1f1shop","书稿锚点B：商号纪年")}</div>${paraHTML(1,"p2")}
+     <div class="out-sub">${ic("shield")}第 3 章历史地图前置送审预警（45 天红线）${cap("s1f1","s1f1map","第3章地图锚点C")}${cap("s1f3","s1f3map","三审三校规范.docx")}</div>${paraHTML(1,"p3")}
+     <div class="compliance-note" style="margin:10px 0 0">${ic("shield")}<span><b>严守国家出版「三审三校」制度：</b>本结果仅作一审前机械一致性初筛辅助，政治导向、史料定论与发稿签字须由责编、复审及总编人工终审把关。</span></div>
    </div>`;
 }
 $("#s1Chips").addEventListener("click",e=>{
@@ -1199,54 +1176,52 @@ $("#s1Chips").addEventListener("click",e=>{
 $("#s1CmdInput").addEventListener("input",()=>setGuide(1,2));
 $("#s1Send").addEventListener("click",()=>runScene(1));
 
-/* ---------- 场景二：驾驶舱 + 问数 ---------- */
+/* ---------- 场景二：标书穿透折算驾驶舱 + 评标问数 ---------- */
 function renderS2(){
   $("#s2Output").innerHTML=`
    <div class="out-block">
-     <div class="out-h">${ic("chart")}经营异常勾稽驾驶舱<span class="sample-flag">演示样本 / 模拟数据</span></div>
+     <div class="out-h">${ic("chart")}大宗纸张与印装招标真实成本穿透驾驶舱<span class="sample-flag">演示样本 / 模拟数据</span></div>
      <div class="kpi-grid">
-       <div class="kpi-card"><div class="k-num">680 万</div><div class="k-lab">人文社科码洋 · 回款率 93.8%</div></div>
-       <div class="kpi-card good"><div class="k-num">1.8 万册</div><div class="k-lab">少儿科普绘本双十一销量</div></div>
-       <div class="kpi-card warn"><div class="k-num">2 项</div><div class="k-lab">超阈值预算异常（±20%）</div></div>
-       <div class="kpi-card warn"><div class="k-num">2 项</div><div class="k-lab">需集团统筹跨单位卡点</div></div>
+       <div class="kpi-card"><div class="k-num">3 家 / 4 份</div><div class="k-lab">非标标书 + 集团定额表</div></div>
+       <div class="kpi-card warn"><div class="k-num">+29.4 万</div><div class="k-lab">乙厂小字隐性加价合计</div></div>
+       <div class="kpi-card warn"><div class="k-num">211.4 万</div><div class="k-lab">乙厂真实总成本（破200万红线）</div></div>
+       <div class="kpi-card good"><div class="k-num">15.4–29.4万</div><div class="k-lab">评标直接识别止损金额</div></div>
      </div>
-     <div class="out-sub" style="color:var(--red-ink)">${ic("warn")}需集团统筹协调的 2 项跨单位卡点（置顶）</div>
-     <div class="blocker"><span class="b-ic">${ic("flag")}</span><div><div class="b-title">卡点一 · 重点主题图书印制绿色通道 <span class="b-tag">需集团协调印务中心</span></div><div class="b-desc">人文社科分社申请集团协调印务中心，为重点主题图书开辟印制绿色通道。${cap("s2f1","s2f1coord","人文分社月报")}</div></div></div>
-     <div class="blocker"><span class="b-ic">${ic("cpu")}</span><div><div class="b-title">卡点二 · 数字教育平台接口联调 <span class="b-tag">需集团信息中心支持</span></div><div class="b-desc">教育科技分社申请集团信息中心支持数字教育平台接口联调。${cap("s2f3","s2f3coord","教育分社月报")}</div></div></div>
-     <div class="out-sub">${ic("sheet")}预算异常交叉勾稽表（自动标红 + 抓取动因）</div>
+     <div class="out-sub" style="color:var(--red-ink)">${ic("warn")}重大投标陷阱置顶（ERP 系统无法识别的外部小字备注）</div>
+     <div class="blocker"><span class="b-ic">${ic("warn")}</span><div><div class="b-title">陷阱一 · 乙厂（博雅印装）表面报 182 万最低，真实成本 211.4 万反成最贵 <span class="b-tag">隐性加价 +29.4 万</span></div><div class="b-desc">第 14 页小字按 8.5% 计收加放损耗（超集团 4.5% 上限虚增 +16.8 万）+ 超 16 印张锁线上浮 45% 及晒版费（+12.6 万），且要求到厂预付 80% 占压资金 145.6 万。${cap("s2f2","s2f2loss","乙厂小字备注")}${cap("s2f4","s2f4tbl","集团定额表.xlsx")}</div></div></div>
+     <div class="blocker"><span class="b-ic">${ic("flag")}</span><div><div class="b-title">陷阱二 · 丙厂（津海彩印）异地短驳物流加价 +6.5 万且缺绿印环保年检 <span class="b-tag">真实成本 198.0 万</span></div><div class="b-desc">表面报 191.5 万，但备注超 150 公里物流按吨另计 +6.5 万；甲厂（宏达印务）196.0 万 0 隐性加价，实为合规真最低。${cap("s2f3","s2f3note","丙厂响应书")}${cap("s2f1","s2f1note","甲厂响应书")}</div></div></div>
+     <div class="out-sub">${ic("sheet")}三家供应商「表面报价 vs 隐性加价 vs 真实落地成本」交叉勾稽表</div>
      <div class="tbl-wrap"><table class="tbl">
-       <thead><tr><th>单位</th><th>科目</th><th class="num">预算额</th><th class="num">实际</th><th class="num">偏差率</th><th class="reason">超支动因（自动抓取月报）</th></tr></thead>
+       <thead><tr><th>供应商</th><th class="num">表面报价</th><th class="num">隐性加价</th><th class="num">真实落地总成本</th><th>账期与资质合规</th></tr></thead>
        <tbody>
-         <tr class="row-red"><td>教育科技分社</td><td>大宗纸张印装费</td><td class="num">250,000</td><td class="num">310,000</td><td class="num">+24.0%</td><td class="reason">秋季教辅紧急加印 3 万册，纸张印装刚性上升${cap("s2f3","s2f3over","教育分社月报")}</td></tr>
-         <tr class="row-red"><td>少儿出版分社</td><td>新书直播投流费</td><td class="num">50,000</td><td class="num">64,000</td><td class="num">+28.0%</td><td class="reason">临时加投 2 场头部母婴科普达人专场，ROI 1:4.6${cap("s2f2","s2f2over","少儿分社月报")}</td></tr>
-         <tr><td>人文社科分社</td><td>纸张印装费</td><td class="num">120,000</td><td class="num">114,000</td><td class="num pos">-5.0%</td><td class="reason">集中拼版 + 纸张集采降本</td></tr>
-         <tr><td>连锁书店发行公司</td><td>物流配送费</td><td class="num">60,000</td><td class="num">61,500</td><td class="num neg">+2.5%</td><td class="reason">双十一发货峰值，属正常波动</td></tr>
+         <tr class="row-red"><td>乙厂（博雅印装）</td><td class="num">182.0 万</td><td class="num">+29.4 万</td><td class="num">211.4 万（破红线）</td><td class="reason">损耗8.5%+预付80%违规${cap("s2f2","s2f2pay","乙厂账期条款")}</td></tr>
+         <tr><td>丙厂（津海彩印）</td><td class="num">191.5 万</td><td class="num neg">+6.5 万</td><td class="num">198.0 万</td><td class="reason">缺绿色印刷环保年检页${cap("s2f3","s2f3note","丙厂响应书")}</td></tr>
+         <tr><td>甲厂（宏达印务）</td><td class="num">196.0 万</td><td class="num pos">0.0 万</td><td class="num pos">196.0 万（真最低）</td><td class="reason">损耗4.2%+验收后60天全合规${cap("s2f1","s2f1note","甲厂响应书")}</td></tr>
        </tbody>
      </table></div>
    </div>`;
 }
 function dataCard(rows){return `<div class="tbl-wrap"><table class="tbl" style="min-width:0">${rows}</table></div>`;}
 const QA={
-  1:{q:"少儿社直播超支 28%（+1.4 万）投了哪两场？ROI 1:4.6 怎么算的？",file:"s2f2",target:"s2f2over",h:"少儿出版分社 · 两场达人专场 ROI 核算",html:`<p style="margin-bottom:6px">临时加投两场头部母婴科普达人专场，明细如下：</p>${dataCard(`<thead><tr><th>专场</th><th class="num">投流投入</th><th class="num">成交码洋</th><th class="num">单场 ROI</th></tr></thead><tbody><tr><td>母婴科普达人专场 A</td><td class="num">32,000</td><td class="num">147,200</td><td class="num">1:4.6</td></tr><tr><td>母婴科普达人专场 B</td><td class="num">32,000</td><td class="num">147,200</td><td class="num">1:4.6</td></tr><tr><td><b>合计</b></td><td class="num"><b>64,000</b></td><td class="num"><b>294,400</b></td><td class="num"><b>1:4.6</b></td></tr></tbody>`)}<p class="muted" style="font-size:11.5px;margin-top:6px">预算 50,000，实际 64,000，超支 +14,000（+28.0%）；综合 ROI = 294,400 ÷ 64,000 ≈ 1:4.6，属战略性加投。</p>`},
-  2:{q:"把四家单位纸张印装与物流预算偏差率拉个横向对比图",h:"四家单位纸张印装 / 物流预算偏差率横向对比",html:`<div class="bar-chart">
-     <div class="bar-row"><span class="b-lab">教育科技 · 大宗纸张</span><span class="b-track"><span class="b-fill" style="width:100%;background:var(--red-ink)"></span></span><span class="b-val" style="color:var(--red-ink)">+24.0%</span></div>
-     <div class="bar-row"><span class="b-lab">连锁书店 · 物流</span><span class="b-track"><span class="b-fill" style="width:10.4%;background:#8A94A6"></span></span><span class="b-val" style="color:var(--gray)">+2.5%</span></div>
-     <div class="bar-row"><span class="b-lab">少儿出版 · 纸张</span><span class="b-track"><span class="b-fill" style="width:9.2%;background:var(--green-ink)"></span></span><span class="b-val" style="color:var(--green-ink)">-2.2%</span></div>
-     <div class="bar-row"><span class="b-lab">人文社科 · 纸张</span><span class="b-track"><span class="b-fill" style="width:20.8%;background:var(--green-ink)"></span></span><span class="b-val" style="color:var(--green-ink)">-5.0%</span></div>
-   </div><p class="muted" style="font-size:11.5px">红色为超阈值警示（+24.0%），灰蓝为正常波动（+2.5%），绿色为节约（-2.2% / -5.0%）。</p>`},
-  3:{q:"按集团办公会纪要口径，生成带责任部门与截止节点的 3 条督办决议",h:"集团办公会 · 3 条督办决议",html:`
-     <div class="resolution-card"><div class="res-h">${ic("flag")}决议一 · 开辟重点主题图书印制绿色通道并平抑大宗纸张成本</div><div class="res-meta">责任部门：<b>集团印务中心 / 采购部</b> · 截止节点：<b>12 月 20 日前</b></div></div>
-     <div class="resolution-card"><div class="res-h">${ic("cpu")}决议二 · 支持教育科技数字教育平台接口联调</div><div class="res-meta">责任部门：<b>集团信息中心</b> · 截止节点：<b>12 月 25 日前</b></div></div>
-     <div class="resolution-card"><div class="res-h">${ic("chart")}决议三 · 追认少儿战略性直播加投并建立超阈值预算事前报备机制</div><div class="res-meta">责任部门：<b>集团市场部 / 财务部</b> · 截止节点：<b>12 月 12 日前</b></div></div>
-     <button class="btn btn-green btn-sm" data-action="copyRes" style="margin-top:8px">${ic("copy")}一键复制决议</button>`}
+  1:{q:"乙厂表面报 182 万最低，多出的 29.4 万隐性加价具体怎么算出来的？",file:"s2f2",target:"s2f2loss",h:"乙厂（博雅印装）29.4 万元隐性加价拆解明细",html:`<p style="margin-bottom:6px">按本标包 80 万册 / 1,160 万印张及第 14 页小字备注折算：</p>${dataCard(`<thead><tr><th>隐性加价项目</th><th>标书小字口径 vs 集团定额</th><th class="num">全年多支成本</th></tr></thead><tbody><tr><td>纸张加放损耗超标</td><td>8.5% vs 集团上限 4.5%（多出 4.0%）</td><td class="num neg">+16.8 万元</td></tr><tr><td>锁线上浮与晒版费</td><td>超 16 印张锁线上浮 45% + 专色开机费</td><td class="num neg">+12.6 万元</td></tr><tr><td><b>合计（真实成本 211.4 万）</b></td><td><b>182.0 万 + 29.4 万 = 211.4 万（破 200 万红线）</b></td><td class="num neg"><b>+29.4 万元</b></td></tr></tbody>`)}`},
+  2:{q:"把甲、乙、丙三家「表面报价 vs 真实落地总成本」拉个横向对比图",h:"三家印厂「表面报价 vs 真实落地总成本」横向对比（集团红线 200 万）",html:`<div class="bar-chart">
+     <div class="bar-row"><span class="b-lab">乙厂 · 真实总成本</span><span class="b-track"><span class="b-fill" style="width:100%;background:var(--red-ink)"></span></span><span class="b-val" style="color:var(--red-ink)">211.4 万</span></div>
+     <div class="bar-row"><span class="b-lab">丙厂 · 真实总成本</span><span class="b-track"><span class="b-fill" style="width:93.7%;background:#D97706"></span></span><span class="b-val" style="color:var(--amber-ink)">198.0 万</span></div>
+     <div class="bar-row"><span class="b-lab">甲厂 · 真实总成本</span><span class="b-track"><span class="b-fill" style="width:92.7%;background:var(--green-ink)"></span></span><span class="b-val" style="color:var(--green-ink)">196.0 万</span></div>
+   </div><p class="muted" style="font-size:11.5px">乙厂表面报 182 万最低，加上 29.4 万隐性加价后达 211.4 万突破 200 万预算红线；甲厂 196.0 万 0 隐性加价为合规真最低。</p>`},
+  3:{q:"按评标委员会口径，生成针对三家供应商的 3 条商务质询与议价底牌",h:"评标委员会 · 3 条商务质询与议价底牌决议",html:`
+     <div class="resolution-card"><div class="res-h">${ic("warn")}底牌一 · 质询乙厂（博雅印装）：取消 8.5% 损耗与 80% 预付否则废标</div><div class="res-meta">要求书面承诺损耗压回 <b>≤4.5%</b>、取消锁线上浮且改为 <b>60 天月结</b>，否则按实质性负偏离废标。</div></div>
+     <div class="resolution-card"><div class="res-h">${ic("flag")}底牌二 · 质询丙厂（津海彩印）：包干 6.5 万短驳费并补交绿印年检</div><div class="res-meta">要求 3 日内补齐绿色印刷认证年检，并书面确认异地物流包干价 <b>≤194 万</b>。</div></div>
+     <div class="resolution-card"><div class="res-h">${ic("check")}底牌三 · 锁定甲厂（宏达印务）作为第一中标候选并再压 2%</div><div class="res-meta">甲厂条款全合规且真实成本最低（196.0 万），可借 191.5 万表面低价反向议价争取 <b>192 万</b> 封顶成交。</div></div>
+     <button class="btn btn-green btn-sm" data-action="copyRes" style="margin-top:8px">${ic("copy")}一键复制评标质询决议</button>`}
 };
-const RES_TEXT="集团办公会督办决议：\n一、开辟重点主题图书印制绿色通道并平抑大宗纸张成本（集团印务中心/采购部，12月20日前）；\n二、支持教育科技数字教育平台接口联调（集团信息中心，12月25日前）；\n三、追认少儿战略性直播加投并建立超阈值预算事前报备机制（集团市场部/财务部，12月12日前）。";
+const RES_TEXT="评标委员会商务质询与议价底牌：\n一、质询乙厂：要求加放损耗压回<=4.5%、取消锁线上浮并执行60天月结，否则按负偏离废标；\n二、质询丙厂：补齐绿印环保年检并包干6.5万短驳物流费；\n三、锁定甲厂（真实成本196.0万最低且全合规）为第一候选并议价冲刺192万封顶。";
 function freeAnswer(t){
-  if(/纸张|加印|教育/.test(t))return{file:"s2f3",target:"s2f3over",h:"教育科技分社 · 大宗纸张印装费",html:dataCard(`<tbody><tr><td>预算 / 实际</td><td class="num">250,000 / 310,000 元</td></tr><tr><td>偏差率</td><td class="num neg">+24.0%（超支 60,000）</td></tr><tr><td>动因</td><td>秋季教辅紧急加印 3 万册</td></tr></tbody>`)};
-  if(/直播|少儿|ROI/.test(t))return{file:"s2f2",target:"s2f2over",h:"少儿出版分社 · 新书直播投流费",html:dataCard(`<tbody><tr><td>预算 / 实际</td><td class="num">50,000 / 64,000 元</td></tr><tr><td>偏差率</td><td class="num neg">+28.0%（超支 14,000）</td></tr><tr><td>动因 / ROI</td><td>加投 2 场达人专场，ROI 1:4.6</td></tr></tbody>`)};
-  if(/卡点|绿色通道|接口/.test(t))return{h:"需集团统筹的 2 项跨单位卡点",html:`<p>① 人文社科分社申请印务中心开辟重点主题图书印制绿色通道；② 教育科技分社申请信息中心支持数字教育平台接口联调。</p>`};
-  if(/回款|码洋/.test(t))return{file:"s2f1",target:null,h:"人文社科分社 · 核心经营",html:dataCard(`<tbody><tr><td>发货码洋 / 实洋</td><td class="num">680 万 / 395 万元</td></tr><tr><td>回款率</td><td class="num pos">93.8%</td></tr><tr><td>纸张印装费</td><td class="num pos">节约 5.0%</td></tr></tbody>`)};
-  return{h:"11 月集团经营总览摘要",html:`<p>人文社科码洋 680 万、回款 93.8%；少儿科普绘本双十一破 1.8 万册；教育科技教辅加印 3 万册。超阈值预算异常 2 项（教育 +24.0%、少儿 +28.0%），需集团统筹卡点 2 项。可继续追问「纸张 / 直播 / 卡点 / 回款」穿透底账。</p>`};
+  if(/乙|损耗|29\.4/.test(t))return QA[1];
+  if(/预付|账期|80%/.test(t))return{file:"s2f2",target:"s2f2pay",h:"乙厂付款账期负偏离核查",html:dataCard(`<tbody><tr><td>乙厂小字条款</td><td class="neg">纸张到厂 15 日内预付总价 80%（占压 145.6 万元）</td></tr><tr><td>集团定额红线</td><td>验收后 60 天月结（预付 ≤30%）</td></tr></tbody>`)};
+  if(/丙|物流|环保|绿印/.test(t))return{file:"s2f3",target:"s2f3note",h:"丙厂（津海彩印）隐性物流与资质缺口",html:dataCard(`<tbody><tr><td>表面报价 / 真实成本</td><td class="num">191.5 万 / 198.0 万（+6.5 万异地短驳）</td></tr><tr><td>资质缺口</td><td class="neg">缺少年度绿色印刷环保认证年检页</td></tr></tbody>`)};
+  if(/甲|砍价|议价|最低/.test(t))return{file:"s2f1",target:"s2f1note",h:"甲厂（宏达印务）合规最优与议价空间",html:dataCard(`<tbody><tr><td>真实落地总成本</td><td class="num pos">196.0 万（全场真最低 · 0 隐性加价）</td></tr><tr><td>损耗与账期</td><td class="pos">损耗 4.2%（≤4.5%）· 验收后 60 天月结</td></tr></tbody>`)};
+  return{h:"招采标书穿透总览",html:`<p>本标包预算红线 200.0 万：乙厂表面 182 万实则 211.4 万（破红线）；丙厂表面 191.5 万实则 198.0 万；甲厂 196.0 万全合规实为最低。可继续追问「乙厂 / 损耗 / 预付 / 丙厂 / 甲厂」。</p>`};
 }
 function appendQA(q,ans){
   const flow=$("#s2Flow");
@@ -1266,21 +1241,21 @@ document.addEventListener("click",e=>{
 $("#s2QaInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#s2QaAsk").click();});
 $("#s2Run").addEventListener("click",()=>runScene(2));
 
-/* ---------- 场景三：协作空间 + 看板 ---------- */
-const DEFAULT_AT="@小Q 穿透核对本空间评审纪要与里程碑台账，排查撞期风险并拆解待办";
+/* ---------- 场景三：协作空间 + 跨表图号差集排雷 ---------- */
+const DEFAULT_AT="@小Q 按四单合拢门禁交叉比对本空间清样图录、版权台账与锁机排期，排查暗雷并拆解督办待办";
 const S3_MSG_ORIG=$("#s3MsgList").innerHTML;
 const TODOS=[
- {level:"red",tag:"红灯 · 阻塞",title:"催办《津门非遗图谱》12 幅馆藏古画授权确认函回传",desc:"文字三校已过，但 12 幅馆藏古画授权确认函未回传，距锁定机台下厂仅剩 3 天，须在下厂前完成授权回传。",dept:"责任部门：版权部 / 总编室 · 完成节点：本周五（12-12）前"},
- {level:"yellow",tag:"黄灯 · 预警",title:"跟进《秋季同步教辅升级版》200 套征订样章补寄",desc:"主纸张已入库，连锁书店 200 套征订样章延迟 2 天寄出，须尽快补寄以保障渠道征订。",dept:"责任部门：连锁书店发行公司 / 印制部 · 完成节点：2 日内补寄"},
- {level:"green",tag:"绿灯 · 例行",title:"确认其余 4 项重点工程里程碑按期推进",desc:"《大河城记》《少儿科普绘本·第三辑》《近代商埠记忆（修订版）》《老字号烟火气图说》按期推进，周五例会汇总确认。",dept:"责任部门：总编室 · 完成节点：周五例会"}
+ {level:"red",tag:"红灯 · 急停拦截",title:"拦截《津门非遗图谱》开机，24h 免责窗内由《少儿科普绘本·第三辑》顶替八色机台",desc:"168 幅清样对比 156 项授权库漏掉 GZ-01~12（12 幅馆藏古画）且 DT-01~06（6 幅历史地图）缺审图号；调剂已齐套的少儿绘本无缝顶替机台，直接挽回 10.5 万元空机违约金。",dept:"责任部门：印务中心 / 总编室 / 版权部 · 完成节点：24 小时免责窗内"},
+ {level:"yellow",tag:"黄灯 · 预警",title:"补齐《秋季同步教辅升级版》漏配 80 家网点（200 套征订样章）",desc:"比对发行网点表与寄送单，发现 80 家下沉网点未配发样章，须在 48 小时内补寄。",dept:"责任部门：连锁书店发行公司 · 完成节点：48 小时内"},
+ {level:"green",tag:"绿灯 · 例行",title:"确认其余 3 项重点工程按里程碑正常推进",desc:"《大河城记》《近代商埠记忆》《老字号烟火气图说》按期推进，周五例会汇总。",dept:"责任部门：总编室 · 完成节点：周五例会"}
 ];
 function renderS3(){
   const risks=`
    <div class="out-block">
-     <div class="out-h">${ic("flag")}三色档期风险预警面板<span class="sample-flag">演示样本 / 模拟数据</span></div>
-     <div class="risk-row red"><span class="r-light"></span><div class="r-body"><div class="r-title">红灯阻塞 · 《津门非遗图谱》<span class="risk-count">阻塞 1 项</span></div><div class="r-desc">文字三校已过，但 12 幅馆藏古画授权确认函未回传，距锁定机台下厂仅剩 3 天。</div><div class="r-meta">计划下厂 12-12 · 牵头：版权部${cap("s3f2","s3rowJinmen","里程碑台账.xlsx")}</div></div></div>
-     <div class="risk-row yellow"><span class="r-light"></span><div class="r-body"><div class="r-title">黄灯预警 · 《秋季同步教辅升级版》<span class="risk-count">预警 1 项</span></div><div class="r-desc">主纸张已入库，但连锁书店 200 套征订样章延迟 2 天寄出。</div><div class="r-meta">计划下厂 12-15 · 牵头：连锁书店发行公司${cap("s3f2","s3rowJiaofu","里程碑台账.xlsx")}</div></div></div>
-     <div class="risk-row green"><span class="r-light"></span><div class="r-body"><div class="r-title">绿灯正常 · 其余 4 项按期推进<span class="risk-count">正常 4 项</span></div><div class="r-desc">《大河城记》等 4 项编校印发节点均在计划内。</div><div class="r-meta">总编室周五例会汇总确认${cap("s3f2","s3f2tbl","里程碑台账.xlsx")}</div></div></div>
+     <div class="out-h">${ic("flag")}四单合拢三色风险预警面板<span class="sample-flag">演示样本 / 模拟数据</span></div>
+     <div class="risk-row red"><span class="r-light"></span><div class="r-body"><div class="r-title">红灯拦截 · 《津门非遗图谱》<span class="risk-count">挽回 10.5 万空机违约</span></div><div class="r-desc">群聊表面全报“正常”，交叉比对 168 幅清样与 156 项授权库揪出 <b>GZ-01~12 缺商业授权 + DT-01~06 缺审图号</b>。建议 24h 免责窗内由《少儿科普绘本·第三辑》无缝顶替机台。</div><div class="r-meta">锁机倒计时 48h · 牵头：总编室 / 印务${cap("s3f1","s3f1tbl","168幅清样总目.xlsx")}${cap("s3f2","s3rowJinmen","锁机排期总表.xlsx")}</div></div></div>
+     <div class="risk-row yellow"><span class="r-light"></span><div class="r-body"><div class="r-title">黄灯预警 · 《秋季同步教辅升级版》<span class="risk-count">漏配 80 网点</span></div><div class="r-desc">渠道网点与寄送单交叉核对发现漏配 80 家网点（200 套征订样章），48h 内补寄。</div><div class="r-meta">下周一开机 · 牵头：连锁书店发行公司${cap("s3f2","s3rowJiaofu","锁机排期总表.xlsx")}</div></div></div>
+     <div class="risk-row green"><span class="r-light"></span><div class="r-body"><div class="r-title">绿灯正常 · 其余 4 项（含可顶替机台备选 1 项）<span class="risk-count">正常 4 项</span></div><div class="r-desc">《少儿科普绘本·第三辑》三审三校、版权及主纸张全齐，可立即顶替周五 08:00 八色机台。</div><div class="r-meta">总编室周五例会汇总确认${cap("s3f2","s3f2tbl","锁机排期总表.xlsx")}</div></div></div>
    </div>`;
   const cards=TODOS.map((t,i)=>`
    <div class="todocard" data-todo="${i}">
@@ -1290,7 +1265,7 @@ function renderS3(){
    </div>`).join("");
   $("#s3Output").innerHTML=risks+`<div class="out-block"><div class="out-h">${ic("users")}AI 建议督办待办卡片<span class="todo-count" id="todoCount">已确认指派 0 / 3</span><button class="btn btn-green btn-sm" id="confirmAll" style="margin-left:8px">${ic("check")}一键全部确认指派</button></div>${cards}</div>`;
 }
-const XQ_REPLY=`<div class="msg xq"><div class="m-avatar">Q</div><div class="m-body"><div class="m-role">数字同事 · 小Q<span>风险播报</span></div><div class="xq-reply"><div class="xq-h">${ic("shield")}已穿透核对评审纪要与里程碑台账（6 项工程）</div><div class="xq-line">${ic("warn")}<span><b style="color:var(--red-ink)">红灯 1 项：</b>《津门非遗图谱》12 幅古画授权确认函未回传，距下厂仅剩 3 天。</span></div><div class="xq-line">${ic("clock")}<span><b style="color:var(--yellow-ink)">黄灯 1 项：</b>《秋季同步教辅升级版》200 套征订样章延迟 2 天寄出。</span></div><div class="xq-line">${ic("check")}<span><b style="color:var(--green-ink)">绿灯 4 项：</b>其余 4 项按期推进。已拆解 3 条督办待办，请在右侧看板人工确认指派。</span></div></div></div></div>`;
+const XQ_REPLY=`<div class="msg xq"><div class="m-avatar">Q</div><div class="m-body"><div class="m-role">数字同事 · 小Q<span>跨表图号差集排雷</span></div><div class="xq-reply"><div class="xq-h">${ic("shield")}已跨 3 份底表做编号差集核对（群聊表面正常，实则暗藏 10.5 万空机红灯）</div><div class="xq-line">${ic("warn")}<span><b style="color:var(--red-ink)">红灯拦截：</b>168 幅清样对比 156 项授权库漏掉 <b>GZ-01~12（12 幅古画）</b>，且 <b>DT-01~06（6 幅历史地图）审图号为空</b>！已匹配《少儿科普绘本·第三辑》在 24h 免责窗内顶替八色机台，避免 10.5 万违约金。</span></div><div class="xq-line">${ic("clock")}<span><b style="color:var(--yellow-ink)">黄灯预警：</b>《秋季同步教辅升级版》漏配 80 家网点（200 套样章）。</span></div><div class="xq-line">${ic("check")}<span><b style="color:var(--green-ink)">受控闭环：</b>已拆解 3 条待办并在右栏等待总编室主任人工确认派单。</span></div></div></div></div>`;
 function sendXiaoQ(){
   if(state[3].running)return;state[3].running=true;
   const txt=$("#s3AtInput").value.trim()||DEFAULT_AT;
@@ -1444,7 +1419,7 @@ function resetScene(n){
     out.innerHTML="";$("#s1Empty").style.display="";
     state[1].selectedKey=null;state[1].paras={};state[1].compare=false;const c=$('.rt-cmp[data-scene="1"]');if(c)c.checked=false;
     $("#s1CmdInput").value=CMD_TEXT[1];$$("#s1Chips .cmd-chip").forEach(ch=>ch.classList.toggle("active",ch.dataset.cmd==="1"));
-    $("#s1CharCount").textContent="0 字符";const vb=$("#s1VerBadge");vb.textContent="v1 初稿";vb.classList.remove("v2");
+    $("#s1CharCount").textContent="0 字符";const vb=$("#s1VerBadge");vb.textContent="初稿状态";vb.classList.remove("v2");
   }
   if(n===2){$("#s2Run").disabled=false;out.innerHTML="";$("#s2Empty").style.display="";$("#s2QA").classList.remove("show");$("#s2Flow").innerHTML="";$("#s2QaInput").value="";}
   if(n===3){
